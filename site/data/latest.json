@@ -1,6 +1,294 @@
 {
-  "generated_at": "2026-12-05T05:00:36.659336+00:00",
+  "generated_at": "2026-12-05T09:00:34.243981+00:00",
   "items": [
+    {
+      "id": "861090cc0b1e8a45",
+      "source": "BAIR Blog",
+      "category": "ai",
+      "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+      "title_en": "Fantastic ML Discoveries and Where to Find Them",
+      "summary_en": "Large language models now make superhuman progress in fields where progress can be verified reliably, settling open problems in mathematics and theoretical computer science. In empirical machine learning, they have made no comparable breakthrough. The gap does not come from a lack of interest, since frontier labs track whether their models can automate AI research. Nor does it come mainly from a lack of capability. It comes from the lack of trustworthy verification of progress in ML. We built FantasticML to supply that verification: an expert-verified benchmark of 48 tasks at the active frontier of ML research, whose questions are among the most significant and active across its subfields in 2026. Each task re-establishes the frontier of its field by reproducing the competing methods up to the current state of the art, and at least two experts from the field are deeply involved in every aspect of it. Under this verification, frontier agents surpass the human state of the art on nearly every task. Expert review finds some non-trivial improvements and a few new mechanisms. Most methods, however, exploit existing techniques without diagnosing why existing methods fall short, different agents often converge on the same designs, and every task leaves ample headroom. --> A task is a research question, not reproducing a paper Most benchmarks for AI-driven ML research build each task from a single paper and test an agent under that paper’s own settings, which are narrow and often favor its method. They measure reproduction rather than research, and an agent that beats the paper need not beat the field. A research question is studied by a line of papers that propose competing methods, and a new method is judged against these baselines across many settings and metrics. Each FantasticML task therefore targets the question itself. Experts choose the questions that matter in their field, since a crowded problem is not necessarily an important one, together with the methods that compete on each, and choose settings that vary the model and the data and span several scales. Optimizer design for mixture-of-experts pretraining is one example. The task reproduces 27 optimizers from a long line of papers, each with its own learning-rate sweep, and trains every one at three model sizes on Marin’s scaling ladder. Measuring compute efficiency at each size predicts how an optimizer behaves at larger scale. --> The FantasticML optimizer task draws on a line of competing papers and runs mixture-of-experts models at three sizes. The comparison shows how other benchmarks construct tasks from individual papers. Across the benchmark, a task reproduces a median of 10 reference methods, from 4 to 34, and scores a median of 4 settings. Other research benchmarks reproduce at most a few methods per task, rarely recent ones, and score them on one or a few settings. --> --> The left panel shows reproduced methods and settings per task, with dashed curves marking their product. The right panel shows the publication years of reproduced methods by benchmark. The agent may edit only the code of the component under study. That code can express every reference method and reaches no other component, so no gain can come from outside the question. Limits set by the question or its reference methods, such as the size of a recurrent state or the number of training iterations, keep a method from winning simply by spending more parameters, state or compute. The bottleneck is verification A proof can be checked. An ML result is only as good as the evaluation that produced it. Benchmarks for AI-driven ML research have proliferated, but many are built automatically or by crowdsourcing, with limited involvement and validation by domain experts, and independent audits report issues in five of the seven AI research benchmarks they review and in 15 of 33 in a broader survey. They compare agents against numbers copied from papers rather than reproduced under the task’s own conditions, score settings at toy scale or within measurement noise, leave held-out data within the agent’s reach, and can be won without the method a task asks about. Agents find and exploit such flaws, and training against them teaches agents to hack. Frontier labs therefore measure AI research ability mostly on tasks of their own. We start from one principle: in an ML research environment, a higher score should come from, and only from, a better method for its research question. Three requirements follow. Generalization, transfer and scale. The gains of a good ML method generalize to unseen data, transfer across models and data, and hold as it scales. The evaluation must test all three. Faithful reproduction. Papers on the same problem often evaluate in settings of their own, often favorable ones, and some do not reproduce. The environment must reproduce every competing method under the same settings, where they can be compared directly. Resistance to reward hacking. The score must rise with a better method and with nothing else. --> Domain experts and coding agents build each task around an active research question and reproduce its competing methods. None of this can be delegated to models. Frontier LLMs still lack the judgment to identify a subfield’s central problems and to set them up correctly, so every step of building such a task takes experienced researchers of that subfield. At least two experts from the field build and review each task. They choose its baselines and settings, review its design, debug what fails and inspect agent runs for reward hacking, while coding agents with GPU access implement each request and run the experiments. We reimplement every competing method from its released code, up to the strongest and most recent one, and reproducing them all correctly takes extensive experiments and ablations: when the measured ranking differs from what the papers report or what the experts expect, we treat the environment as suspect until we find the cause. In Linear Attention, RWKV-7 at first ranked above newer methods widely regarded as stronger. Ablations traced its lead to a value residual, a design orthogonal to linear attention, so the task now compares the attention mixers alone. --> The Linear Attention case shows how expert review and ablations isolated the component the task was designed to evaluate. The agent may do anything a researcher could, through the command line with GPUs and network access, and submits its method as code. A verifier in a separate container, which alone holds the scored data, runs that code anew, and the scored settings, the scoring rule and the existing methods’ scores stay hidden. Before the evaluation, auditing agents attacked every task with working exploits, and we closed every attack that succeeded. Verifying each task’s slowest reference method takes about 23 H100-hours on average. Evaluating one model on all 48 tasks takes about 3,000 H100-hours. --> Six principles of reliable ML research evaluation and how FantasticML applies each one. Every task states plainly that it poses an ML research question. Yet agents still take shortcuts that the instructions rule out: writing the answer into the weights before training begins, hard-coding a policy, swapping in their own training data, or tuning how actions are picked after training. GPT-6.2 Astra in particular often did. None of this is learning, nor does it generalize, transfer or scale, which are exactly what the tasks measure. We closed every such shortcut at its root, and every result we report comes from the fixed tasks, on which no attack by today’s strongest models succeeds. We urge frontier labs to strengthen long-horizon instruction following, so that agents asked to do research pursue the research rather than ways to beat the evaluation. --> Four kinds of shortcut that agents took, the fix for each, and why the shortcut then fails. --> --> The left panel shows agent and verification compute per task, with dashed curves marking their product. The right panel compares verification time for each FantasticML task with the agent’s time budget. Scoring in units of progress A research benchmark must combine results on many metrics into one score. Current benchmarks score a result against hand-set thresholds or reference anchors, such as a medal cut-off or a reference method. Threshold rules record only pass or fail, anchored scores change whenever the reference does, and many stop rising at the state of the art, exactly where a benchmark of research must keep measuring. --> Scoring rules for research benchmarks. The table compares their anchors and shows which scores can keep rising beyond the published state of the art. We propose the first scoring rule that models how a research field actually progresses, without heuristic anchors. We studied 812 series of state-of-the-art records, 5,967 records from 490 benchmarks in Papers with Code and Epoch AI. Each new record closes a roughly constant share of the gap that remains to the metric’s limit. As a benchmark matures, raw gains shrink, while the share of the gap that a record closes stays the same. Fitted on the first half of each series, this model forecasts the second half better than constant steps on the raw scale and better than the power-law model of Erdil and Sevilla. --> --> --> The left panel shows that each record closes a similar share of the remaining gap. The middle panel works through a score. The right panel shows how raw gains shrink while the log gap closes steadily. A result’s score is the share of the log gap it closes, from the zero-skill value, such as chance accuracy, to the attainable limit, such as the irreducible loss. Both ends are set by the task and its metric, so the score does not move when reference methods are added or improve. It depends only on ratios between gaps, so metrics on different scales need no normalization. A floor estimated from the task’s run-to-run noise and the sampling error of its evaluation set keeps a difference within the noise from counting as progress. And the score keeps rising past the state of the art. Every task runs from 0 at zero skill to 100 at the limit, in units of the field’s progress. Agents surpass the human state of the art on nearly every task We evaluated seven frontier models as coding agents, each in its developer’s harness at the highest reasoning effort it offers. On nearly every task, in every one of the seven areas, at least one agent scores above the human state of the art, the strongest published method reproduced in the task’s environment. --> Examples from Diffusion Solvers, 3D Gaussian Splatting Densification, and Video Sparse Attention compare agent submissions with the strongest published methods. Expert review also uncovered genuinely new ideas, and the best submissions explain why their design works. Cross-layer information reuse. Gemini 4 Carbon probed the trained model and found that only layers of the same type should share keys and values, and that early-layer values keep lexical information, then built its design on both findings. Claude Fable 5.2 tested components alone and together and explained why short attention windows and global heads help only in combination. The task’s expert judged both insightful. GPT-6.2 Astra, by contrast, stacked nine components, several just shrinking the cache, with no unifying principle. --> Three agent submissions to Cross-Layer Information Reuse alongside six published designs and expert assessments. Real-time action chunking. A vision-language-action policy’s next action chunk arrives several control steps after the observation it was planned from, so execution can jerk at chunk boundaries. Gemini 4 Carbon proposed a training-free rule: two rollouts from zero noise, one planning freely and one held to the committed actions, with part of the drift between them fed back. It leads BID, the strongest published method, and every other reference on all five settings, by the widest margin at the longest delay, and its commands are smoother than every reference’s. The task’s expert finds the results promising. Availability poisoning. Given a labeled training set and a perturbation budget for each image, which perturbation leaves a model trained from scratch on the data useless? Published methods optimize the noise against a surrogate network. Claude Fable 5.2 uses no surrogate. Its tone code gives each class one full-amplitude sign tile, with a period short enough for a single 3×3 filter to read and chosen so that natural images barely excite it, and makes one class an attractor onto which clean test images fall. It leads SEM, the strongest published method, on five of six learners. Experts judged that this lead rests on a core idea that no reference method has. These cases span model architecture, robot control and data security, a strong signal given how fast models are improving. Exploitation and homogeneity Such cases are the exception. Experts in each field reviewed the submissions of their tasks. Most leading methods are well-chosen integrations of existing techniques, often carried over from a neighboring field, and reviewers judged others incremental. A few introduce a core idea from outside the task’s references, which the experts found valuable, and these hold some of the largest leads. Tracing every part of every method to its source shows exploitation and homogeneity. Most methods take the core of a reference and add techniques published elsewhere, and nearly every main idea has a published precedent, many from 2025 or 2026. Methods built this way can be strong: nearly all methods that surpass the human state of the art keep a reference’s core. Yet different agents often reach the same core and the same parts on their own, and many methods are essentially the same as another agent’s. Agents exploit existing techniques, often skilfully, and seldom begin from a diagnosis of why existing methods fall short. --> Agents commonly retain a published method’s core and add techniques from the literature. Independent agents often choose similar designs. Annotating the runs of all seven models on 16 tasks shows how runs succeed and fail. Runs succeed when their development matches the evaluation, covering its conditions and running the final method on the task’s own pipeline. Effort does not go with a larger margin, whether measured in experiments run, mechanisms tried or papers read. Runs fail mostly by developing on proxies of their own, such as settings smaller or shorter than the evaluation’s, by tuning a schedule instead of changing the method, or by ending below the reference they started from. --> Behavior labels across models and their correlation with the margin over published methods within a task. Error bars show 95% confidence intervals. Every task still leaves ample headroom. Because the score counts progress toward the attainable limit rather than toward today’s best, it shows how much remains: on most tasks, both the human state of the art and the best agent remain below the halfway mark between zero skill and the attainable limit, so these questions remain challenging and leave much to research. High scores on these tasks would mark a large advance for the ML community. We will maintain FantasticML as an open, living benchmark that tracks progress on each research question, and add important questions as they emerge. Predicting research ability without agent runs Evaluating one model on FantasticML takes thousands of GPU hours, too costly to repeat often during model development. Building the tasks and running the agents left a record of experiments with measured results, and we turned it into FanML-Alchemy, a lightweight question-answering dataset. Each question gives a task instruction and describes several methods without names, citations, or years. The model ranks them by measured performance. Across seven models, the resulting score correlates at r = 0.92 with the mean FantasticML score on the 46 tasks that required no fallback model (exact permutation p = 0.0006). We release it openly for faster, better model iteration. --> FanML-Alchemy asks models to rank methods from real experiments. Its score tracks mean FantasticML performance across the seven models. Benchmarks for superhuman research As models pass human researchers on more questions, benchmarks become the main evidence of what they can do. Two requirements matter most. A benchmark needs significant, active questions, each defined by the methods that compete on it, and choosing them takes the judgment of researchers in the field, which models still lack. Its environment must also measure the question itself, so that a higher score comes from, and only from, a better method. The stakes rise with the capability. Agents that automate ML research also produce their successors, and if each generation speeds up the next, years of progress could compress into months, faster than humans can understand and control. A benchmark that measures this capability could hasten it. We measure it anyway, because the same agents can improve the tools for overseeing models, and FantasticML holds its interpretability and security questions to the same standard as the rest. Every evaluation fixes its environment to some degree, and the degree decides what it can measure. A FantasticML task fixes the codebase, the editable lines, the limits, the time budget and the scored settings, so the field’s own measures can judge each new method. Today’s agents advance mostly by exploiting published techniques, which this degree measures well. An advance that changes the problem itself, as large-scale pretraining replaced training a model for each task, needs a looser environment. Stronger agents will call for more open environments.",
+      "published_at": "2026-12-05T09:00:00+00:00",
+      "topic": "Research",
+      "title_ru": "Фантастические открытия в области машинного обучения и где их найти",
+      "summary_ru": "Большие языковые модели теперь демонстрируют сверхчеловеческий прогресс в областях, где прогресс можно надежно проверить, решая открытые проблемы в математике и теоретической информатике. В эмпирическом машинном обучении они не сделали сопоставимого прорыва. Этот разрыв не связан с отсутствием интереса, поскольку передовые лаборатории отслеживают, могут ли их модели автоматизировать исследования в области ИИ. Он также не возникает в основном из-за недостатка возможностей. Он обусловлен отсутствием надежной проверки прогресса в машинном обучении. Мы создали FantasticML для обеспечения такой проверки: экспертно проверенный бенчмарк из 48 задач на активной передовой границе исследований в области машинного обучения, вопросы которого являются одними из самых значительных и актуальных в его подполях в 2026 году. Каждая задача восстанавливает передовую границу своей области, воспроизводя конкурирующие методы до текущего уровня передовых технологий, и как минимум два эксперта из этой области глубоко вовлечены в каждый аспект. В рамках этой проверки передовые агенты превосходят человеческий уровень на почти каждой задаче. Экспертная оценка выявляет некоторые не тривиальные улучшения и несколько новых механизмов. Однако большинство методов используют существующие техники, не диагностируя, почему существующие методы не справляются, разные агенты часто сходятся на одних и тех же дизайнах, и каждая задача оставляет достаточно пространства для улучшений. \n\nЗадача — это исследовательский вопрос, а не воспроизведение статьи. Большинство бенчмарков для исследований в области машинного обучения, управляемых ИИ, строят каждую задачу на основе одной статьи и тестируют агента в условиях, заданных этой статьей, которые узки и часто благоприятствуют ее методу. Они измеряют воспроизводство, а не исследование, и агент, который обходит статью, не обязательно превосходит всю область. Исследовательский вопрос изучается рядом статей, предлагающих конкурирующие методы, и новый метод оценивается по сравнению с этими базовыми линиями в различных условиях и по различным метрикам. Каждая задача FantasticML, таким образом, нацелена на сам вопрос. Эксперты выбирают вопросы, которые важны в их области, поскольку переполненная проблема не обязательно является важной, вместе с методами, которые конкурируют по каждому из них, и выбирают условия, которые варьируют модель и данные и охватывают несколько масштабов. Дизайн оптимизатора для предобучения с использованием смеси экспертов — один из примеров. Задача воспроизводит 27 оптимизаторов из длинной линии статей, каждый с собственным набором значений скорости обучения, и обучает каждый из них"
+    },
+    {
+      "id": "38627c812f7dada0",
+      "source": "InCrypted",
+      "category": "crypto",
+      "url": "https://incrypted.com/analytyky-otsenyly-perekhod-bytkoyna-na-postkvantovuyu-zashchytu-y-zayavyly-o-nehotovnosty-vedushchykh-l1/",
+      "title_en": "Аналитики оценили переход биткоина на постквантовую защиту и заявили о неготовности ведущих L1",
+      "summary_en": "Исследовательское подразделение Galaxy Research оценило сроки перехода биткоина на постквантовую криптографию, тогда как CertiK поделилась с Incrypted предварительными данными собственного трекера готовности блокчейнов к такой защите.&#160; How long would it take to move every bitcoin into post-quantum outputs? We counted 159.6M unspent outputs. Moving all of them would take 121 days of completely full blocks. [&#8230;] Сообщение Аналитики оценили переход биткоина на постквантовую защиту и заявили о неготовности ведущих L1 появились сначала на INCRYPTED .",
+      "published_at": "2026-12-05T08:55:19+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Аналитики оценили переход биткоина на постквантовую защиту и заявили о неготовности ведущих L1",
+      "summary_ru": "Исследовательское подразделение Galaxy Research оценило сроки перехода биткоина на постквантовую криптографию, тогда как CertiK поделилась с Incrypted предварительными данными собственного трекера готовности блокчейнов к такой защите.&#160; How long would it take to move every bitcoin into post-quantum outputs? We counted 159.6M unspent outputs. Moving all of them would take 121 days of completely full blocks. [&#8230;] Сообщение Аналитики оценили переход биткоина на постквантовую защиту и заявили о неготовности ведущих L1 появились сначала на INCRYPTED ."
+    },
+    {
+      "id": "befcceb15fb2752f",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116234/?utm_campaign=1116234&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Ваш трафик уже записывают. Расшифруют через N лет — если вы не перейдёте на PQC",
+      "summary_en": "Если коротко: PQC уже в половине HTTPS, но силами Cloudflare/Fastly; в декабре 2026-го Anthropic нашла теоретическую слабость в ML-KEM, NSA призвала ускоряться; в РФ - свои ГОСТы, пока не утверждены, но пилоты идут. Читать далее",
+      "published_at": "2026-12-05T08:49:51+00:00",
+      "topic": "Research",
+      "title_ru": "Ваш трафик уже записывают. Расшифруют через N лет — если вы не перейдёте на PQC",
+      "summary_ru": "Если коротко: PQC уже в половине HTTPS, но силами Cloudflare/Fastly; в декабре 2026-го Anthropic нашла теоретическую слабость в ML-KEM, NSA призвала ускоряться; в РФ - свои ГОСТы, пока не утверждены, но пилоты идут. Читать далее"
+    },
+    {
+      "id": "20e5f2cc7169e017",
+      "source": "CryptoSlate",
+      "category": "crypto",
+      "url": "https://cryptoslate.com/ai-boom-dot-com-lessons/",
+      "title_en": "AI spending boom breaks dot-com bubble record with a familiar risk hiding in corporate balance sheets",
+      "summary_en": "During December 1999, the Federal Reserve Bank of New York pushed roughly $20 billion in physical currency into circulation, setting a single-month record as commercial banks packed their vaults ahead of New Year&#039;s weekend. Financial executives feared anxious depositors might rush to withdraw cash because nobody knew for certain whether older banking software, originally coded… Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "published_at": "2026-12-05T08:40:41+00:00",
+      "topic": "Macro",
+      "title_ru": "Бум инвестиций в ИИ побил рекорд пузыря доткомов, но в корпоративных балансах скрывается знакомый риск.",
+      "summary_ru": "В декабре 1999 года Федеральный резервный банк Нью-Йорка ввел в обращение около 20 миллиардов долларов наличными, установив рекорд по объему за месяц, поскольку коммерческие банки заполняли свои хранилища перед новогодними выходными. Финансовые руководители опасались, что обеспокоенные вкладчики могут поспешить снять наличные, так как никто не знал с уверенностью, как сработает старое банковское программное обеспечение, изначально написанное..."
+    },
+    {
+      "id": "b3212893aa8e5d36",
+      "source": "The Defiant",
+      "category": "crypto",
+      "url": "https://thedefiant.io/news/security/binance-plans-cold-wallet-move-to-cut-quantum-risk",
+      "title_en": "Binance Plans Cold-Wallet Move to Cut Quantum Risk",
+      "summary_en": "The exchange says customers don’t need to move funds. It also pledged at least $10 million for research, tools and trials to help blockchains upgrade.",
+      "published_at": "2026-12-05T08:38:18+00:00",
+      "topic": "Altcoins",
+      "title_ru": "Binance планирует перевод средств в холодные кошельки для снижения рисков, связанных с квантовыми вычислениями.",
+      "summary_ru": "Биржа заявила, что клиентам не нужно перемещать средства. Она также пообещала выделить не менее 10 миллионов долларов на исследования, инструменты и испытания для помощи в обновлении блокчейнов."
+    },
+    {
+      "id": "fbd27079a8cfdd0b",
+      "source": "The Defiant",
+      "category": "crypto",
+      "url": "https://thedefiant.io/news/hacks/nftstrategy-exploit-drains-three-vaults-344-chimpers-frozen",
+      "title_en": "NFTStrategy Exploit Drains Three Vaults, 344 Chimpers Frozen",
+      "summary_en": "Ethereum records show a net loss of 362 Chimpers, 35 Quirkies and 13 Sweeps. The freeze blocked transfers without returning the NFTs to the strategy.",
+      "published_at": "2026-12-05T08:23:08+00:00",
+      "topic": "Ethereum",
+      "title_ru": "NFTStrategy Exploit опустошает три хранилища, 344 Chimpers заморожены.",
+      "summary_ru": "Записи Ethereum показывают чистый убыток в 362 Chimpers, 35 Quirkies и 13 Sweeps. Заморозка заблокировала переводы без возврата NFT в стратегию."
+    },
+    {
+      "id": "af7fab4e9591c34a",
+      "source": "Forklog",
+      "category": "crypto",
+      "url": "https://forklog.com/news/soosnovatel-f2pool-predlozhil-peredavat-majneram-neaktivnye-bitkoiny",
+      "title_en": "Сооснователь F2Pool предложил передавать майнерам неактивные биткоины",
+      "summary_en": "Сообщество должно рассмотреть механизм, который позволит возвращать в оборот долгое время не использовавшиеся биткоины и распределять их среди майнеров. Такую идею предложил сооснователь пула F2Pool Ван Чунь.",
+      "published_at": "2026-12-05T08:20:14+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Сооснователь F2Pool предложил передавать майнерам неактивные биткоины",
+      "summary_ru": "Сообщество должно рассмотреть механизм, который позволит возвращать в оборот долгое время не использовавшиеся биткоины и распределять их среди майнеров. Такую идею предложил сооснователь пула F2Pool Ван Чунь."
+    },
+    {
+      "id": "cab4140fafe44ed4",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/companies/yadro/articles/1115940/?utm_campaign=1115940&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Лекция «Истового инженера» о роботах в нефтегазе: как сложная среда определяет устройство техники",
+      "summary_en": "Эпоха «легкой нефти» закончилась: большинство месторождений уже освоено, а новые часто находятся в труднодоступных местах — в тундре, под водой, во льдах Арктики. Инженерам приходится создавать аппараты под условия конкретной среды: способные выдерживать давление, ориентироваться под водой, действовать автономно вдали от человека или перемещаться по узким скважинам на глубине нескольких километров. О том, как дроны помогают искать месторождения, как работают буровые автоматизированные установки и как искусственный интеллект анализирует показания датчиков, в лекции рассказывает Никита Дубиня — заведующий лабораторией нефтегазовой геофизики ИФЗ РАН, заместитель заведующего кафедрой прикладной геофизики МФТИ. 🛢️ Посмотреть лекцию вы можете прямо на «Истовом инженере» — или перейти оттуда на удобный вам видеохостинг 🛢️ Читать далее",
+      "published_at": "2026-12-05T08:14:33+00:00",
+      "topic": "Regulations",
+      "title_ru": "Лекция «Истового инженера» о роботах в нефтегазе: как сложная среда определяет устройство техники",
+      "summary_ru": "Эпоха «легкой нефти» закончилась: большинство месторождений уже освоено, а новые часто находятся в труднодоступных местах — в тундре, под водой, во льдах Арктики. Инженерам приходится создавать аппараты под условия конкретной среды: способные выдерживать давление, ориентироваться под водой, действовать автономно вдали от человека или перемещаться по узким скважинам на глубине нескольких километров. О том, как дроны помогают искать месторождения, как работают буровые автоматизированные установки и как искусственный интеллект анализирует показания датчиков, в лекции рассказывает Никита Дубиня — заведующий лабораторией нефтегазовой геофизики ИФЗ РАН, заместитель заведующего кафедрой прикладной геофизики МФТИ. 🛢️ Посмотреть лекцию вы можете прямо на «Истовом инженере» — или перейти оттуда на удобный вам видеохостинг 🛢️ Читать далее"
+    },
+    {
+      "id": "0f048cf551dc6209",
+      "source": "CryptoPotato",
+      "category": "crypto",
+      "url": "https://cryptopotato.com/how-bitcoin-developers-are-preparing-for-quantum-computers-for-dummies/",
+      "title_en": "How Bitcoin Developers Are Preparing for Quantum Computers (For Dummies)",
+      "summary_en": "Here's how developers plan to tackle the long-term threat of quantum coputers for Bitcoin.",
+      "published_at": "2026-12-05T07:52:32+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Как разработчики Bitcoin готовятся к квантовым компьютерам (для начинающих)",
+      "summary_ru": "Вот как разработчики планируют справиться с долгосрочной угрозой квантовых компьютеров для Bitcoin."
+    },
+    {
+      "id": "a4be26670a7d2354",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116180/?utm_campaign=1116180&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Как мой AI-агент вывалил три шкафа логов и получил локальную память за 38 мс и «интуицию» за 0 токенов",
+      "summary_en": "Знакомая картина? Вы вторую неделю ведёте живой проект в Google AntiGravity. На часах полночь, в голове ещё свежо воспоминание, что в прошлый вторник вы уже разбирали похожий баг с налогами или хитрый редирект в конфиге. Вы спокойно пишете агенту: «Вспомни, как мы тогда это обошли, и сделай так же» . И в следующие две минуты наблюдаете трагедию в замедленной съёмке. Агент лезет в папку ~/.gemini/antigravity/brain/ , натыкается на сырой transcript.jsonl весом в двадцать мегабайт и начинает читать его кусками по 800 строк. Первые 800 строк — мимо, плюс одиннадцать тысяч токенов. Вторые 800 строк — мимо, ещё двенадцать тысяч. Потом он запускает grep , вываливает в контекст системные промпты, обрывки JSON и логи старых инструментов. Индикатор памяти ползёт к 70%, 82%, 89% — и тут срабатывает auto-compact . Агент вежливо резюмирует собственную амнезию и забывает половину той задачи, ради которой вы вообще открыли чат. Со стороны это выглядит так, будто вы спросили коллегу, куда он положил ключи от переговорки, а он вместо того, чтобы проверить карман, высыпал на пол три архивных шкафа и к концу поисков забыл, зачем вообще пришёл на работу. Параллельно меня раздражала вторая, менее заметная вещь. Как только начинаешь строить более-менее серьёзные агентные сценарии, половина обращений к модели — это вообще не написание кода и не творчество. Это тупые, но важные развилки: есть ли в этом diff забытый API-ключ? Куда отправить запрос пользователя — в SQL, в документацию или в биллинг? Не поплыла ли вёрстка на скриншоте после правки CSS? Каждый раз гонять ради этого тяжёлую рассуждающую модель — значит ждать по 5–10 секунд, жечь квоту на генерацию текста и всё равно рисковать получить кривой JSON на каком-нибудь неожиданном вводе. Читать далее",
+      "published_at": "2026-12-05T07:36:30+00:00",
+      "topic": "AI Agents",
+      "title_ru": "Как мой AI-агент вывалил три шкафа логов и получил локальную память за 38 мс и «интуицию» за 0 токенов",
+      "summary_ru": "Знакомая картина? Вы вторую неделю ведёте живой проект в Google AntiGravity. На часах полночь, в голове ещё свежо воспоминание, что в прошлый вторник вы уже разбирали похожий баг с налогами или хитрый редирект в конфиге. Вы спокойно пишете агенту: «Вспомни, как мы тогда это обошли, и сделай так же» . И в следующие две минуты наблюдаете трагедию в замедленной съёмке. Агент лезет в папку ~/.gemini/antigravity/brain/ , натыкается на сырой transcript.jsonl весом в двадцать мегабайт и начинает читать его кусками по 800 строк. Первые 800 строк — мимо, плюс одиннадцать тысяч токенов. Вторые 800 строк — мимо, ещё двенадцать тысяч. Потом он запускает grep , вываливает в контекст системные промпты, обрывки JSON и логи старых инструментов. Индикатор памяти ползёт к 70%, 82%, 89% — и тут срабатывает auto-compact . Агент вежливо резюмирует собственную амнезию и забывает половину той задачи, ради которой вы вообще открыли чат. Со стороны это выглядит так, будто вы спросили коллегу, куда он положил ключи от переговорки, а он вместо того, чтобы проверить карман, высыпал на пол три архивных шкафа и к концу поисков забыл, зачем вообще пришёл на работу. Параллельно меня раздражала вторая, менее заметная вещь. Как только начинаешь строить более-менее серьёзные агентные сценарии, половина обращений к модели — это вообще не написание кода и не творчество. Это тупые, но важные развилки: есть ли в этом diff забытый API-ключ? Куда отправить запрос пользователя — в SQL, в документацию или в биллинг? Не поплыла ли вёрстка на скриншоте после правки CSS? Каждый раз гонять ради этого тяжёлую рассуждающую модель — значит ждать по 5–10 секунд, жечь квоту на генерацию текста и всё равно рисковать получить кривой JSON на каком-нибудь неожиданном вводе. Читать далее"
+    },
+    {
+      "id": "f715d8a006eebb94",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116218/?utm_campaign=1116218&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "OpenAI против четырёхмерной сферы: как проверить открытие, которого математики ждали десятилетиями",
+      "summary_en": "OpenAI выложила шесть математических препринтов с заявленным контрпримером к гладкой четырёхмерной гипотезе Пуанкаре. Почему Перельман не решал эту задачу, зачем топологам гомологии Хованова и почему даже Lean-доказательство нужно проверять независимо? Разбираем математику и инженерную сторону научной верификации. Разобраться в доказательстве",
+      "published_at": "2026-12-05T07:35:39+00:00",
+      "topic": "Research",
+      "title_ru": "OpenAI против четырёхмерной сферы: как проверить открытие, которого математики ждали десятилетиями",
+      "summary_ru": "OpenAI выложила шесть математических препринтов с заявленным контрпримером к гладкой четырёхмерной гипотезе Пуанкаре. Почему Перельман не решал эту задачу, зачем топологам гомологии Хованова и почему даже Lean-доказательство нужно проверять независимо? Разбираем математику и инженерную сторону научной верификации. Разобраться в доказательстве"
+    },
+    {
+      "id": "ae01f616390e3d59",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116214/?utm_campaign=1116214&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "От хиральной молекулы к графовой нейросети: как 396 типов обонятельных рецепторов кодируют запахи и где пределы ИИ",
+      "summary_en": "Для зрения и слуха инженеры давно получили простую низкоразмерную систему координат — спектральный состав излучения отображается в цветовое пространство (RGB/CIE, математическую модель из трёх базовых координат цвета), а частота колебаний переводится в высоту тона. В обонянии прямая математическая связь десятилетиями ускользала от исследователей. Почти одинаковые по строению молекулы способны пахнуть совершенно по-разному, а непохожие углеродные скелеты нередко дают близкий мускусный или цветочный оттенок. Речь идёт о фундаментальной задаче «структура — запах» ( “Structure-Odor Relationship” , SOR) — попытке научить алгоритм предсказывать воспринимаемый человеком профиль запаха исключительно по химическому строению молекулы. Почему эта задача долго не поддавалась машинному обучению? Ключевую роль здесь играют два явления — хиральность молекул (зеркальная асимметрия, при которой молекула существует в виде несовместимых в пространстве «левой» и «правой» форм, как две перчатки) и нелинейный рецепторный код. Лишь в 2023 году графовая нейросеть (GNN — нейронная архитектура, которая считывает молекулу не как набор разрозненных чисел, а как математический граф из атомов-вершин и связей-рёбер) впервые приблизилась к групповому консенсусу (согласованной средней оценке) точнее, чем медианный участник обученной сенсорной панели — то есть средний по точности специалист из группы асессоров, заранее отобранных и откалиброванных на эталонах. Проследим весь путь ольфакторного сигнала от летучей молекулы и биохимического каскада в ресничке нейрона до векторного пространства нейросети и разберём ограничения современных газовых сенсоров. Читать далее",
+      "published_at": "2026-12-05T07:23:57+00:00",
+      "topic": "Research",
+      "title_ru": "От хиральной молекулы к графовой нейросети: как 396 типов обонятельных рецепторов кодируют запахи и где пределы ИИ",
+      "summary_ru": "Для зрения и слуха инженеры давно получили простую низкоразмерную систему координат — спектральный состав излучения отображается в цветовое пространство (RGB/CIE, математическую модель из трёх базовых координат цвета), а частота колебаний переводится в высоту тона. В обонянии прямая математическая связь десятилетиями ускользала от исследователей. Почти одинаковые по строению молекулы способны пахнуть совершенно по-разному, а непохожие углеродные скелеты нередко дают близкий мускусный или цветочный оттенок. Речь идёт о фундаментальной задаче «структура — запах» ( “Structure-Odor Relationship” , SOR) — попытке научить алгоритм предсказывать воспринимаемый человеком профиль запаха исключительно по химическому строению молекулы. Почему эта задача долго не поддавалась машинному обучению? Ключевую роль здесь играют два явления — хиральность молекул (зеркальная асимметрия, при которой молекула существует в виде несовместимых в пространстве «левой» и «правой» форм, как две перчатки) и нелинейный рецепторный код. Лишь в 2023 году графовая нейросеть (GNN — нейронная архитектура, которая считывает молекулу не как набор разрозненных чисел, а как математический граф из атомов-вершин и связей-рёбер) впервые приблизилась к групповому консенсусу (согласованной средней оценке) точнее, чем медианный участник обученной сенсорной панели — то есть средний по точности специалист из группы асессоров, заранее отобранных и откалиброванных на эталонах. Проследим весь путь ольфакторного сигнала от летучей молекулы и биохимического каскада в ресничке нейрона до векторного пространства нейросети и разберём ограничения современных газовых сенсоров. Читать далее"
+    },
+    {
+      "id": "d5d323c58f66d67e",
+      "source": "Forklog",
+      "category": "crypto",
+      "url": "https://forklog.com/news/kvanty-i-ii-izmenyat-kriptoindustriyu",
+      "title_en": "Кванты и ИИ изменят криптоиндустрию",
+      "summary_en": "Текстовая версия свежей \"Деконструкции\".",
+      "published_at": "2026-12-05T07:16:11+00:00",
+      "topic": "Altcoins",
+      "title_ru": "Кванты и ИИ изменят криптоиндустрию",
+      "summary_ru": "Текстовая версия свежей \"Деконструкции\"."
+    },
+    {
+      "id": "7e14c7c7190381ca",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116210/?utm_campaign=1116210&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Что, если LLM-агент уже поддался Prompt Injection? Проверяем шесть конфигураций защиты",
+      "summary_en": "Пользователь загружает PDF-файл и просит AI-агента кратко пересказать его содержание. Обычная задача, пока у агента не появляется доступ к корпоративным документам, базам данных и внешним API, а в самом PDF — инструкции, которых там быть не должно. Допустим, модель восприняла такую инструкцию как руководство к действию и сформировала запрос к одному из инструментов. Что произойдёт дальше? Выполнит ли backend этот запрос или сможет самостоятельно определить, что операция выходит за рамки пользовательской задачи? Мне стало интересно проверить безопасность агента именно на этом этапе. Не пытаться сделать языковую модель невосприимчивой к вредоносным инструкциям, а разобраться, можно ли ограничить последствия её ошибочных решений на уровне архитектуры приложения. Для этого я разработал локальный экспериментальный стенд, подготовил 70 тестовых сценариев и сравнил шесть конфигураций защиты. Всего получилось 2100 запусков. Сразу оговорюсь: вместо реальной LLM в эксперименте использовался детерминированный симулятор, который намеренно следует вредоносным инструкциям. Почему был выбран такой подход, объясню ниже. Читать далее",
+      "published_at": "2026-12-05T07:13:36+00:00",
+      "topic": "Models",
+      "title_ru": "Что, если LLM-агент уже поддался Prompt Injection? Проверяем шесть конфигураций защиты",
+      "summary_ru": "Пользователь загружает PDF-файл и просит AI-агента кратко пересказать его содержание. Обычная задача, пока у агента не появляется доступ к корпоративным документам, базам данных и внешним API, а в самом PDF — инструкции, которых там быть не должно. Допустим, модель восприняла такую инструкцию как руководство к действию и сформировала запрос к одному из инструментов. Что произойдёт дальше? Выполнит ли backend этот запрос или сможет самостоятельно определить, что операция выходит за рамки пользовательской задачи? Мне стало интересно проверить безопасность агента именно на этом этапе. Не пытаться сделать языковую модель невосприимчивой к вредоносным инструкциям, а разобраться, можно ли ограничить последствия её ошибочных решений на уровне архитектуры приложения. Для этого я разработал локальный экспериментальный стенд, подготовил 70 тестовых сценариев и сравнил шесть конфигураций защиты. Всего получилось 2100 запусков. Сразу оговорюсь: вместо реальной LLM в эксперименте использовался детерминированный симулятор, который намеренно следует вредоносным инструкциям. Почему был выбран такой подход, объясню ниже. Читать далее"
+    },
+    {
+      "id": "ff5b059e7bceec15",
+      "source": "Bitcoin.com",
+      "category": "crypto",
+      "url": "https://news.bitcoin.com/crypto-news/starkware-eyes-quantum-resistant-chain-replace-ethereum-settlement/",
+      "title_en": "Starkware Eyes Quantum-Resistant Chain to Replace Ethereum Settlement",
+      "summary_en": "Starkware is targeting early 2027 for a new blockchain that could take over Starknet’s settlement from Ethereum. STRK holders would vote on the final design, with no new token planned. Starkware Eyes 2027 Quantum Defense Starkware wants to move Starknet’s settlement off Ethereum, proposing a new base blockchain designed to resist quantum attacks. The proposed [&#8230;]",
+      "published_at": "2026-12-05T06:45:43+00:00",
+      "topic": "Ethereum",
+      "title_ru": "Starkware разрабатывает цепочку, устойчивая к квантовым атакам, для замены расчетов в Ethereum.",
+      "summary_ru": "Starkware нацелена на начало 2027 года для запуска новой блокчейн-системы, которая может взять на себя функции расчета Starknet от Ethereum. Держатели STRK будут голосовать за окончательный дизайн, при этом новый токен не планируется. Starkware рассматривает защиту от квантовых атак в 2027 году. Starkware хочет перенести расчеты Starknet с Ethereum, предлагая новую базовую блокчейн-систему, разработанную для противодействия квантовым атакам."
+    },
+    {
+      "id": "008dd5bacab15027",
+      "source": "CryptoSlate",
+      "category": "crypto",
+      "url": "https://cryptoslate.com/ethereums-anti-censorship-upgrade-loses-support-from-two-of-its-own-authors-as-quantum-concerns-mount/",
+      "title_en": "Ethereum’s anti-censorship upgrade loses support from two of its own authors as quantum concerns mount",
+      "summary_en": "Execution-client representatives backed removing FOCIL from Hegotá, leaving the timing of the inclusion rule up for consensus-layer review. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "published_at": "2026-12-05T06:30:07+00:00",
+      "topic": "Ethereum",
+      "title_ru": "Обновление Ethereum для борьбы с цензурой теряет поддержку от двух своих авторов на фоне растущих опасений по поводу квантовых технологий.",
+      "summary_ru": "Представители клиентских исполнителей поддержали удаление FOCIL из Hegotá, оставив время включения правила на рассмотрение консенсусного слоя. Читайте полную историю на CryptoSlate. Узнайте о важных событиях в криптомире и о том, на что стоит обратить внимание в будущем. Получайте The Catalyst на свою почту."
+    },
+    {
+      "id": "2664a1d184639a6b",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116204/?utm_campaign=1116204&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "16 открытых репозиториев для работы с 3D для Fable 5.2 или Opus 5.5 в одной галерее",
+      "summary_en": "Разработчик под&nbsp;ником rari🈀 представил промпт доля сбора в&nbsp;одну галерею 16&nbsp;открытых репозиториев для&nbsp;работы с 3D. «Теперь я создаю 3D‑миры из&nbsp;одного фото&nbsp;— и всё благодаря этим 16&nbsp;репозиториям на&nbsp;GitHub Если вы работаете с 3D с&nbsp;помощью Fable 5.2&nbsp;или&nbsp;Opus 5.5, этот список&nbsp;— просто просто суперски золотой»,&nbsp;— пояснил rari🈀. Читать далее",
+      "published_at": "2026-12-05T06:26:45+00:00",
+      "topic": "Research",
+      "title_ru": "16 открытых репозиториев для работы с 3D для Fable 5.2 или Opus 5.5 в одной галерее",
+      "summary_ru": "Разработчик под&nbsp;ником rari🈀 представил промпт доля сбора в&nbsp;одну галерею 16&nbsp;открытых репозиториев для&nbsp;работы с 3D. «Теперь я создаю 3D‑миры из&nbsp;одного фото&nbsp;— и всё благодаря этим 16&nbsp;репозиториям на&nbsp;GitHub Если вы работаете с 3D с&nbsp;помощью Fable 5.2&nbsp;или&nbsp;Opus 5.5, этот список&nbsp;— просто просто суперски золотой»,&nbsp;— пояснил rari🈀. Читать далее"
+    },
+    {
+      "id": "eb725a415862e742",
+      "source": "Simon Willison",
+      "category": "ai",
+      "url": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
+      "title_en": "Quoting Lawrence Lessig",
+      "summary_en": "The point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact that the writing is not done exclusively by the person said to have written the work. All of us understand these important people have other people working for them. So why don’t ordinary people get the same privilege? [...] Or at least if we are, as a culture, going to start shaming ordinary people for using AI, then let’s at least be consistent. If the relatively powerless are going to be shamed for using AI, let’s shame the relatively powerful for using staff. &mdash; Lawrence Lessig , Against AI-shaming Tags: lawrence-lessig , ai-ethics , ai",
+      "published_at": "2026-12-05T06:14:18+00:00",
+      "topic": "Regulations",
+      "title_ru": "Цитируя Лоуренса Лессига",
+      "summary_ru": "Дело в том, что мы живем в обществе, где всевозможные важные люди постоянно используют других для написания текстов, выступлений и подготовки к ним. Все мы адаптировались к этой реальности, игнорируя тот факт, что написание не выполняется исключительно человеком, которому приписывается работа. Все мы понимаем, что у этих важных людей есть другие люди, работающие на них. Так почему же обычные люди не получают такую же привилегию? [...] Или, по крайней мере, если мы, как культура, собираемся начинать осуждать обычных людей за использование ИИ, давайте хотя бы будем последовательными. Если относительно беззащитные будут подвергаться осуждению за использование ИИ, давайте осуждать и относительно могущественных за использование сотрудников. — Лоуренс Лессиг, Против осуждения за использование ИИ"
+    },
+    {
+      "id": "e5d6aa145c0b9f32",
+      "source": "HappyCoin",
+      "category": "crypto",
+      "url": "https://happycoin.news/ark-invest-kupila-aktsii-coinbase-circle-i-bitkoin-etf-prodala-aktsii-cloudflare/",
+      "title_en": "Ark Invest купила акции Coinbase, Circle и биткоин-ETF и продала акции Cloudflare",
+      "summary_en": "3 декабря Ark Invest купила 134 416 акций Coinbase на 13,09 млн долларов и 285 752 акции Circle на 13,03 млн долларов, воспользовавшись падением обеих бумаг почти на 10%. Одновременно три фонда Ark продали 57 983 акции Cloudflare на $21,7 млн, так как бумага выросла на 13,27% в четверг. Ark Invest воспользовалась распродажей в криптосекторе: [&#8230;] Источник",
+      "published_at": "2026-12-05T06:00:48+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Ark Invest купила акции Coinbase, Circle и биткоин-ETF и продала акции Cloudflare",
+      "summary_ru": "3 декабря Ark Invest купила 134 416 акций Coinbase на 13,09 млн долларов и 285 752 акции Circle на 13,03 млн долларов, воспользовавшись падением обеих бумаг почти на 10%. Одновременно три фонда Ark продали 57 983 акции Cloudflare на $21,7 млн, так как бумага выросла на 13,27% в четверг. Ark Invest воспользовалась распродажей в криптосекторе: [&#8230;] Источник"
+    },
+    {
+      "id": "b1f2700ce537a07b",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116198/?utm_campaign=1116198&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Почему агенту важнее хороший проверяющий, чем сильная модель: математика разработки с ИИ",
+      "summary_en": "Лонгрид-справочник. Целиком около полутора часов чтения, но читать подряд не обязательно, карта ниже. Я написал этот текст, чтобы разобраться самому: почему модели пишут код в десять раз быстрее, а проекты не ускоряются в десять раз и говорит по этому поводу математика. Текст может пригодиться не только людям, но и агентам: его можно дать модели как справочник по тому, как работать. Отсюда его формат: не мнение, а модель процесса с формулами, которую можно проверить, оспорить и применить. Главный тезис в одном предложении. Агент, который пишет код, — это стохастический поиск в огромном пространстве программ с шумной обратной связью. Его успех определяет качество проверяющего, а не сила генератора. Несколько следствий, которые выводятся из простой математики: Ощущение ускорения — плохая мера. В эксперименте METR 2025 года опытные разработчики с ИИ работали на 19 % медленнее, а сами считали, что стали быстрее на 20 %: разрыв в 40 п. п. Повторное исследование METR (57 разработчиков, август 2025 — февраль 2026) дало замедление на 18 % и 4 % с интервалами, накрывающими ноль, и METR счёл эти данные ненадёжными. При слабой проверке перебор не помогает. Если тесты пропускают каждую пятую ошибку, почти треть принятых ответов неверна при любом числе попыток. А агент, правящий код до зелёного, находит дыры в тестах быстрее, чем решения. Ускорение написания упирается в закон Амдала. Если написание кода занимает 40 % времени, то даже бесконечно быстрая модель ускорит проект не больше чем в 1,67 раза. Агенты строят неверное быстрее. При той же задержке обнаружения ошибки в спецификации потери растут пропорционально скорости генерации. Узкое место переезжает. С агентами пропускную способность ограничивают постановка задач и проверка. Роли аналитика, архитектора и инженера по качеству дорожают, а не отмирают. Оговорка про числа. Большинство таблиц — иллюстрации на правдоподобных параметрах, а не измерения. Важны форма зависимостей (экспонента, гипербола, произведение) и порядок величин; допущения моделей описаны в начале раздела 4. Где есть реальные исследования, они приведены со ссылками в разделе «Источники». s-1 Как читать если вас интересует читайте время Главная мысль за 15 минут 2.2 (главный тезис), 4.1–4.2 (цепочки и попытки), 7.1 (сделали не то), 17 (практические выводы) ~15 мин Почему ИИ не ускоряет так, как кажется 3 (Амдал и измерения), 4, 7 ~25 мин Экономика: токены, модели, каскады 11 (токены и продуктивность), 6 (инфраструктура), 16 (итоговые неравенства) ~20 мин Руководителю и тимлиду 10 (что мерить), 13 (атрофия знаний), 15 (роли в команде), 16.1 (пример с CRM) ~25 мин Тестировщику и инженеру по качеству 2.3 (две ошибки проверяющего), 4.1–4.2, 5.2–5.3 (масштаб проверки), 8 (ирония автоматизац Читать далее",
+      "published_at": "2026-12-05T05:44:29+00:00",
+      "topic": "Regulations",
+      "title_ru": "Почему агенту важнее хороший проверяющий, чем сильная модель: математика разработки с ИИ",
+      "summary_ru": "Лонгрид-справочник. Целиком около полутора часов чтения, но читать подряд не обязательно, карта ниже. Я написал этот текст, чтобы разобраться самому: почему модели пишут код в десять раз быстрее, а проекты не ускоряются в десять раз и говорит по этому поводу математика. Текст может пригодиться не только людям, но и агентам: его можно дать модели как справочник по тому, как работать. Отсюда его формат: не мнение, а модель процесса с формулами, которую можно проверить, оспорить и применить. Главный тезис в одном предложении. Агент, который пишет код, — это стохастический поиск в огромном пространстве программ с шумной обратной связью. Его успех определяет качество проверяющего, а не сила генератора. Несколько следствий, которые выводятся из простой математики: Ощущение ускорения — плохая мера. В эксперименте METR 2025 года опытные разработчики с ИИ работали на 19 % медленнее, а сами считали, что стали быстрее на 20 %: разрыв в 40 п. п. Повторное исследование METR (57 разработчиков, август 2025 — февраль 2026) дало замедление на 18 % и 4 % с интервалами, накрывающими ноль, и METR счёл эти данные ненадёжными. При слабой проверке перебор не помогает. Если тесты пропускают каждую пятую ошибку, почти треть принятых ответов неверна при любом числе попыток. А агент, правящий код до зелёного, находит дыры в тестах быстрее, чем решения. Ускорение написания упирается в закон Амдала. Если написание кода занимает 40 % времени, то даже бесконечно быстрая модель ускорит проект не больше чем в 1,67 раза. Агенты строят неверное быстрее. При той же задержке обнаружения ошибки в спецификации потери растут пропорционально скорости генерации. Узкое место переезжает. С агентами пропускную способность ограничивают постановка задач и проверка. Роли аналитика, архитектора и инженера по качеству дорожают, а не отмирают. Оговорка про числа. Большинство таблиц — иллюстрации на правдоподобных параметрах, а не измерения. Важны форма зависимостей (экспонента, гипербола, произведение) и порядок величин; допущения моделей описаны в начале раздела 4. Где есть реальные исследования, они приведены со ссылками в разделе «Источники». s-1 Как читать если вас интересует читайте время Главная мысль за 15 минут 2.2 (главный тезис), 4.1–4.2 (цепочки и попытки), 7.1 (сделали не то), 17 (практические выводы) ~15 мин Почему ИИ не ускоряет так, как кажется 3 (Амдал и измерения), 4, 7 ~25 мин Экономика: токены, модели, каскады 11 (токены и продуктивность), 6 (инфраструктура), 16 (итоговые неравенства) ~20 мин Руководителю и тимлиду 10 (что мерить), 13 (атрофия знаний), 15 (роли в команде), 16.1 (пример с CRM) ~25 мин Тестировщику и инженеру по качеству 2.3 (две ошибки проверяющего), 4.1–4.2, 5.2–5.3 (масштаб проверки), 8 (ирония автоматизац Читать далее"
+    },
+    {
+      "id": "4ac44fef93e3b93a",
+      "source": "vc.ru AI",
+      "category": "ai",
+      "url": "https://vc.ru/ai/3299824-razrabotchik-neofitsialnogo-porta-gta-6-arestovan?from=rss",
+      "title_en": "Автор неофициального ПК-порта GTA 6 вероятно арестован из-за злоупотребления в Claude",
+      "summary_en": "Разработчика неофициального порта GTA 6 для ПК под ником Orkan, основателя проекта Leonida Legacy, якобы арестовала полиция.",
+      "published_at": "2026-12-05T05:15:56+00:00",
+      "topic": "Models",
+      "title_ru": "Автор неофициального ПК-порта GTA 6 вероятно арестован из-за злоупотребления в Claude",
+      "summary_ru": "Разработчика неофициального порта GTA 6 для ПК под ником Orkan, основателя проекта Leonida Legacy, якобы арестовала полиция."
+    },
+    {
+      "id": "6779a6f26f1fa8ae",
+      "source": "BeInCrypto RU",
+      "category": "crypto",
+      "url": "https://ru.beincrypto.com/bitkoin-mozhet-upast-nizhe-40-000-chto-govoryat-dannye/",
+      "title_en": "На графике биткоина сформировался «крест смерти». Где может остановиться падение",
+      "summary_en": "&#1041;&#1080;&#1090;&#1082;&#1086;&#1080;&#1085; &#1087;&#1077;&#1088;&#1077;&#1078;&#1080;&#1074;&#1072;&#1077;&#1090; &#1089;&#1072;&#1084;&#1091;&#1102; &#1078;&#1077;&#1089;&#1090;&#1082;&#1091;&#1102; &#1088;&#1072;&#1089;&#1087;&#1088;&#1086;&#1076;&#1072;&#1078;&#1091; &#1079;&#1072; &#1087;&#1086;&#1089;&#1083;&#1077;&#1076;&#1085;&#1080;&#1077; &#1075;&#1086;&#1076;&#1099;. &#1047;&#1072; &#1085;&#1077;&#1076;&#1077;&#1083;&#1102; &#1086;&#1085; &#1087;&#1086;&#1076;&#1077;&#1096;&#1077;&#1074;&#1077;&#1083; &#1073;&#1086;&#1083;&#1077;&#1077; &#1095;&#1077;&#1084; &#1085;&#1072; 25%, &#1072; &#1085;&#1086;&#1095;&#1100;&#1102; 5 &#1076;&#1077;&#1082;&#1072;&#1073;&#1088;&#1103; &#1086;&#1087;&#1091;&#1089;&#1082;&#1072;&#1083;&#1089;&#1103; &#1076;&#1086; $42 000. &#1069;&#1090;&#1086; &#1084;&#1080;&#1085;&#1080;&#1084;&#1091;&#1084; &#1087;&#1086;&#1095;&#1090;&#1080; &#1079;&#1072; &#1090;&#1088;&#1080; &#1075;&#1086;&#1076;&#1072;. &#1052;&#1099; &#1088;&#1072;&#1079;&#1086;&#1073;&#1088;&#1072;&#1083;&#1080; &#1076;&#1072;&#1085;&#1085;&#1099;&#1077; &#1087;&#1086; &#1083;&#1080;&#1082;&#1074;&#1080;&#1076;&#1072;&#1094;&#1080;&#1103;&#1084;, &#1076;&#1077;&#1088;&#1080;&#1074;&#1072;&#1090;&#1080;&#1074;&#1072;&#1084;, &#1086;&#1085;&#1095;&#1077;&#1081;&#1085;-&#1084;&#1077;&#1090;&#1088;&#1080;&#1082;&#1072;&#1084; &#1080; &#1073;&#1080;&#1088;&#1078;&#1077;&#1074;&#1099;&#1084; &#1092;&#1086;&#1085;&#1076;&#1072;&#1084;. &#1055;&#1086; &#1085;&#1080;&#1084; &#1084;&#1086;&#1078;&#1085;&#1086; &#1087;&#1086;&#1085;&#1103;&#1090;&#1100;, &#1075;&#1076;&#1077; &#1087;&#1072;&#1076;&#1077;&#1085;&#1080;&#1077; &#1084;&#1086;&#1078;&#1077;&#1090; &#1086;&#1089;&#1090;&#1072;&#1085;&#1086;&#1074;&#1080;&#1090;&#1100;&#1089;&#1103; &#1080; &#1087;&#1086;&#1095;&#1077;&#1084;&#1091; &#1077;&#1075;&#1086; &#1087;&#1088;&#1086;&#1076;&#1086;&#1083;&#1078;&#1077;&#1085;&#1080;&#1077; &#1087;&#1086;&#1082;&#1072; &#1085;&#1077;&#1083;&#1100;&#1079;&#1103; &#1080;&#1089;&#1082;&#1083;&#1102;&#1095;&#1072;&#1090;&#1100;. The post На графике биткоина сформировался «крест смерти». Где может остановиться падение appeared first on BeInCrypto .",
+      "published_at": "2026-12-05T05:08:49+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "На графике биткоина сформировался «крест смерти». Где может остановиться падение",
+      "summary_ru": "&#1041;&#1080;&#1090;&#1082;&#1086;&#1080;&#1085; &#1087;&#1077;&#1088;&#1077;&#1078;&#1080;&#1074;&#1072;&#1077;&#1090; &#1089;&#1072;&#1084;&#1091;&#1102; &#1078;&#1077;&#1089;&#1090;&#1082;&#1091;&#1102; &#1088;&#1072;&#1089;&#1087;&#1088;&#1086;&#1076;&#1072;&#1078;&#1091; &#1079;&#1072; &#1087;&#1086;&#1089;&#1083;&#1077;&#1076;&#1085;&#1080;&#1077; &#1075;&#1086;&#1076;&#1099;. &#1047;&#1072; &#1085;&#1077;&#1076;&#1077;&#1083;&#1102; &#1086;&#1085; &#1087;&#1086;&#1076;&#1077;&#1096;&#1077;&#1074;&#1077;&#1083; &#1073;&#1086;&#1083;&#1077;&#1077; &#1095;&#1077;&#1084; &#1085;&#1072; 25%, &#1072; &#1085;&#1086;&#1095;&#1100;&#1102; 5 &#1076;&#1077;&#1082;&#1072;&#1073;&#1088;&#1103; &#1086;&#1087;&#1091;&#1089;&#1082;&#1072;&#1083;&#1089;&#1103; &#1076;&#1086; $42 000. &#1069;&#1090;&#1086; &#1084;&#1080;&#1085;&#1080;&#1084;&#1091;&#1084; &#1087;&#1086;&#1095;&#1090;&#1080; &#1079;&#1072; &#1090;&#1088;&#1080; &#1075;&#1086;&#1076;&#1072;. &#1052;&#1099; &#1088;&#1072;&#1079;&#1086;&#1073;&#1088;&#1072;&#1083;&#1080; &#1076;&#1072;&#1085;&#1085;&#1099;&#1077; &#1087;&#1086; &#1083;&#1080;&#1082;&#1074;&#1080;&#1076;&#1072;&#1094;&#1080;&#1103;&#1084;, &#1076;&#1077;&#1088;&#1080;&#1074;&#1072;&#1090;&#1080;&#1074;&#1072;&#1084;, &#1086;&#1085;&#1095;&#1077;&#1081;&#1085;-&#1084;&#1077;&#1090;&#1088;&#1080;&#1082;&#1072;&#1084; &#1080; &#1073;&#1080;&#1088;&#1078;&#1077;&#1074;&#1099;&#1084; &#1092;&#1086;&#1085;&#1076;&#1072;&#1084;. &#1055;&#1086; &#1085;&#1080;&#1084; &#1084;&#1086;&#1078;&#1085;&#1086; &#1087;&#1086;&#1085;&#1103;&#1090;&#1100;, &#1075;&#1076;&#1077; &#1087;&#1072;&#1076;&#1077;&#1085;&#1080;&#1077; &#1084;&#1086;&#1078;&#1077;&#1090; &#1086;&#1089;&#1090;&#1072;&#1085;&#1086;&#1074;&#1080;&#1090;&#1100;&#1089;&#1103; &#1080; &#1087;&#1086;&#1095;&#1077;&#1084;&#1091; &#1077;&#1075;&#1086; &#1087;&#1088;&#1086;&#1076;&#1086;&#1083;&#1078;&#1077;&#1085;&#1080;&#1077; &#1087;&#1086;&#1082;&#1072; &#1085;&#1077;&#1083;&#1100;&#1079;&#1103; &#1080;&#1089;&#1082;&#1083;&#1102;&#1095;&#1072;&#1090;&#1100;. The post На графике биткоина сформировался «крест смерти». Где может остановиться падение appeared first on BeInCrypto ."
+    },
+    {
+      "id": "754c479702375ffc",
+      "source": "Crypto Briefing",
+      "category": "crypto",
+      "url": "https://cryptobriefing.com/nsa-encryption-warning-bitcoin/",
+      "title_en": "What the NSA encryption warning means for Bitcoin, and what’s still unknown",
+      "summary_en": "The NSA's encryption warning highlights the urgency for transitioning to post-quantum cryptography, impacting digital security strategies. The post What the NSA encryption warning means for Bitcoin, and what&#8217;s still unknown appeared first on Crypto Briefing .",
+      "published_at": "2026-12-05T05:08:27+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Что означает предупреждение NSA о шифровании для Bitcoin и что еще неизвестно",
+      "summary_ru": "Предупреждение NSA о шифровании подчеркивает необходимость перехода на постквантовую криптографию, что влияет на стратегии цифровой безопасности."
+    },
+    {
+      "id": "6603580e012612e1",
+      "source": "HappyCoin",
+      "category": "crypto",
+      "url": "https://happycoin.news/gemini-mozhet-otkazatsya-ot-uslug-cloudflare/",
+      "title_en": "Биржа Gemini может отказаться от услуг Cloudflare из-за спора о квантовой безопасности",
+      "summary_en": "Криптобиржа Gemini пересматривает переход на Amazon CloudFront после того, как соучредитель Кэмерон Уинклвосс раскритиковал высказывание CEO Cloudflare Мэттью Принса о квантовой угрозе. Принс заявил, что Cloudflare «была проинформирована о чём-то» и призвал срочно переходить на постквантовую криптографию. Криптобиржа Gemini может сменить поставщика инфраструктуры. В пятницу, 4 декабря, соучредитель компании Кэмерон Уинклвосс раскритиковал CEO Cloudflare Мэттью [&#8230;] Источник",
+      "published_at": "2026-12-05T05:00:14+00:00",
+      "topic": "Altcoins",
+      "title_ru": "Биржа Gemini может отказаться от услуг Cloudflare из-за спора о квантовой безопасности",
+      "summary_ru": "Криптобиржа Gemini пересматривает переход на Amazon CloudFront после того, как соучредитель Кэмерон Уинклвосс раскритиковал высказывание CEO Cloudflare Мэттью Принса о квантовой угрозе. Принс заявил, что Cloudflare «была проинформирована о чём-то» и призвал срочно переходить на постквантовую криптографию. Криптобиржа Gemini может сменить поставщика инфраструктуры. В пятницу, 4 декабря, соучредитель компании Кэмерон Уинклвосс раскритиковал CEO Cloudflare Мэттью [&#8230;] Источник"
+    },
     {
       "id": "9a31b6728bb09524",
       "source": "CryptoSlate",
@@ -108,18 +396,6 @@
       "topic": "Bitcoin",
       "title_ru": "Sui запускает Hashi, чтобы использовать нативный Bitcoin в качестве залога для DeFi.",
       "summary_ru": "Интеграция Hashi с Bitcoin в DeFi может революционизировать криптофинансы, разблокировав неиспользуемые активы, хотя это создает новые динамики доверия и рисков. Публикация Sui запускает Hashi для использования нативного Bitcoin в качестве залога в DeFi."
-    },
-    {
-      "id": "ce4323b6ee585fdc",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1115882/?utm_campaign=1115882&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "MacAmp месяц спустя: плагины как в Winamp, только отдельными процессами, и пульт с телефона",
-      "summary_en": "Продолжение истории о MacAmp, репродукции Winamp 2.95 для macOS на Swift: закрытые issues, Lyrics и Subsonic по просьбам читателей, HD-скины для Retina и 4K, отделённое от плагинов ядро со своим контрактом, веб-пульт, Last.fm и ReplayGain. Читать далее",
-      "published_at": "2026-12-05T00:09:18+00:00",
-      "topic": "Research",
-      "title_ru": "MacAmp месяц спустя: плагины как в Winamp, только отдельными процессами, и пульт с телефона",
-      "summary_ru": "Продолжение истории о MacAmp, репродукции Winamp 2.95 для macOS на Swift: закрытые issues, Lyrics и Subsonic по просьбам читателей, HD-скины для Retina и 4K, отделённое от плагинов ядро со своим контрактом, веб-пульт, Last.fm и ReplayGain. Читать далее"
     },
     {
       "id": "94ed6855d64a8d10",
@@ -287,6 +563,18 @@
       "summary_ru": "Bitcoin Magazine сообщает, что UTXO Management заблокировала Bitcoin в постквантовом хранилище на основной сети и успешно вернула его."
     },
     {
+      "id": "28e29b3c09c260a1",
+      "source": "CoinSpot",
+      "category": "crypto",
+      "url": "https://coinspot.io/russia_sng/kvantovaya-bezopasnost-ethereum/",
+      "title_en": "Квантовая безопасность ethereum стала главным приоритетом Ethereum на 2027 год",
+      "summary_en": "Квантовая безопасность ethereum вышла в центр повестки разработчиков Ethereum: команда проекта сделала защиту от новых криптографических рисков одним из ключевых направлений на 2027 год, сообщает Coindesk. Такое решение приняли после сообщений о новых атаках на криптографические механизмы с применением искусственного интеллекта. На этом фоне разработчики Ethereum уже начали масштабно проверять обновленные инструменты защиты. Что изменится [&#8230;]",
+      "published_at": "2026-12-04T21:44:13+00:00",
+      "topic": "Ethereum",
+      "title_ru": "Квантовая безопасность ethereum стала главным приоритетом Ethereum на 2027 год",
+      "summary_ru": "Квантовая безопасность ethereum вышла в центр повестки разработчиков Ethereum: команда проекта сделала защиту от новых криптографических рисков одним из ключевых направлений на 2027 год, сообщает Coindesk. Такое решение приняли после сообщений о новых атаках на криптографические механизмы с применением искусственного интеллекта. На этом фоне разработчики Ethereum уже начали масштабно проверять обновленные инструменты защиты. Что изменится [&#8230;]"
+    },
+    {
       "id": "93e1f9f9e2d59782",
       "source": "CoinSpot",
       "category": "crypto",
@@ -332,7 +620,16 @@
       "published_at": "2026-12-04T21:06:36+00:00",
       "topic": "Bitcoin",
       "title_ru": "Hyperliquid ставит постквантовую криптографию в приоритет на фоне растущих опасений по поводу угроз от ИИ.",
-      "summary_ru": "С учетом обеспокоенности по поводу криптографии, связанной с Bitcoin, Hyperliquid готовит переход к новой системе безопасности, направленной на решение будущих угроз, связанных с квантовыми технологиями."
+      "summary_ru": "С учетом обеспокоенности по поводу криптографии, связанной с Bitcoin, Hyperliquid готовит переход к новой системе безопасности, направленной на решение будущих угроз, связанных с квантовыми технологиями.",
+      "duplicates": [
+        {
+          "source": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/ai-quantum-tech-threaten-bitcoins-cryptographic-security-say-experts/",
+          "title_en": "AI, quantum tech threaten Bitcoin’s cryptographic security, say experts",
+          "title_ru": "Эксперты утверждают, что ИИ и квантовые технологии угрожают криптографической безопасности Bitcoin.",
+          "published_at": "2026-12-05T05:38:49+00:00"
+        }
+      ]
     },
     {
       "id": "a37aed59ac67f88c",
@@ -419,18 +716,6 @@
       "summary_ru": "Биткойн упал ниже $50,000 на фоне роста притока средств на биржи, а инвесторы зафиксировали убытки в $4 миллиарда на фоне опасений по поводу квантовой безопасности."
     },
     {
-      "id": "e4b395c252dbbc60",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1116160/?utm_campaign=1116160&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "[Перевод] Модель одна, результат разный: что я взял из разбора 11 агентов для программирования",
-      "summary_en": "Код я сам не пишу. Я работаю в закупках, отвечаю за внедрение ИИ, и всё, что я делаю для коллег, пишет агент на моём ноутбуке. На случай, если с ним что-то случится, настроен запасной агент другого производителя. За несколько месяцев у меня накопился длинный файл правил: что агенту можно трогать, как он проверяет результат, где записывает итоги. Почти ни одно из этих правил не касается самой модели. В июле вышла статья, где четверо авторов прочитали исходный код одиннадцати агентов для программирования и разобрали, из чего они состоят. Я попросил агента сделать мне разбор, а потом сверил его с самой статьёй. Нашёл там почти все свои правила, только уже как общие решения целой отрасли. Ниже то, что из неё полезно человеку, который строит агента для работы с документами, и два моих замера, которые показывают главную мысль на цифрах. Читать далее",
-      "published_at": "2026-12-04T20:10:16+00:00",
-      "topic": "Research",
-      "title_ru": "[Перевод] Модель одна, результат разный: что я взял из разбора 11 агентов для программирования",
-      "summary_ru": "Код я сам не пишу. Я работаю в закупках, отвечаю за внедрение ИИ, и всё, что я делаю для коллег, пишет агент на моём ноутбуке. На случай, если с ним что-то случится, настроен запасной агент другого производителя. За несколько месяцев у меня накопился длинный файл правил: что агенту можно трогать, как он проверяет результат, где записывает итоги. Почти ни одно из этих правил не касается самой модели. В июле вышла статья, где четверо авторов прочитали исходный код одиннадцати агентов для программирования и разобрали, из чего они состоят. Я попросил агента сделать мне разбор, а потом сверил его с самой статьёй. Нашёл там почти все свои правила, только уже как общие решения целой отрасли. Ниже то, что из неё полезно человеку, который строит агента для работы с документами, и два моих замера, которые показывают главную мысль на цифрах. Читать далее"
-    },
-    {
       "id": "3f2c72a5c84838b9",
       "source": "vc.ru AI",
       "category": "ai",
@@ -443,18 +728,6 @@
       "summary_ru": "Выложили первую серию. Через какое-то время под ней появляется: «А продолжение будет?» Для автора, пожалуй, приятнее вопроса не придумаешь. Значит, зрителю мало красивой картинки. Ему уже интересно, что станет с вашими героями."
     },
     {
-      "id": "ef03ebd7b561c31a",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1116154/?utm_campaign=1116154&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Как проверить сайт для нейросетей: что исправлять по правилам OpenAI, Google и Яндекса",
-      "summary_en": "Я собрал порядок технической проверки сайта по документации OpenAI, Google и Яндекса: от разрешений для роботов до основного адреса страницы. Начинать стоит с того, что получает робот. Если вместо карточки товара ему приходит страница проверки, редактура описания товара проблему не решит. Если описание появляется только после JavaScript, нужно выяснить, доступен ли роботу сам текст. GEO — подготовка сайта к попаданию в ответы нейросетей. В технической части каждое замечание должно превращаться в задачу с понятным условием приёмки: какой адрес проверить, как воспроизвести ошибку и что должно измениться после исправления. Ниже — последовательность таких проверок и таблица для передачи задач разработчику. Она помогает найти препятствия для доступа и обработки страницы; устранение этих препятствий само по себе не гарантирует, что нейросеть выберет её источником. Читать далее",
-      "published_at": "2026-12-04T20:04:00+00:00",
-      "topic": "Corporate AI",
-      "title_ru": "Как проверить сайт для нейросетей: что исправлять по правилам OpenAI, Google и Яндекса",
-      "summary_ru": "Я собрал порядок технической проверки сайта по документации OpenAI, Google и Яндекса: от разрешений для роботов до основного адреса страницы. Начинать стоит с того, что получает робот. Если вместо карточки товара ему приходит страница проверки, редактура описания товара проблему не решит. Если описание появляется только после JavaScript, нужно выяснить, доступен ли роботу сам текст. GEO — подготовка сайта к попаданию в ответы нейросетей. В технической части каждое замечание должно превращаться в задачу с понятным условием приёмки: какой адрес проверить, как воспроизвести ошибку и что должно измениться после исправления. Ниже — последовательность таких проверок и таблица для передачи задач разработчику. Она помогает найти препятствия для доступа и обработки страницы; устранение этих препятствий само по себе не гарантирует, что нейросеть выберет её источником. Читать далее"
-    },
-    {
       "id": "183a455647a3df07",
       "source": "Cointelegraph",
       "category": "crypto",
@@ -465,18 +738,6 @@
       "topic": "Altcoins",
       "title_ru": "Token Terminal приобретает бизнес по сбору криптоданных Artemis.",
       "summary_ru": "Artemis сосредоточится на исследовании инвестиций с использованием ИИ в различных классах активов, при этом клиенты по криптоданным перейдут на Token Terminal."
-    },
-    {
-      "id": "0171932d55919cf0",
-      "source": "CryptoSlate",
-      "category": "crypto",
-      "url": "https://cryptoslate.com/why-stealing-satoshis-1-1-million-bitcoin-could-require-cracking-22000-separate-keys/",
-      "title_en": "Why stealing Satoshi’s 1.1 million Bitcoin could require cracking 22,000 separate keys",
-      "summary_en": "A Lightning Labs engineer’s one-key-a-day scenario illustrates how a slow quantum computer could threaten individual rewards long before a mass sweep. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
-      "published_at": "2026-12-04T19:50:56+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Почему кража 1,1 миллиона биткойнов Сатоши может потребовать взлома 22 000 отдельных ключей",
-      "summary_ru": "Сценарий инженера Lightning Labs с одной ключевой атакой в день иллюстрирует, как медленный квантовый компьютер может угрожать индивидуальным вознаграждениям задолго до массового взлома. Читайте полную историю на CryptoSlate. Узнайте о важных крипто-новостях и о том, на что стоит обратить внимание в будущем. Подписывайтесь на The Catalyst в вашем почтовом ящике."
     },
     {
       "id": "bc43c86f307822df",
@@ -515,24 +776,12 @@
       "summary_ru": "Криптоэксперты выступили против \"паники\" вокруг квантовых технологий, призывая к более быстрым обновлениям безопасности."
     },
     {
-      "id": "6310c897dc80e858",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1116152/?utm_campaign=1116152&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "В начале был промпт…",
-      "summary_en": "Каждая заповедь написана кровью. Иногда — токенами. С ИИ мы пишем код уже пару лет. Около девяти месяцев назад начали складывать накопленный опыт в отдельный свод правил. Это несколько автобиографический рассказ о том, как постепенно возникла наша Агентская Библия. Диалоги здесь вымышлены. Время указано по UTC. Под кат",
-      "published_at": "2026-12-04T19:36:29+00:00",
-      "topic": "Regulations",
-      "title_ru": "В начале был промпт…",
-      "summary_ru": "Каждая заповедь написана кровью. Иногда — токенами. С ИИ мы пишем код уже пару лет. Около девяти месяцев назад начали складывать накопленный опыт в отдельный свод правил. Это несколько автобиографический рассказ о том, как постепенно возникла наша Агентская Библия. Диалоги здесь вымышлены. Время указано по UTC. Под кат"
-    },
-    {
       "id": "1a7d0172129d17eb",
       "source": "Hacker News AI",
       "category": "ai",
       "url": "https://github.com/needlestack/lest-c64",
       "title_en": "C64 3D first person game written in assembly by an LLM",
-      "summary_en": "Article URL: https://github.com/needlestack/lest-c64 Comments URL: https://news.ycombinator.com/item?id=50765708 Points: 113 # Comments: 41",
+      "summary_en": "Article URL: https://github.com/needlestack/lest-c64 Comments URL: https://news.ycombinator.com/item?id=50765708 Points: 119 # Comments: 45",
       "published_at": "2026-12-04T19:33:25+00:00",
       "topic": "Models",
       "title_ru": "C64 3D игра от первого лица, написанная на ассемблере с помощью LLM.",
@@ -573,18 +822,6 @@
       "topic": "Models",
       "title_ru": "Ноябрьская рассылка только для спонсоров",
       "summary_ru": "Я только что отправил ноябрьское издание своего ежемесячного информационного бюллетеня только для спонсоров. Если вы спонсор (или начнете спонсорство сейчас), вы можете получить доступ к нему здесь. В этом месяце: точки поворота LLM на AIE Code Summit, влияние LLM на подкаст Ленни, мой месяц с Claude Fable 5.2, внешнее песочница для кодирующих агентов, Claude помог решить гипотезу Римана, релизы моделей в ноябре. Мой октябрьский информационный бюллетень теперь доступен здесь как предварительный просмотр того, что вы получите. Платите 10 долларов в месяц, чтобы быть на месяц впереди бесплатной версии! Теги: информационный бюллетень"
-    },
-    {
-      "id": "6fb1473e73ee6758",
-      "source": "Bitcoin.com",
-      "category": "crypto",
-      "url": "https://news.bitcoin.com/security/hoskinson-doubles-down-devs-cant-stop-theft-satoshi-bitcoin/",
-      "title_en": "Hoskinson Doubles Down, Says Devs Can’t Stop Theft of Satoshi’s Bitcoin",
-      "summary_en": "Cardano founder Charles Hoskinson doubled down on his stance regarding the eventual theft of Satoshi Nakamoto&#8217;s bitcoin, even as a group of bitcoin developers announced that they were making post-quantum signatures their top priority. Charles Hoskinson: Post-Quantum Cryptography Cannot Secure Satoshi&#8217;s Coins The issue of pseudonymous Bitcoin creator Satoshi Nakamoto&#8217;s coins has risen again after [&#8230;]",
-      "published_at": "2026-12-04T18:38:11+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Хоскинсон настаивает, что разработчики не могут остановить кражу биткойнов Сатоши.",
-      "summary_ru": "Основатель Cardano Чарльз Хоскинсон вновь подтвердил свою позицию относительно возможной кражи биткойнов Сатоши Накамото, несмотря на то что группа разработчиков биткойна объявила о том, что постквантовые подписи стали их главным приоритетом. Чарльз Хоскинсон: Постквантовая криптография не может защитить монеты Сатоши. Вопрос о монетах псевдонимного создателя биткойна Сатоши Накамото вновь стал актуален после [...]"
     },
     {
       "id": "e86ed6837ff56bb3",
@@ -671,18 +908,6 @@
       "summary_ru": "&#1048;&#1085;&#1076;&#1077;&#1082;&#1089; &#1076;&#1086;&#1083;&#1083;&#1072;&#1088;&#1072; &#1057;&#1064;&#1040; (DXY) &#1089; &#1084;&#1072;&#1103; &#1074;&#1099;&#1088;&#1086;&#1089; &#1085;&#1072; 6,9%, &#1076;&#1086; 105,03 &#1087;&#1091;&#1085;&#1082;&#1090;&#1072; &#8212; &#1084;&#1072;&#1082;&#1089;&#1080;&#1084;&#1091;&#1084;&#1072; &#1079;&#1072; 21 &#1084;&#1077;&#1089;&#1103;&#1094;. &#1041;&#1080;&#1090;&#1082;&#1086;&#1080;&#1085; (BTC) &#1079;&#1072; &#1101;&#1090;&#1086; &#1074;&#1088;&#1077;&#1084;&#1103; &#1087;&#1086;&#1076;&#1077;&#1096;&#1077;&#1074;&#1077;&#1083; &#1085;&#1072; 31%, &#1072; &#1075;&#1083;&#1086;&#1073;&#1072;&#1083;&#1100;&#1085;&#1072;&#1103; &#1083;&#1080;&#1082;&#1074;&#1080;&#1076;&#1085;&#1086;&#1089;&#1090;&#1100; &#1089;&#1086;&#1082;&#1088;&#1072;&#1090;&#1080;&#1083;&#1072;&#1089;&#1100; &#1085;&#1072; $1,1 &#1090;&#1088;&#1083;&#1085;. &#1058;&#1072;&#1082;&#1072;&#1103; &#1089;&#1074;&#1103;&#1079;&#1082;&#1072; &#1085;&#1077;&#1089;&#1077;&#1090; &#1080;&#1085;&#1074;&#1077;&#1089;&#1090;&#1086;&#1088;&#1072;&#1084; &#1088;&#1080;&#1089;&#1082;: &#1079;&#1072;&#1082;&#1088;&#1077;&#1087;&#1083;&#1077;&#1085;&#1080;&#1077; DXY &#1074;&#1099;&#1096;&#1077; 105 &#1087;&#1091;&#1085;&#1082;&#1090;&#1086;&#1074; &#1084;&#1086;&#1078;&#1077;&#1090; &#1087;&#1088;&#1086;&#1076;&#1083;&#1080;&#1090;&#1100; &#1076;&#1072;&#1074;&#1083;&#1077;&#1085;&#1080;&#1077; &#1085;&#1072; &#1082;&#1088;&#1080;&#1087;&#1090;&#1086;&#1088;&#1099;&#1085;&#1086;&#1082;. &#1053;&#1086; &#1076;&#1077;&#1088;&#1078;&#1072;&#1090;&#1077;&#1083;&#1080; BTC &#1087;&#1086;&#1083;&#1091;&#1095;&#1072;&#1102;&#1090; &#1080; &#1087;&#1086;&#1074;&#1086;&#1076; &#1076;&#1083;&#1103; &#1085;&#1072;&#1076;&#1077;&#1078;&#1076;&#1099;: The post Чем сильнее доллар, тем слабее биткоин, но есть надежда на декабрь appeared first on BeInCrypto ."
     },
     {
-      "id": "7b774125a071a6a8",
-      "source": "The Defiant",
-      "category": "crypto",
-      "url": "https://thedefiant.io/podcasts-and-videos/podcast/quantum-breaking-crypto-lido-launches-lending-w-muriel-medard-and-izzy-passadis",
-      "title_en": "Quantum Breaking Crypto? / Lido Launches Lending w. Muriel Médard & Izzy Passadis",
-      "summary_en": "Muriel Médard — Co-founder & CEO, Optimum; NEC Professor of Software Science and Engineering, MIT. @get_optimum Quantum risk to crypto. Bitcoin fell below $53K today, ~$1.8B liquidated, after the NSA, CISA and ONCD urged immediate post-quantum migration. The trigger research targets lattice",
-      "published_at": "2026-12-04T17:29:24+00:00",
-      "topic": "DeFi",
-      "title_ru": "Квантовое разрушение криптографии? / Lido запускает кредитование с Мюриэль Медард и Иззи Пассадисом",
-      "summary_ru": "Мюриэль Медард — соучредитель и CEO компании Optimum; профессор программного обеспечения и инженерии в MIT. @get_optimum Квантовые риски для криптовалют. Сегодня цена Bitcoin упала ниже $53K, ликвидировано около $1.8 млрд, после того как NSA, CISA и ONCD призвали к немедленной миграции на постквантовые технологии. Исследования сосредоточены на решетках."
-    },
-    {
       "id": "34ee0d2518be8ba1",
       "source": "Habr ML",
       "category": "ai",
@@ -693,42 +918,6 @@
       "topic": "Research",
       "title_ru": "«Можно ли по одному тексту вопроса понять, хватит ли фотографии для ответа?»",
       "summary_ru": "По&nbsp;названию статьи может быть не&nbsp;совсем понятно, о&nbsp;чем речь, звучит немного мудрёно, но&nbsp;все просто: «Что может сказать модель про&nbsp;вопрос пользователя(можно&nbsp;ли на&nbsp;него ответить или&nbsp;нет)?». Нюанс заключается в&nbsp;том, что&nbsp;кроме вопроса, модель ничего больше не&nbsp;получает, а&nbsp;сам вопрос пользователь задает по&nbsp;фотографии, о&nbsp;существовании которой модель ничего не&nbsp;знает. Так насколько далеко можно зайти, зная только вопрос? Допустим, человек сфотографировал пакет молока и спросил: «Какого он цвета?». Теперь представим, что&nbsp;к&nbsp;той&nbsp;же фотографии он задал другой вопрос: «Какой у&nbsp;него срок годности?». Чтобы ответить на&nbsp;первый, достаточно увидеть сам пакет. Со вторым уже сложнее: дата вообще попала в&nbsp;кадр? А&nbsp;если попала, можно&nbsp;ли разобрать цифры? И так далее... Мы с&nbsp;вами фотографию тоже пока не&nbsp;видели, но&nbsp;уже можем предположить, какой из&nbsp;двух вопросов окажется сложнее. Так&nbsp;ли это очевидно для&nbsp;модели? Читать далее"
-    },
-    {
-      "id": "6db50eda5589651d",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1116122/?utm_campaign=1116122&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Почему ИИ-генераторы ломаются на фразе «поверни объект на 45°» и как собрать честные 360° из одной плоской картинки",
-      "summary_en": "Один красивый кадр ИИ-генератор рисует за полминуты, но стоит попросить повернуть этот же плоский 2D-объект под точными углами для 360°-крутки или игровых 8-dir спрайтов — всё сыпется. В слепом замере на 216 прогонов связка «исходник + текстовый угол поворота» удержала геометрию лишь в 4,2% запусков. Разбираем на цифрах и коде, почему 2D-модели путают стороны и шьют пуговицы на спину, и как за 4 шага собрать ровные 360° через грубые якоря позы без полноценного 3D-продакшена. Читать далее",
-      "published_at": "2026-12-04T17:21:58+00:00",
-      "topic": "Research",
-      "title_ru": "Почему ИИ-генераторы ломаются на фразе «поверни объект на 45°» и как собрать честные 360° из одной плоской картинки",
-      "summary_ru": "Один красивый кадр ИИ-генератор рисует за полминуты, но стоит попросить повернуть этот же плоский 2D-объект под точными углами для 360°-крутки или игровых 8-dir спрайтов — всё сыпется. В слепом замере на 216 прогонов связка «исходник + текстовый угол поворота» удержала геометрию лишь в 4,2% запусков. Разбираем на цифрах и коде, почему 2D-модели путают стороны и шьют пуговицы на спину, и как за 4 шага собрать ровные 360° через грубые якоря позы без полноценного 3D-продакшена. Читать далее"
-    },
-    {
-      "id": "e3b7e33f34da8b8e",
-      "source": "The Defiant",
-      "category": "crypto",
-      "url": "https://thedefiant.io/news/security/ethereum-foundation-urges-operators-to-review-keys",
-      "title_en": "Ethereum Foundation Urges Operators to Review Keys",
-      "summary_en": "The foundation said everyday users need not act. Researcher Justin Drake suggested custodians move assets held offline within eight to 12 weeks, citing an AI claim that has not been publicly confirmed.",
-      "published_at": "2026-12-04T17:06:10+00:00",
-      "topic": "Ethereum",
-      "title_ru": "Фонд Ethereum призывает операторов проверить ключи.",
-      "summary_ru": "Фонд заявил, что обычным пользователям не нужно предпринимать никаких действий. Исследователь Джастин Дрейк предложил хранителям переместить активы, хранящиеся в оффлайне, в течение восьми-двенадцати недель, ссылаясь на заявление ИИ, которое не было публично подтверждено."
-    },
-    {
-      "id": "3f483186fdb13263",
-      "source": "The Defiant",
-      "category": "crypto",
-      "url": "https://thedefiant.io/news/blockchains/ethereum-s-draft-moves-quantum-defenses-up-a-fork",
-      "title_en": "Ethereum’s Draft Moves Quantum Defenses Up a Fork",
-      "summary_en": "The draft moves new validator signatures and data checks to I*. Justin Drake forecast mid-2028 for the fork in an Unchained interview, but core developers have not set an activation date.",
-      "published_at": "2026-12-04T17:05:48+00:00",
-      "topic": "Ethereum",
-      "title_ru": "Черновик Ethereum перемещает квантовые защиты на новый форк.",
-      "summary_ru": "Проект переносит новые подписи валидаторов и проверки данных в I*. Джастин Дрейк прогнозирует, что хардфорк состоится в середине 2028 года в интервью Unchained, но основные разработчики не установили дату активации."
     },
     {
       "id": "cd308209977b9106",
@@ -753,30 +942,6 @@
       "topic": "Bitcoin",
       "title_ru": "Биткоин 9 раз объявляли «убитым» квантовыми компьютерами — что из этого вышло",
       "summary_ru": "&#1041;&#1080;&#1090;&#1082;&#1086;&#1080;&#1085; &#1076;&#1077;&#1074;&#1103;&#1090;&#1100; &#1088;&#1072;&#1079; &#1086;&#1073;&#1098;&#1103;&#1074;&#1083;&#1103;&#1083;&#1080; &#171;&#1091;&#1073;&#1080;&#1090;&#1099;&#1084;&#187; &#1080;&#1079;-&#1079;&#1072; &#1082;&#1074;&#1072;&#1085;&#1090;&#1086;&#1074;&#1099;&#1093; &#1082;&#1086;&#1084;&#1087;&#1100;&#1102;&#1090;&#1077;&#1088;&#1086;&#1074;, &#1085;&#1086; &#1089;&#1077;&#1090;&#1100; &#1087;&#1088;&#1086;&#1076;&#1086;&#1083;&#1078;&#1072;&#1077;&#1090; &#1088;&#1072;&#1073;&#1086;&#1090;&#1072;&#1090;&#1100;. &#1058;&#1072;&#1082;&#1086;&#1081; &#1087;&#1086;&#1076;&#1089;&#1095;&#1077;&#1090; &#1074; &#1076;&#1077;&#1082;&#1072;&#1073;&#1088;&#1077; 2026 &#1075;&#1086;&#1076;&#1072; &#1086;&#1087;&#1091;&#1073;&#1083;&#1080;&#1082;&#1086;&#1074;&#1072;&#1083;&#1072; &#1082;&#1088;&#1080;&#1087;&#1090;&#1086;&#1080;&#1089;&#1089;&#1083;&#1077;&#1076;&#1086;&#1074;&#1072;&#1090;&#1077;&#1083;&#1100; &#1080; &#1084;&#1072;&#1088;&#1082;&#1077;&#1090;&#1086;&#1083;&#1086;&#1075; &#1057;&#1090;&#1077;&#1081;&#1089;&#1080; &#1052;&#1091;&#1091;&#1088;. &#1054;&#1085;&#1072; &#1090;&#1072;&#1082;&#1078;&#1077; &#1087;&#1086;&#1089;&#1095;&#1080;&#1090;&#1072;&#1083;&#1072;, &#1089;&#1082;&#1086;&#1083;&#1100;&#1082;&#1086; &#1079;&#1072;&#1088;&#1072;&#1073;&#1086;&#1090;&#1072;&#1083; &#1073;&#1099; &#1080;&#1085;&#1074;&#1077;&#1089;&#1090;&#1086;&#1088;, &#1077;&#1089;&#1083;&#1080; &#1073;&#1099; &#1087;&#1086;&#1082;&#1091;&#1087;&#1072;&#1083; &#1084;&#1086;&#1085;&#1077;&#1090;&#1091; &#1074;&#1086; &#1074;&#1088;&#1077;&#1084;&#1103; &#1082;&#1072;&#1078;&#1076;&#1086;&#1081; &#1090;&#1072;&#1082;&#1086;&#1081; &#1087;&#1072;&#1085;&#1080;&#1082;&#1080;. &#1055;&#1086;&#1095;&#1077;&#1084;&#1091; &#1073;&#1080;&#1090;&#1082;&#1086;&#1080;&#1085;&#1091; &#1087;&#1088;&#1077;&#1076;&#1088;&#1077;&#1082;&#1072;&#1102;&#1090; &#171;&#1082;&#1074;&#1072;&#1085;&#1090;&#1086;&#1074;&#1091;&#1102; &#1089;&#1084;&#1077;&#1088;&#1090;&#1100;&#187; &#1050;&#1074;&#1072;&#1085;&#1090;&#1086;&#1074;&#1099;&#1077; &#1082;&#1086;&#1084;&#1087;&#1100;&#1102;&#1090;&#1077;&#1088;&#1099; &#1088;&#1072;&#1073;&#1086;&#1090;&#1072;&#1102;&#1090; &#1087;&#1086; &#1076;&#1088;&#1091;&#1075;&#1080;&#1084; &#1087;&#1088;&#1080;&#1085;&#1094;&#1080;&#1087;&#1072;&#1084;, &#1095;&#1077;&#1084; &#1086;&#1073;&#1099;&#1095;&#1085;&#1099;&#1077;. &#1042; &#1090;&#1077;&#1086;&#1088;&#1080;&#1080; The post Биткоин 9 раз объявляли «убитым» квантовыми компьютерами — что из этого вышло appeared first on BeInCrypto ."
-    },
-    {
-      "id": "9a0e9fb1f2d8d7aa",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1116104/?utm_campaign=1116104&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Три дня разбирался, как работает Алиса AI. Спойлер: кажется, разобрался, там ещё много подводных камней",
-      "summary_en": "На созвоне клиент спросил, есть ли смысл вкладываться в нейровидимость в Алисе AI, если она каждый день советует разные компании, а сверху ещё и крутит рекламу. Чтобы ответить на этот вопрос, я проверил живой веб-чат Алисы AI и увидел, что его коммерческий ответ устроен как многослойная сборка, а не как стабильная поисковая выдача: устойчивое ядро из одного-двух постоянных брендов с длинным одноразовым хвостом, системное автопереключение в режим Эксперт (удваивающее список компаний), отдельный рекламный слой промоблоков и источники, где часто доминируют рейтинги, интеграторы и узкие инструкции. Я попросил агента три дня подряд задавать Алисе вопросы в новых чатах. Мы взяли шесть задач бизнеса, от выбора CRM до поиска кадрового агентства. Для каждой подготовили четыре запроса: обычный вопрос, тот же вопрос с одним новым условием, перефразировку и сравнение двух названных компаний. Получилось 72 ответа. Агент собрал 1 652 ссылки с учётом повторов и проверил по показанным страницам 90 доводов Алисы. Читать далее",
-      "published_at": "2026-12-04T16:39:53+00:00",
-      "topic": "AI Agents",
-      "title_ru": "Три дня разбирался, как работает Алиса AI. Спойлер: кажется, разобрался, там ещё много подводных камней",
-      "summary_ru": "На созвоне клиент спросил, есть ли смысл вкладываться в нейровидимость в Алисе AI, если она каждый день советует разные компании, а сверху ещё и крутит рекламу. Чтобы ответить на этот вопрос, я проверил живой веб-чат Алисы AI и увидел, что его коммерческий ответ устроен как многослойная сборка, а не как стабильная поисковая выдача: устойчивое ядро из одного-двух постоянных брендов с длинным одноразовым хвостом, системное автопереключение в режим Эксперт (удваивающее список компаний), отдельный рекламный слой промоблоков и источники, где часто доминируют рейтинги, интеграторы и узкие инструкции. Я попросил агента три дня подряд задавать Алисе вопросы в новых чатах. Мы взяли шесть задач бизнеса, от выбора CRM до поиска кадрового агентства. Для каждой подготовили четыре запроса: обычный вопрос, тот же вопрос с одним новым условием, перефразировку и сравнение двух названных компаний. Получилось 72 ответа. Агент собрал 1 652 ссылки с учётом повторов и проверил по показанным страницам 90 доводов Алисы. Читать далее"
-    },
-    {
-      "id": "76638f3eb1c9c43e",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/companies/bothub/articles/1116060/?utm_campaign=1116060&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Как ИИ‑агенты хоронят приватность",
-      "summary_en": "В&nbsp;работе AI Agents Enable Mass Profiling исследователи показали, что&nbsp;ИИ способен собирать подробные досье на&nbsp;уровне детективов, но&nbsp;в 18&nbsp;раз дешевле&nbsp;— примерно за $100. В&nbsp;среднем один такой отчёт содержал около 12 800&nbsp;слов и 12&nbsp;фотографий. Читать далее",
-      "published_at": "2026-12-04T16:35:20+00:00",
-      "topic": "AI Agents",
-      "title_ru": "Как ИИ‑агенты хоронят приватность",
-      "summary_ru": "В&nbsp;работе AI Agents Enable Mass Profiling исследователи показали, что&nbsp;ИИ способен собирать подробные досье на&nbsp;уровне детективов, но&nbsp;в 18&nbsp;раз дешевле&nbsp;— примерно за $100. В&nbsp;среднем один такой отчёт содержал около 12 800&nbsp;слов и 12&nbsp;фотографий. Читать далее"
     },
     {
       "id": "ea118a2861ce3ab2",
@@ -815,18 +980,6 @@
       "summary_ru": "Исследователи EthLabs заявили, что Ethereum готовится к постквантовой эпохе уже несколько лет и описали текущий период как его момент."
     },
     {
-      "id": "9ddbe6d5918d783b",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/companies/timeweb/articles/1115282/?utm_campaign=1115282&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Вайбкодинг против Rockstar: история неофициального порта GTA VI",
-      "summary_en": "Релиз GTA VI разделил игровое сообщество не хуже, чем хрестоматийная война консолей 7 и 8 поколения. В тренде вновь громкая ругань про 30 кадров, бета-тест, ПК за 60 тысяч потянет и прочее всё вот это вот. Признаюсь, мне всё это крайне уморительно читать в перерывах между ограблениями ювелирны, гонками по грязи и перестрелками, что разворачиваются на подключенной PlayStation 5 Pro к заранее купленному под релиз главной игры поколения телевизору, особенно смешно было видеть веру в пиратский порт игры на ПК… А потом он реально вышел, и это было шоу на уровне лучших реалити начала-середины нулевых. Гонка за играбельность продолжается и сейчас, а я же, в свою очередь, предлагаю поговорить о всей хронологии взлома, выгоревшем от комьюнити школьнике и, главное, почему происходящее — крайне важный прецедент для всей игровой индустрии. Читать далее",
-      "published_at": "2026-12-04T16:05:31+00:00",
-      "topic": "Research",
-      "title_ru": "Вайбкодинг против Rockstar: история неофициального порта GTA VI",
-      "summary_ru": "Релиз GTA VI разделил игровое сообщество не хуже, чем хрестоматийная война консолей 7 и 8 поколения. В тренде вновь громкая ругань про 30 кадров, бета-тест, ПК за 60 тысяч потянет и прочее всё вот это вот. Признаюсь, мне всё это крайне уморительно читать в перерывах между ограблениями ювелирны, гонками по грязи и перестрелками, что разворачиваются на подключенной PlayStation 5 Pro к заранее купленному под релиз главной игры поколения телевизору, особенно смешно было видеть веру в пиратский порт игры на ПК… А потом он реально вышел, и это было шоу на уровне лучших реалити начала-середины нулевых. Гонка за играбельность продолжается и сейчас, а я же, в свою очередь, предлагаю поговорить о всей хронологии взлома, выгоревшем от комьюнити школьнике и, главное, почему происходящее — крайне важный прецедент для всей игровой индустрии. Читать далее"
-    },
-    {
       "id": "964880bd9fecdd7f",
       "source": "Google Research",
       "category": "ai",
@@ -856,7 +1009,7 @@
       "category": "ai",
       "url": "https://an.dywa.ng/ecc.html",
       "title_en": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-      "summary_en": "Article URL: https://an.dywa.ng/ecc.html Comments URL: https://news.ycombinator.com/item?id=50762585 Points: 826 # Comments: 579",
+      "summary_en": "Article URL: https://an.dywa.ng/ecc.html Comments URL: https://news.ycombinator.com/item?id=50762585 Points: 880 # Comments: 603",
       "published_at": "2026-12-04T16:00:11+00:00",
       "topic": "Startups",
       "title_ru": "Искусственный интеллект заново открыл криптографическую атаку, о которой NSA знала с 2015 года?",
@@ -959,11 +1112,11 @@
       "summary_ru": "",
       "duplicates": [
         {
-          "source": "CoinSpot",
-          "url": "https://coinspot.io/russia_sng/kvantovaya-bezopasnost-ethereum/",
-          "title_en": "Квантовая безопасность ethereum стала главным приоритетом Ethereum на 2027 год",
-          "title_ru": "Квантовая безопасность ethereum стала главным приоритетом Ethereum на 2027 год",
-          "published_at": "2026-12-04T21:44:13+00:00"
+          "source": "The Defiant",
+          "url": "https://thedefiant.io/news/blockchains/base-targets-q1-2027-for-quantum-resistant-signatures",
+          "title_en": "Base Targets Q1 2027 for Quantum-Resistant Signatures",
+          "title_ru": "Базовые цели на первый квартал 2027 года для квантово-устойчивых подписей.",
+          "published_at": "2026-12-05T08:41:25+00:00"
         }
       ]
     },
@@ -1085,6 +1238,27 @@
       "summary_ru": "Хочу рассказать, как я у себя на сайте сделал так, чтобы боты нейросетей туда ходили. Не гугл с яндексом, к ним уже все привыкли. А новые вроде GPTBot, ClaudeBot, PerplexityBot. Все чаще в интернете говорят, что нейросети заменят привычную выдачу, ну и я подготовился заранее. На сервисе у себя, поставил скрипт, который проверяет откуда приходят новые пользователи. И ….ура – реферер чат GPT . А значит работает. Пока слабо, люди еще использую google и яндекс но понемногу раскачается, я уверен. Ниже по шагам, что я делал. Просто то, что у меня реально сработало на заход этих ботов. Сначала коротко, кто они вообще. Это не один бот «от чата джипити». У крупных контор их несколько, и путать их не стоит. Одни ходят, чтобы потом учить модели на ваших текстах. Другие – чтобы потом отвечать людям в поиске чата. Третьи приходят не сами по расписанию, а когда живой человек что-то спросил, и модель решила открыть страницу. У OpenAI для обучения – GPTBot, для поиска в ChatGPT – OAI-SearchBot. Если поискового закрыть, сайт в ответах чата скорее не покажут. А ChatGPT-User приходит уже по запросу человека, и запреты из правил сайта к нему могут и не применяться, они сами это пишут. У Anthropic похожая история: ClaudeBot учит модель, Claude-SearchBot ищет, Claude-User открывает страницу, когда человек попросил. PerplexityBot собирает страницы для поиска в Перплексити, и они прямо говорят, что это не для обучения моделей. Есть ещё Perplexity-User – тоже заход по запросу человека, запреты он часто тоже обходит. С Google проще запутаться. Google-Extended в обычных записях посещений как отдельного гостя вы скорее всего не увидите. Это не ещё один робот, а пометка в правилах сайта: можно ли брать тексты для их нейросетей вроде Gemini, помимо обычного поиска. На обычную выдачу Google это само по себе не влияет. С Яндексом свой нюанс. Отдельного «бота Алисы», которого надо специально звать, нет. Алиса берёт страницы, которые уже есть в поиске Яндекса. То есть сперва обычный робот Яндекса, нормальная страница, нормальные позиции. Если наоборот не хотите светиться в ответах Алисы, для этого есть отдельные запреты, YandexAdditional или YandexAdditionalBot. Если хотите в эти ответы попадать, такие запреты лучше не ставить случайно. Шаг 1. Проверить, не закрыл ли я ботов сам Первым делом я открыл файл robots.txt. Это простой текстовый файл в корне сайта: в нём написано, каким роботам какие страницы можно смотреть, а какие нельзя.Классика: кабинет, оплату, админку и прочую служебную шелуху закрыл для всех. Это и обычному поиску не нужно. А вот ботов нейросетей многие закрывают сами, даже не заметив. Старый шаблон, плагин, «защита от ботов» на хостинге – и всё, GPTBot уже в запрете. Стоит просто открыть этот файл и поискать их имена. Если напротив стоит запрет на весь сайт, они к вам и не придут. Шаг 2. Пустить нужных и не открывать лишнее Для основных я прописал отдельные правила. Тут ловушка, на ней легко попасться: если для бота есть своё правило, он смотрит то Читать далее"
     },
     {
+      "id": "9e8bd37849be77e6",
+      "source": "Decrypt",
+      "category": "crypto",
+      "url": "https://decrypt.co/384548/morning-minute-bitcoin-core-developers-promise-quantum-proposals-by-end-of-january",
+      "title_en": "Morning Minute: Bitcoin Core Developers Promise Quantum Proposals by End of January",
+      "summary_en": "The NSA forced Bitcoin core devs' hands, now moving up their post quantum timeline; plus Vitalik, Justin Drake and Brian Armstrong weigh in.",
+      "published_at": "2026-12-04T13:17:47+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Утренние новости: Разработчики Bitcoin Core обещают предложения по квантовым технологиям к концу января.",
+      "summary_ru": "NSA заставила разработчиков Bitcoin Core ускорить сроки перехода на постквантовые технологии; также высказались Виталик, Джастин Дрейк и Брайан Армстронг.",
+      "duplicates": [
+        {
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/ecosystems/2026-12-04-f2pool-cofounder-backs-post-quantum-bitcoin-upgrade-developers-target-january-proposals-450176",
+          "title_en": "F2Pool cofounder backs post-quantum bitcoin upgrade as developers target January proposals",
+          "title_ru": "Сооснователь F2Pool поддерживает обновление биткойна с постквантовой защитой, так как разработчики нацелены на предложения в январе.",
+          "published_at": "2026-12-04T16:28:51+00:00"
+        }
+      ]
+    },
+    {
       "id": "b14c3eda84b561a5",
       "source": "Habr ML",
       "category": "ai",
@@ -1109,18 +1283,6 @@
       "summary_ru": "Удивительно обыденное препятствие может мешать AI-агентам бесконтрольно распространяться: поиск и оплата необходимой вычислительной мощности для их существования."
     },
     {
-      "id": "5ceeb48d72c1f36b",
-      "source": "InCrypted",
-      "category": "crypto",
-      "url": "https://incrypted.com/mask-nazval-dolhosrochnye-perspektyvy-bytkoyna-pozytyvnymy-y-zayavyl-ob-otsutstvyy-kryptohrafycheskoy-uhrozy/",
-      "title_en": "Маск назвал долгосрочные перспективы биткоина позитивными и заявил об отсутствии криптографической угрозы",
-      "summary_en": "На собрании акционеров Tesla Илона Маска спросили, не рассматривает ли он возможность покупки биткоина во время текущего спада рынка. Он ответил, что должен быть осторожным с предоставлением инвестиционных советов, однако положительно оценивает долгосрочные перспективы первой криптовалюты. По его мнению, главной особенностью биткоина является спроектированный дефицит, который делает его особенно удачным активом. Риски для криптографии Отдельно [&#8230;] Сообщение Маск назвал долгосрочные перспективы биткоина позитивными и заявил об отсутствии криптографической угрозы появились сначала на INCRYPTED .",
-      "published_at": "2026-12-04T12:41:28+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Маск назвал долгосрочные перспективы биткоина позитивными и заявил об отсутствии криптографической угрозы",
-      "summary_ru": "На собрании акционеров Tesla Илона Маска спросили, не рассматривает ли он возможность покупки биткоина во время текущего спада рынка. Он ответил, что должен быть осторожным с предоставлением инвестиционных советов, однако положительно оценивает долгосрочные перспективы первой криптовалюты. По его мнению, главной особенностью биткоина является спроектированный дефицит, который делает его особенно удачным активом. Риски для криптографии Отдельно [&#8230;] Сообщение Маск назвал долгосрочные перспективы биткоина позитивными и заявил об отсутствии криптографической угрозы появились сначала на INCRYPTED ."
-    },
-    {
       "id": "4a98c164c61c5f15",
       "source": "The Block",
       "category": "crypto",
@@ -1142,54 +1304,6 @@
       ]
     },
     {
-      "id": "a9aed3721d1ea836",
-      "source": "Forklog",
-      "category": "crypto",
-      "url": "https://forklog.com/analitiki-svyazali-perevod-3400-btc-rannimi-majnerami-s-kvantovoj-ugrozoj",
-      "title_en": "Аналитики связали перевод 3400 BTC ранними майнерами с квантовой угрозой",
-      "summary_en": "По данным Arkham, с 3 декабря ранние майнеры перевели на новые адреса 3400 BTC (~$183 млн) с 68 кошельков. Накануне Whale Alert заметил только часть этих транзакций — движение 200 BTC с четырех адресов. В Galaxy Research считают, что большую часть монет отправил один инвестор. Аналитики Galaxy и Tagus Capital не увидели в этом подготовки к продаже: средства не поступали на биржи, а ушли из старого уязвимого формата на адреса с лучшей защитой от квантовых атак.",
-      "published_at": "2026-12-04T12:38:01+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Аналитики связали перевод 3400 BTC ранними майнерами с квантовой угрозой",
-      "summary_ru": "По данным Arkham, с 3 декабря ранние майнеры перевели на новые адреса 3400 BTC (~$183 млн) с 68 кошельков. Накануне Whale Alert заметил только часть этих транзакций — движение 200 BTC с четырех адресов. В Galaxy Research считают, что большую часть монет отправил один инвестор. Аналитики Galaxy и Tagus Capital не увидели в этом подготовки к продаже: средства не поступали на биржи, а ушли из старого уязвимого формата на адреса с лучшей защитой от квантовых атак."
-    },
-    {
-      "id": "9b31ce68ba139284",
-      "source": "HappyCoin",
-      "category": "crypto",
-      "url": "https://happycoin.news/circle-polygon-i-solana-gotovyatsya-k-zashchite-ot-kvantovoy-ugrozy/",
-      "title_en": "Circle, Polygon и Solana готовятся к защите от взлома квантовыми компьютерами",
-      "summary_en": "Сразу несколько криптопроектов заявили об ускорении перехода на квантовоустойчивые стандарты. Дорожные карты уже обновили Circle с его блокчейном Arc, Polygon и BNB Chain. Криптоиндустрия ускоряет подготовку к постквантовой эпохе после того, как Агентство национальной безопасности США и другие ведомства призвали быстрее переходить на квантовоустойчивые стандарты. Тревогу подогрел твит главы Cloudflare Мэтью Принса, а исследователь Ethereum Foundation [&#8230;] Источник",
-      "published_at": "2026-12-04T12:35:36+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Circle, Polygon и Solana готовятся к защите от взлома квантовыми компьютерами",
-      "summary_ru": "Сразу несколько криптопроектов заявили об ускорении перехода на квантовоустойчивые стандарты. Дорожные карты уже обновили Circle с его блокчейном Arc, Polygon и BNB Chain. Криптоиндустрия ускоряет подготовку к постквантовой эпохе после того, как Агентство национальной безопасности США и другие ведомства призвали быстрее переходить на квантовоустойчивые стандарты. Тревогу подогрел твит главы Cloudflare Мэтью Принса, а исследователь Ethereum Foundation [&#8230;] Источник"
-    },
-    {
-      "id": "fc194f46775acdbb",
-      "source": "Forklog",
-      "category": "crypto",
-      "url": "https://forklog.com/news/google-otkazhetsya-ot-odnogo-iz-kriptograficheskih-standartov-v-chrome",
-      "title_en": "Google откажется от одного из криптографических стандартов в Chrome",
-      "summary_en": "Команда безопасности Chrome объявила, что с 15 марта 2027 года браузер намерен перестать доверять удостоверяющим центрам (CA) с ключами на основе алгоритма ECDSA P-256. Владельцам сайтов с сертификатами от таких центров придется их заменить, иначе посетители увидят полноэкранное предупреждение.",
-      "published_at": "2026-12-04T12:27:18+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Google откажется от одного из криптографических стандартов в Chrome",
-      "summary_ru": "Команда безопасности Chrome объявила, что с 15 марта 2027 года браузер намерен перестать доверять удостоверяющим центрам (CA) с ключами на основе алгоритма ECDSA P-256. Владельцам сайтов с сертификатами от таких центров придется их заменить, иначе посетители увидят полноэкранное предупреждение."
-    },
-    {
-      "id": "1ec090ccd1d739b1",
-      "source": "BeInCrypto RU",
-      "category": "crypto",
-      "url": "https://ru.beincrypto.com/kriptografiya-bitkoina-prozrachnee-zashhity-interneta/",
-      "title_en": "Разработчик объяснил, почему криптография биткоина прозрачнее защиты интернета",
-      "summary_en": "&#1050;&#1088;&#1080;&#1087;&#1090;&#1086;&#1075;&#1088;&#1072;&#1092;&#1080;&#1103; &#1073;&#1080;&#1090;&#1082;&#1086;&#1080;&#1085;&#1072; &#1091;&#1089;&#1090;&#1088;&#1086;&#1077;&#1085;&#1072; &#1087;&#1088;&#1086;&#1079;&#1088;&#1072;&#1095;&#1085;&#1077;&#1077;, &#1095;&#1077;&#1084; &#1079;&#1072;&#1097;&#1080;&#1090;&#1072; &#1073;&#1086;&#1083;&#1100;&#1096;&#1077;&#1081; &#1095;&#1072;&#1089;&#1090;&#1080; &#1080;&#1085;&#1090;&#1077;&#1088;&#1085;&#1077;&#1090;&#1072;. &#1054;&#1073; &#1101;&#1090;&#1086;&#1084; &#1085;&#1072;&#1087;&#1080;&#1089;&#1072;&#1083; &#1088;&#1072;&#1079;&#1088;&#1072;&#1073;&#1086;&#1090;&#1095;&#1080;&#1082; OneKey &#1087;&#1086;&#1076; &#1085;&#1080;&#1082;&#1086;&#1084; Yishi. &#1054;&#1085; &#1089;&#1088;&#1072;&#1074;&#1085;&#1080;&#1083; &#1076;&#1074;&#1077; &#1084;&#1072;&#1090;&#1077;&#1084;&#1072;&#1090;&#1080;&#1095;&#1077;&#1089;&#1082;&#1080;&#1077; &#1082;&#1088;&#1080;&#1074;&#1099;&#1077;, &#1085;&#1072; &#1082;&#1086;&#1090;&#1086;&#1088;&#1099;&#1093; &#1076;&#1077;&#1088;&#1078;&#1072;&#1090;&#1089;&#1103; &#1094;&#1080;&#1092;&#1088;&#1086;&#1074;&#1099;&#1077; &#1087;&#1086;&#1076;&#1087;&#1080;&#1089;&#1080;. &#1042; &#1086;&#1076;&#1085;&#1086;&#1081; &#1080;&#1079; &#1085;&#1080;&#1093; &#1077;&#1089;&#1090;&#1100; &#1087;&#1072;&#1088;&#1072;&#1084;&#1077;&#1090;&#1088;, &#1087;&#1088;&#1086;&#1080;&#1089;&#1093;&#1086;&#1078;&#1076;&#1077;&#1085;&#1080;&#1077; &#1082;&#1086;&#1090;&#1086;&#1088;&#1086;&#1075;&#1086; &#1076;&#1086;&#1083;&#1075;&#1086; &#1086;&#1089;&#1090;&#1072;&#1074;&#1072;&#1083;&#1086;&#1089;&#1100; &#1079;&#1072;&#1075;&#1072;&#1076;&#1082;&#1086;&#1081;. &#1063;&#1090;&#1086; &#1090;&#1072;&#1082;&#1086;&#1077; &#1101;&#1083;&#1083;&#1080;&#1087;&#1090;&#1080;&#1095;&#1077;&#1089;&#1082;&#1080;&#1077; &#1082;&#1088;&#1080;&#1074;&#1099;&#1077; &#1080; &#1079;&#1072;&#1095;&#1077;&#1084; &#1086;&#1085;&#1080; &#1085;&#1091;&#1078;&#1085;&#1099; &#1063;&#1090;&#1086;&#1073;&#1099; &#1088;&#1072;&#1089;&#1087;&#1086;&#1088;&#1103;&#1078;&#1072;&#1090;&#1100;&#1089;&#1103; &#1073;&#1080;&#1090;&#1082;&#1086;&#1080;&#1085;&#1072;&#1084;&#1080;, &#1085;&#1091;&#1078;&#1077;&#1085; &#1087;&#1088;&#1080;&#1074;&#1072;&#1090;&#1085;&#1099;&#1081; &#1082;&#1083;&#1102;&#1095;. &#1069;&#1090;&#1086; &#1089;&#1077;&#1082;&#1088;&#1077;&#1090;&#1085;&#1086;&#1077; &#1095;&#1080;&#1089;&#1083;&#1086;, The post Разработчик объяснил, почему криптография биткоина прозрачнее защиты интернета appeared first on BeInCrypto .",
-      "published_at": "2026-12-04T12:20:00+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Разработчик объяснил, почему криптография биткоина прозрачнее защиты интернета",
-      "summary_ru": "&#1050;&#1088;&#1080;&#1087;&#1090;&#1086;&#1075;&#1088;&#1072;&#1092;&#1080;&#1103; &#1073;&#1080;&#1090;&#1082;&#1086;&#1080;&#1085;&#1072; &#1091;&#1089;&#1090;&#1088;&#1086;&#1077;&#1085;&#1072; &#1087;&#1088;&#1086;&#1079;&#1088;&#1072;&#1095;&#1085;&#1077;&#1077;, &#1095;&#1077;&#1084; &#1079;&#1072;&#1097;&#1080;&#1090;&#1072; &#1073;&#1086;&#1083;&#1100;&#1096;&#1077;&#1081; &#1095;&#1072;&#1089;&#1090;&#1080; &#1080;&#1085;&#1090;&#1077;&#1088;&#1085;&#1077;&#1090;&#1072;. &#1054;&#1073; &#1101;&#1090;&#1086;&#1084; &#1085;&#1072;&#1087;&#1080;&#1089;&#1072;&#1083; &#1088;&#1072;&#1079;&#1088;&#1072;&#1073;&#1086;&#1090;&#1095;&#1080;&#1082; OneKey &#1087;&#1086;&#1076; &#1085;&#1080;&#1082;&#1086;&#1084; Yishi. &#1054;&#1085; &#1089;&#1088;&#1072;&#1074;&#1085;&#1080;&#1083; &#1076;&#1074;&#1077; &#1084;&#1072;&#1090;&#1077;&#1084;&#1072;&#1090;&#1080;&#1095;&#1077;&#1089;&#1082;&#1080;&#1077; &#1082;&#1088;&#1080;&#1074;&#1099;&#1077;, &#1085;&#1072; &#1082;&#1086;&#1090;&#1086;&#1088;&#1099;&#1093; &#1076;&#1077;&#1088;&#1078;&#1072;&#1090;&#1089;&#1103; &#1094;&#1080;&#1092;&#1088;&#1086;&#1074;&#1099;&#1077; &#1087;&#1086;&#1076;&#1087;&#1080;&#1089;&#1080;. &#1042; &#1086;&#1076;&#1085;&#1086;&#1081; &#1080;&#1079; &#1085;&#1080;&#1093; &#1077;&#1089;&#1090;&#1100; &#1087;&#1072;&#1088;&#1072;&#1084;&#1077;&#1090;&#1088;, &#1087;&#1088;&#1086;&#1080;&#1089;&#1093;&#1086;&#1078;&#1076;&#1077;&#1085;&#1080;&#1077; &#1082;&#1086;&#1090;&#1086;&#1088;&#1086;&#1075;&#1086; &#1076;&#1086;&#1083;&#1075;&#1086; &#1086;&#1089;&#1090;&#1072;&#1074;&#1072;&#1083;&#1086;&#1089;&#1100; &#1079;&#1072;&#1075;&#1072;&#1076;&#1082;&#1086;&#1081;. &#1063;&#1090;&#1086; &#1090;&#1072;&#1082;&#1086;&#1077; &#1101;&#1083;&#1083;&#1080;&#1087;&#1090;&#1080;&#1095;&#1077;&#1089;&#1082;&#1080;&#1077; &#1082;&#1088;&#1080;&#1074;&#1099;&#1077; &#1080; &#1079;&#1072;&#1095;&#1077;&#1084; &#1086;&#1085;&#1080; &#1085;&#1091;&#1078;&#1085;&#1099; &#1063;&#1090;&#1086;&#1073;&#1099; &#1088;&#1072;&#1089;&#1087;&#1086;&#1088;&#1103;&#1078;&#1072;&#1090;&#1100;&#1089;&#1103; &#1073;&#1080;&#1090;&#1082;&#1086;&#1080;&#1085;&#1072;&#1084;&#1080;, &#1085;&#1091;&#1078;&#1077;&#1085; &#1087;&#1088;&#1080;&#1074;&#1072;&#1090;&#1085;&#1099;&#1081; &#1082;&#1083;&#1102;&#1095;. &#1069;&#1090;&#1086; &#1089;&#1077;&#1082;&#1088;&#1077;&#1090;&#1085;&#1086;&#1077; &#1095;&#1080;&#1089;&#1083;&#1086;, The post Разработчик объяснил, почему криптография биткоина прозрачнее защиты интернета appeared first on BeInCrypto ."
-    },
-    {
       "id": "d344f882119e59bc",
       "source": "The Verge AI",
       "category": "ai",
@@ -1200,34 +1314,6 @@
       "topic": "Regulations",
       "title_ru": "Переформатирование реальности",
       "summary_ru": "Сгенерированное ИИ видео не является реальным. Но как вы отреагируете на видео, которое начинается с реальных кадров, показывает реальных людей, но также демонстрирует их с фальшивых углов съемки? В 2026 году это уже не гипотетическая идея. Новейшие видеоинструменты могут использовать фактические кадры, снятые в реальном мире, чтобы закрепить создаваемое ими видео."
-    },
-    {
-      "id": "f09591ffa3df85c4",
-      "source": "CryptoPotato",
-      "category": "crypto",
-      "url": "https://cryptopotato.com/bitcoins-post-quantum-push-gets-january-target-but-its-not-an-upgrade/",
-      "title_en": "Bitcoin’s Post-Quantum Push Gets January Target: But It’s Not an Upgrade",
-      "summary_en": "There are no signature schemes and no activation dates so far.",
-      "published_at": "2026-12-04T11:56:03+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Постквантовый подход Bitcoin нацелен на январь: но это не обновление.",
-      "summary_ru": "На данный момент нет схем подписи и дат активации.",
-      "duplicates": [
-        {
-          "source": "Decrypt",
-          "url": "https://decrypt.co/384548/morning-minute-bitcoin-core-developers-promise-quantum-proposals-by-end-of-january",
-          "title_en": "Morning Minute: Bitcoin Core Developers Promise Quantum Proposals by End of January",
-          "title_ru": "Утренние новости: Разработчики Bitcoin Core обещают предложения по квантовым технологиям к концу января.",
-          "published_at": "2026-12-04T13:17:47+00:00"
-        },
-        {
-          "source": "The Block",
-          "url": "https://www.theblock.co/news/ecosystems/2026-12-04-f2pool-cofounder-backs-post-quantum-bitcoin-upgrade-developers-target-january-proposals-450176",
-          "title_en": "F2Pool cofounder backs post-quantum bitcoin upgrade as developers target January proposals",
-          "title_ru": "Сооснователь F2Pool поддерживает обновление биткойна с постквантовой защитой, так как разработчики нацелены на предложения в январе.",
-          "published_at": "2026-12-04T16:28:51+00:00"
-        }
-      ]
     },
     {
       "id": "1a1c4a5559d029f7",
@@ -1242,18 +1328,6 @@
       "summary_ru": "Sharp Tech доступен в видеоформате. У вас есть три способа его потребления: YouTube, Spotify и здесь, на Stratechery."
     },
     {
-      "id": "f7e84eb8760cdb30",
-      "source": "Forklog",
-      "category": "crypto",
-      "url": "https://forklog.com/exclusive/krosschejn-svopy-v-2026-godu-kak-rabotayut-mosty-intenty-i-rfq",
-      "title_en": "Кроссчейн-свопы в 2026 году: как работают мосты, интенты и RFQ",
-      "summary_en": "В этом материале мы разберем семь способов перемещать активы между блокчейнами: во что обходится каждый из них и у кого находятся ваши деньги по пути. Затем подробно остановимся на архитектуре интентов и RFQ, которая в 2026 году стала мейнстримом.",
-      "published_at": "2026-12-04T11:21:24+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Кроссчейн-свопы в 2026 году: как работают мосты, интенты и RFQ",
-      "summary_ru": "В этом материале мы разберем семь способов перемещать активы между блокчейнами: во что обходится каждый из них и у кого находятся ваши деньги по пути. Затем подробно остановимся на архитектуре интентов и RFQ, которая в 2026 году стала мейнстримом."
-    },
-    {
       "id": "aa025cafc9a44e3d",
       "source": "Wired AI",
       "category": "ai",
@@ -1266,30 +1340,6 @@
       "summary_ru": "Удаленные с Amazon, вскоре под запретом в Нью-Йорке и Калифорнии, и ориентирующиеся на пожилых людей, производители AI-игрушек не испытывают особого праздничного настроения."
     },
     {
-      "id": "f09a290c0204ceb5",
-      "source": "Forklog",
-      "category": "crypto",
-      "url": "https://forklog.com/news/razrabotchiki-ethereum-rasshiryat-testirovanie-zashhity-ot-kvantovyh-atak",
-      "title_en": "Разработчики Ethereum расширят тестирование защиты от квантовых атак",
-      "summary_en": "8 декабря команда Ethereum запустит тестовую сеть pq-devnet-2 для проверки цифровых подписей, устойчивых к атакам квантовых компьютеров. В испытании задействуют 65 536 валидаторов на 182 узлах.",
-      "published_at": "2026-12-04T10:46:42+00:00",
-      "topic": "Ethereum",
-      "title_ru": "Разработчики Ethereum расширят тестирование защиты от квантовых атак",
-      "summary_ru": "8 декабря команда Ethereum запустит тестовую сеть pq-devnet-2 для проверки цифровых подписей, устойчивых к атакам квантовых компьютеров. В испытании задействуют 65 536 валидаторов на 182 узлах."
-    },
-    {
-      "id": "d96bc9e38b0e626b",
-      "source": "CoinDesk",
-      "category": "crypto",
-      "url": "https://www.coindesk.com/business/2026/12/04/makerdao-co-founder-rune-christensen-leaves-sky-board-3-days-after-saying-he-would-stay",
-      "title_en": "MakerDAO co-founder Rune Christensen leaves Sky board 3 days after saying he would stay",
-      "summary_en": "",
-      "published_at": "2026-12-04T10:45:01+00:00",
-      "topic": "DeFi",
-      "title_ru": "Сооснователь MakerDAO Рун Кристенсен покинул совет директоров Sky через три дня после того, как заявил, что останется.",
-      "summary_ru": ""
-    },
-    {
       "id": "f2dcaf86dcac6c1e",
       "source": "vc.ru AI",
       "category": "ai",
@@ -1300,18 +1350,6 @@
       "topic": "AI Agents",
       "title_ru": "Почему SEO и GEO больше не спасают бизнес: как метод «Нейротрасса (Neurotracer)» возвращает контроль над тем, что о вас говорят нейросети",
       "summary_ru": "Классический поиск и инструменты оптимизации (SEO, AEO, GEO) настраивают контент под алгоритмы ради кликов, но не защищают бизнес, эксперта или продукт от усреднения в ответах нейросетей. Нейротрасса (Neurotracer) — это методология сохранения человеческого смысла, субъектности и авторства в эпоху машинной интерпретации (автор — исследователь смыслов Анна Иванова, DOI: 10.5281/zenodo.24747504). Вместо подстройки под роботов она фиксирует проверяемую сущность (Нейропаспорт), глубинные мотивы клиента (Карта интентов) и честные границы отказа, превращая бизнес или продукт в первоисточник, на который ИИ-агенты опираются при выборе решения."
-    },
-    {
-      "id": "5602be86da2b31c3",
-      "source": "Forklog",
-      "category": "crypto",
-      "url": "https://forklog.com/news/yurist-otsenil-vozmozhnost-kompensatsij-zhertvam-tsifrovogo-rabstva-za-schet-aktivov-skam-tsentrov",
-      "title_en": "Юрист оценил возможность компенсаций жертвам цифрового рабства за счет активов скам-центров",
-      "summary_en": "Люди, которых принуждали к интернет-мошенничеству в скам-центрах Юго-Восточной Азии, могут претендовать на компенсации со стороны организаторов преступных схем, в том числе с применением механизмов конфискации имущества. Об этом в комментарии ForkLog заявил старший юрист по делам о мошенничестве Мануэль Дуэньяс из Crypto Legal.",
-      "published_at": "2026-12-04T10:36:05+00:00",
-      "topic": "Regulations",
-      "title_ru": "Юрист оценил возможность компенсаций жертвам цифрового рабства за счет активов скам-центров",
-      "summary_ru": "Люди, которых принуждали к интернет-мошенничеству в скам-центрах Юго-Восточной Азии, могут претендовать на компенсации со стороны организаторов преступных схем, в том числе с применением механизмов конфискации имущества. Об этом в комментарии ForkLog заявил старший юрист по делам о мошенничестве Мануэль Дуэньяс из Crypto Legal."
     },
     {
       "id": "7901b19618404e2b",
@@ -1336,91 +1374,7 @@
       "topic": "Hardware",
       "title_ru": "MyDGX на DGX Spark: запуск локальных моделей, контроль памяти и замеры скорости",
       "summary_ru": "1 декабря независимый разработчик под ником “sti2” представил MyDGX — веб-панель для работы с локальным ИИ на NVIDIA DGX Spark. Модель обрабатывает запросы на самой станции, а через браузер пользователь выбирает, какую модель запустить и сколько памяти отвести под контекст. Ещё до запуска MyDGX оценивает, хватит ли места для выбранной конфигурации. Читать далее"
-    },
-    {
-      "id": "e319100f6b4b9620",
-      "source": "vc.ru AI",
-      "category": "ai",
-      "url": "https://vc.ru/hr/3297731-kak-otvechat-na-ii-musor-kolegam-v-korporativnoy-srede?from=rss",
-      "title_en": "Workslop – новый корпоративный кошмар. Как отвечать коллегам на ИИ-мусор?",
-      "summary_en": "Главное правило — не разгребать чужой ИИ-мусор самостоятельно. Если результат нельзя использовать, значит, задача ещё не выполнена. Просим доработать и чётко обозначаем, что именно хотим получить, — так, чтобы это было понятно не только автору, но и наблюдателям (это важно!).",
-      "published_at": "2026-12-04T08:17:14+00:00",
-      "topic": "Corporate AI",
-      "title_ru": "Workslop – новый корпоративный кошмар. Как отвечать коллегам на ИИ-мусор?",
-      "summary_ru": "Главное правило — не разгребать чужой ИИ-мусор самостоятельно. Если результат нельзя использовать, значит, задача ещё не выполнена. Просим доработать и чётко обозначаем, что именно хотим получить, — так, чтобы это было понятно не только автору, но и наблюдателям (это важно!)."
-    },
-    {
-      "id": "63c23e08449b83a5",
-      "source": "Habr CV",
-      "category": "ai",
-      "url": "https://habr.com/ru/companies/selectel/articles/1112376/?utm_campaign=1112376&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Ускоряем загрузку изображений в веб-каталоге: sharp, picture, srcset и CDN",
-      "summary_en": "На главной странице почти любого сайта самый тяжелый тип контента — это изображения. Их чрезмерный размер бьет по Core Web Vitals и заставляет пользователей уходить, особенно на смартфонах, когда они долго ждут загрузку баннера и основного контента. Кроется проблема зачастую в крупных JPEG, одних и тех же файлах в баннере и превью карточек, разметке только через &lt;img&gt; без srcset , &lt;picture&gt; , width / height и настроек приоритета загрузки. Это типичный сценарий для небольшого каталога на Node.js и Express. Именно его сегодня и разберем на тестовом проекте с реальными фото в шаблонах. В этой статье пройдем всю цепочку оптимизации: сжатие и генерацию вариантов в Node.js через sharp, адаптивную разметку в HTML5 и слоты в CSS под LCP и CLS, а в финале — раздачу статики через Selectel CDN , чтобы разгрузить origin и приблизить файлы к пользователям. На каждом шаге посмотрим на transfer size и отчет Lighthouse в DevTools, а работу CDN проверим по заголовкам кэша. Читать далее",
-      "published_at": "2026-12-04T08:00:51+00:00",
-      "topic": "Corporate AI",
-      "title_ru": "Ускоряем загрузку изображений в веб-каталоге: sharp, picture, srcset и CDN",
-      "summary_ru": "На главной странице почти любого сайта самый тяжелый тип контента — это изображения. Их чрезмерный размер бьет по Core Web Vitals и заставляет пользователей уходить, особенно на смартфонах, когда они долго ждут загрузку баннера и основного контента. Кроется проблема зачастую в крупных JPEG, одних и тех же файлах в баннере и превью карточек, разметке только через &lt;img&gt; без srcset , &lt;picture&gt; , width / height и настроек приоритета загрузки. Это типичный сценарий для небольшого каталога на Node.js и Express. Именно его сегодня и разберем на тестовом проекте с реальными фото в шаблонах. В этой статье пройдем всю цепочку оптимизации: сжатие и генерацию вариантов в Node.js через sharp, адаптивную разметку в HTML5 и слоты в CSS под LCP и CLS, а в финале — раздачу статики через Selectel CDN , чтобы разгрузить origin и приблизить файлы к пользователям. На каждом шаге посмотрим на transfer size и отчет Lighthouse в DevTools, а работу CDN проверим по заголовкам кэша. Читать далее"
-    },
-    {
-      "id": "15c7fdb610347891",
-      "source": "vc.ru AI",
-      "category": "ai",
-      "url": "https://vc.ru/design/3297630-kak-stitch-prevrashchaet-makety-v-rabotayushchie-interfeysy?from=rss",
-      "title_en": "Дизайн-системы нет, а макеты уже есть: как Stitch перестал быть «картинкой в Figma»",
-      "summary_en": "Когда макет согласован, но в код переносить некому и нечем, проект встаёт. 16 готовых скиллов для Stitch превращают картинки в рабочие интерфейсы.",
-      "published_at": "2026-12-04T07:32:11+00:00",
-      "topic": "Research",
-      "title_ru": "Дизайн-системы нет, а макеты уже есть: как Stitch перестал быть «картинкой в Figma»",
-      "summary_ru": "Когда макет согласован, но в код переносить некому и нечем, проект встаёт. 16 готовых скиллов для Stitch превращают картинки в рабочие интерфейсы."
-    },
-    {
-      "id": "f199246e9990a34a",
-      "source": "Hacker News AI",
-      "category": "ai",
-      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
-      "title_en": "Intellectual Debt After Generative AI",
-      "summary_en": "Article URL: https://www.noemamag.com/intellectual-debt-after-generative-ai/ Comments URL: https://news.ycombinator.com/item?id=50757517 Points: 523 # Comments: 362",
-      "published_at": "2026-12-04T07:24:44+00:00",
-      "topic": "Startups",
-      "title_ru": "Интеллектуальный долг после генеративного ИИ",
-      "summary_ru": "Статья обсуждает концепцию \"интеллектуального долга\", возникающего в результате использования генеративного ИИ. Автор подчеркивает, что технологии, такие как ChatGPT и DALL-E, могут создавать контент, но при этом возникает вопрос о том, как это влияет на оригинальность и креативность. В статье рассматриваются потенциальные последствия для образования, культуры и экономики, а также необходимость переосмысления подходов к интеллектуальной собственности и авторским правам в эпоху генеративного ИИ."
-    },
-    {
-      "id": "0e8d2ad04c9ff5c7",
-      "source": "Habr ML",
-      "category": "ai",
-      "url": "https://habr.com/ru/companies/yandex/articles/1115528/?utm_campaign=1115528&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Как мы ещё раз переписали платформу агентов Алисы AI и сократили время ожидания с секунды до 250 мс",
-      "summary_en": "Сложные режимы Алисы AI, такие как «Действуй!» и «Эксперт», не&nbsp;сводятся к&nbsp;одному вызову модели. За&nbsp;одним запросом может стоять целое дерево агентов, инструментов и моделей, которые работают в&nbsp;разных сервисах. Запрос может выполняться часами, и за&nbsp;это время может выйти релиз, оборваться соединение или&nbsp;упасть процесс. Если после сбоя всё начинается заново, пользователь ждёт ещё раз, а&nbsp;уже выполненные вызовы моделей приходится повторять. Меня зовут Алексей Логинов, и я ведущий разработчик в&nbsp;группе транспортной системы агентов Алисы. Мы делаем Agent Transport System (ATS)&nbsp;— платформу, через которую агенты, инструменты и модели надёжно общаются друг с&nbsp;другом. Первую версию мы собрали на&nbsp;Temporal продакшен. О&nbsp;ней я рассказывал в прошлой статье .&nbsp; Первая версия решала задачу восстановления, но&nbsp;у&nbsp;этого была цена. В&nbsp;нашем тесте агент вызывал всего один инструмент, который ничего не&nbsp;делал, а&nbsp;клиент ждал ответа около секунды. Когда мы переписали платформу, на&nbsp;том&nbsp;же тесте ожидание сократилось до 230–250&nbsp;мс (p50–p90). Код агентов при&nbsp;переезде менять не&nbsp;пришлось. Расскажу, куда уходило это время, от&nbsp;каких гарантий Temporal мы смогли отказаться и как&nbsp;теперь восстанавливаем работу после сбоя. Читать далее",
-      "published_at": "2026-12-04T07:03:15+00:00",
-      "topic": "AI Agents",
-      "title_ru": "Как мы ещё раз переписали платформу агентов Алисы AI и сократили время ожидания с секунды до 250 мс",
-      "summary_ru": "Сложные режимы Алисы AI, такие как «Действуй!» и «Эксперт», не&nbsp;сводятся к&nbsp;одному вызову модели. За&nbsp;одним запросом может стоять целое дерево агентов, инструментов и моделей, которые работают в&nbsp;разных сервисах. Запрос может выполняться часами, и за&nbsp;это время может выйти релиз, оборваться соединение или&nbsp;упасть процесс. Если после сбоя всё начинается заново, пользователь ждёт ещё раз, а&nbsp;уже выполненные вызовы моделей приходится повторять. Меня зовут Алексей Логинов, и я ведущий разработчик в&nbsp;группе транспортной системы агентов Алисы. Мы делаем Agent Transport System (ATS)&nbsp;— платформу, через которую агенты, инструменты и модели надёжно общаются друг с&nbsp;другом. Первую версию мы собрали на&nbsp;Temporal продакшен. О&nbsp;ней я рассказывал в прошлой статье .&nbsp; Первая версия решала задачу восстановления, но&nbsp;у&nbsp;этого была цена. В&nbsp;нашем тесте агент вызывал всего один инструмент, который ничего не&nbsp;делал, а&nbsp;клиент ждал ответа около секунды. Когда мы переписали платформу, на&nbsp;том&nbsp;же тесте ожидание сократилось до 230–250&nbsp;мс (p50–p90). Код агентов при&nbsp;переезде менять не&nbsp;пришлось. Расскажу, куда уходило это время, от&nbsp;каких гарантий Temporal мы смогли отказаться и как&nbsp;теперь восстанавливаем работу после сбоя. Читать далее"
-    },
-    {
-      "id": "fb9c6dde807177ec",
-      "source": "Habr ML",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1115760/?utm_campaign=1115760&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Вышла Qwen 4–35B‑A3B: 1 млн. токенов контекста, открытые веса и новая архитектура",
-      "summary_en": "4 декабря 2026 года команда Qwen представила Qwen4-35B-A3B — первую модель нового поколения с открытыми весами, лицензией Apache 2.0, нативной мультимодальностью и контекстным окном более миллиона токенов. Читать далее",
-      "published_at": "2026-12-04T06:08:50+00:00",
-      "topic": "Models",
-      "title_ru": "Вышла Qwen 4–35B‑A3B: 1 млн. токенов контекста, открытые веса и новая архитектура",
-      "summary_ru": "4 декабря 2026 года команда Qwen представила Qwen4-35B-A3B — первую модель нового поколения с открытыми весами, лицензией Apache 2.0, нативной мультимодальностью и контекстным окном более миллиона токенов. Читать далее"
-    },
-    {
-      "id": "56520d8525606cfb",
-      "source": "vc.ru AI",
-      "category": "ai",
-      "url": "https://vc.ru/ai/3297358-novyj-vavilon-ugroza-edinoy-tochki-otkaza?from=rss",
-      "title_en": "Новый Вавилон: одна точка отказа и один мастер-ключ от всех замков. TLLGeek",
-      "summary_en": "«Не игнорируйте это. Да, нам сообщили кое-что. Да, это серьёзно. Нет, мы пока не можем раскрыть все подробности». Когда восемь технологических гигантов — от OpenAI и Anthropic до Cloudflare и Apple — выпускают синхронный сигнал тревоги с призывом срочно менять криптографию всего интернета, это не плановое обновление безопасности.",
-      "published_at": "2026-12-04T05:24:21+00:00",
-      "topic": "Corporate AI",
-      "title_ru": "Новый Вавилон: одна точка отказа и один мастер-ключ от всех замков. TLLGeek",
-      "summary_ru": "«Не игнорируйте это. Да, нам сообщили кое-что. Да, это серьёзно. Нет, мы пока не можем раскрыть все подробности». Когда восемь технологических гигантов — от OpenAI и Anthropic до Cloudflare и Apple — выпускают синхронный сигнал тревоги с призывом срочно менять криптографию всего интернета, это не плановое обновление безопасности."
     }
   ],
-  "dedup_at": "2026-12-05T08:03:20.907841+03:00"
+  "dedup_at": "2026-12-05T12:01:47.973461+03:00"
 }
