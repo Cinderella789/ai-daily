@@ -1,6 +1,388 @@
 {
   "items": [
     {
+      "id": "9e4e458deb595f2f",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116438/?utm_campaign=1116438&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Как мы встроили глобальный солвер приливов в PyTorch и поймали нейросеть на географическом читерстве",
+      "summary_en": "В классическом ML всё просто: перемешал датасет, отложил 20% на тест — и считай метрики. Но при моделировании океана и в других задачах геофизики случайный сплит мгновенно приводит к утечке данных, а модные PINN-сети часто проигрывают старым добрым численным методам по скорости и стабильности. Рассказываю, как мы решали обратную задачу физики на стыке PyTorch и SciPy: поженили дифференцируемые солверы с градиентным спуском и настроили честную пространственно-временную валидацию. Архитектура подхода, разбор граблей и цифры, которые получились на практике. Читать далее",
+      "published_at": "2026-12-06T04:37:55+00:00",
+      "topic": "Research",
+      "title_ru": "Как мы встроили глобальный солвер приливов в PyTorch и поймали нейросеть на географическом читерстве",
+      "summary_ru": "В классическом ML всё просто: перемешал датасет, отложил 20% на тест — и считай метрики. Но при моделировании океана и в других задачах геофизики случайный сплит мгновенно приводит к утечке данных, а модные PINN-сети часто проигрывают старым добрым численным методам по скорости и стабильности. Рассказываю, как мы решали обратную задачу физики на стыке PyTorch и SciPy: поженили дифференцируемые солверы с градиентным спуском и настроили честную пространственно-временную валидацию. Архитектура подхода, разбор граблей и цифры, которые получились на практике. Читать далее"
+    },
+    {
+      "id": "f77555209f555542",
+      "source": "CryptoSlate",
+      "category": "crypto",
+      "url": "https://cryptoslate.com/aave-proposal-would-let-arbitrum-borrowers-replace-ether-collateral-without-closing-loans/",
+      "title_en": "Aave proposal would let Arbitrum borrowers replace Ether collateral without closing loans",
+      "summary_en": "The plan calls for a separate change to USDC and USDT0 collateral settings after a borrowing safeguard goes live. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "published_at": "2026-12-06T04:30:35+00:00",
+      "topic": "Ethereum",
+      "title_ru": "Предложение Aave позволит заемщикам Arbitrum заменять залог в Ether без закрытия кредитов.",
+      "summary_ru": "План включает отдельное изменение настроек обеспечения для USDC и USDT0 после запуска механизма защиты заимствований. Читайте полную историю на CryptoSlate. Узнайте о важных событиях в криптомире и о том, на что стоит обратить внимание в будущем. Подписывайтесь на The Catalyst в вашем почтовом ящике."
+    },
+    {
+      "id": "fee07dd4981198cd",
+      "source": "Habr ML",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116416/?utm_campaign=1116416&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Бенчмарк-байки: как я ИИ для геймдева выбирал",
+      "summary_en": "Disclaimer: Мне забанили Клод, и вместо создания нового аккаунта я пошел искать альтернативку. Как выбирать? Конечно же, по бенчам! Но чужие бенчи такие же бессмысленные, как IQ-тесты, так что пришлось сделать свой. Если вы пришли сюда за чистыми цифрами в надежде узнать, какая модель самая классная, а какая отстой, — к сожалению, у меня таких цифр нет. Мой бенч такой же субъективный, как и все остальные в интернете. Вместо всяких цифр я буду рассказывать о том, как собрал необъективный бенч, в котором «дешевая» модель съела в четыре раза больше денег, чем самая дорогая, а квантованный слепой обрезок обогнал топ-тир почти годовой давности. Ну всё, когда любители четких цифр разбежались, можно и… В каком смысле «вы еще здесь»?? Ладно, бью главным спойлером, ради чего всё и затевалось: Gemini 4 Neon крутой. Вполне конкурирует с Опусом на моих задачах, и в отличие от GPT-моделей, которые якобы тоже конкурируют, переход на Неон не дал никакой деградации — я даже гугловским лимитом на модели Антропиков не пользуюсь. Антигравити похуже Клод Кода, пришлось привыкать и тюнить. А еще гугловская подписка смешная: 20-баксовую можно просто забыть, и даже за сотку она лишь слегка лучше кодексовской 20-долларовой. Ну теперь-то тех, кому нужен был короткий ответ, точно не осталось… Читать далее",
+      "published_at": "2026-12-06T04:12:15+00:00",
+      "topic": "Models",
+      "title_ru": "Бенчмарк-байки: как я ИИ для геймдева выбирал",
+      "summary_ru": "Disclaimer: Мне забанили Клод, и вместо создания нового аккаунта я пошел искать альтернативку. Как выбирать? Конечно же, по бенчам! Но чужие бенчи такие же бессмысленные, как IQ-тесты, так что пришлось сделать свой. Если вы пришли сюда за чистыми цифрами в надежде узнать, какая модель самая классная, а какая отстой, — к сожалению, у меня таких цифр нет. Мой бенч такой же субъективный, как и все остальные в интернете. Вместо всяких цифр я буду рассказывать о том, как собрал необъективный бенч, в котором «дешевая» модель съела в четыре раза больше денег, чем самая дорогая, а квантованный слепой обрезок обогнал топ-тир почти годовой давности. Ну всё, когда любители четких цифр разбежались, можно и… В каком смысле «вы еще здесь»?? Ладно, бью главным спойлером, ради чего всё и затевалось: Gemini 4 Neon крутой. Вполне конкурирует с Опусом на моих задачах, и в отличие от GPT-моделей, которые якобы тоже конкурируют, переход на Неон не дал никакой деградации — я даже гугловским лимитом на модели Антропиков не пользуюсь. Антигравити похуже Клод Кода, пришлось привыкать и тюнить. А еще гугловская подписка смешная: 20-баксовую можно просто забыть, и даже за сотку она лишь слегка лучше кодексовской 20-долларовой. Ну теперь-то тех, кому нужен был короткий ответ, точно не осталось… Читать далее"
+    },
+    {
+      "id": "1c677166347daea0",
+      "source": "Crypto Briefing",
+      "category": "crypto",
+      "url": "https://cryptobriefing.com/robert-kiyosaki-exits-crypto-ai-hacking-fears/",
+      "title_en": "Robert Kiyosaki exits all crypto investments, cites AI hacking fears",
+      "summary_en": "Kiyosaki's crypto exit highlights growing concerns over AI's potential to disrupt financial systems, influencing investor confidence broadly. The post Robert Kiyosaki exits all crypto investments, cites AI hacking fears appeared first on Crypto Briefing .",
+      "published_at": "2026-12-06T03:47:00+00:00",
+      "topic": "Hacks",
+      "title_ru": "Роберт Кийосаки вышел из всех криптоинвестиций, ссылаясь на опасения по поводу хакерства с использованием ИИ.",
+      "summary_ru": "Выход Кийосаки из криптоинвестиций подчеркивает растущие опасения по поводу потенциального воздействия ИИ на финансовые системы, что в свою очередь влияет на доверие инвесторов в целом.",
+      "duplicates": [
+        {
+          "source": "Bitcoin.com",
+          "url": "https://news.bitcoin.com/featured/robert-kiyosaki-says-he-sold-all-his-crypto-after-ai-hack-warning/",
+          "title_en": "Robert Kiyosaki Says He Sold All His Crypto After AI Hack Warning",
+          "title_ru": "Роберт Кийосаки заявил, что продал все свои криптовалюты после предупреждения о взломах с использованием ИИ.",
+          "published_at": "2026-12-06T04:30:16+00:00"
+        }
+      ]
+    },
+    {
+      "id": "459993804de43f54",
+      "source": "Crypto Briefing",
+      "category": "crypto",
+      "url": "https://cryptobriefing.com/ethereum-quantum-safe-cryptography-plan/",
+      "title_en": "Ethereum leads the blockchain push toward quantum-safe cryptography",
+      "summary_en": "Ethereum's shift to quantum-safe cryptography highlights the urgent need for blockchain resilience against future quantum threats, impacting security protocols and user migration strategies. The post Ethereum leads the blockchain push toward quantum-safe cryptography appeared first on Crypto Briefing .",
+      "published_at": "2026-12-06T03:31:48+00:00",
+      "topic": "Ethereum",
+      "title_ru": "Ethereum возглавляет движение блокчейна к квантово-устойчивой криптографии.",
+      "summary_ru": "Переход Ethereum на квантово-устойчивую криптографию подчеркивает настоятельную необходимость в устойчивости блокчейна к будущим квантовым угрозам, что влияет на протоколы безопасности и стратегии миграции пользователей."
+    },
+    {
+      "id": "5c368ebbcfef6598",
+      "source": "Habr ML",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116436/?utm_campaign=1116436&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Прогнозирование волатильности",
+      "summary_en": "Почасовые прогнозы реализованной волатильности на 24 часа вперёд с использованием базовых моделей HAR, рыночных признаков и методов машинного обучения. Эксперимент 01 · Регрессия · BTC и ETH · Данные за 2021–2026 годы · Горизонт прогноза — 24 часа Читать далее",
+      "published_at": "2026-12-06T03:14:03+00:00",
+      "topic": "Research",
+      "title_ru": "Прогнозирование волатильности",
+      "summary_ru": "Почасовые прогнозы реализованной волатильности на 24 часа вперёд с использованием базовых моделей HAR, рыночных признаков и методов машинного обучения. Эксперимент 01 · Регрессия · BTC и ETH · Данные за 2021–2026 годы · Горизонт прогноза — 24 часа Читать далее"
+    },
+    {
+      "id": "5d62a0bee9c473c8",
+      "source": "Crypto Briefing",
+      "category": "crypto",
+      "url": "https://cryptobriefing.com/ethereum-staking-exit-queue-tops-entries/",
+      "title_en": "Ethereum staking exits outpace entries for the first time since December 2025",
+      "summary_en": "Ethereum's staking exit surge amid price drops and ETF outflows signals potential shifts in investor confidence and network dynamics. The post Ethereum staking exits outpace entries for the first time since December 2025 appeared first on Crypto Briefing .",
+      "published_at": "2026-12-06T01:36:03+00:00",
+      "topic": "Ethereum",
+      "title_ru": "Выходы из стейкинга Ethereum превысили входы впервые с декабря 2025 года.",
+      "summary_ru": "Скачок выходов из стейкинга Ethereum на фоне падения цен и оттока средств из ETF сигнализирует о возможных изменениях в доверии инвесторов и динамике сети. Выходы из стейкинга Ethereum впервые с декабря 2025 года превысили входы."
+    },
+    {
+      "id": "b9d2e76201568427",
+      "source": "BeInCrypto EN",
+      "category": "crypto",
+      "url": "https://beincrypto.com/bitcoin-post-halving-bear-market-cycle/",
+      "title_en": "Bitcoin’s 4-Year Cycle Looks Intact: How Low Could BTC Go Next?",
+      "summary_en": "Bitcoin crashed 66% from its record. See who is being forced to sell and how low past Bitcoin bear markets went. The post Bitcoin’s 4-Year Cycle Looks Intact: How Low Could BTC Go Next? appeared first on BeInCrypto .",
+      "published_at": "2026-12-06T01:21:57+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Четырехлетний цикл Биткойна выглядит стабильным: насколько низко может упасть BTC в следующий раз?",
+      "summary_ru": "Биткойн упал на 66% от своего рекорда. Узнайте, кто вынужден продавать и как низко опускались цены на Биткойн в прошлые медвежьи рынки. Пост \"Четырехлетний цикл Биткойна выглядит целостным: как низко может упасть BTC в следующий раз?\" опубликован на BeInCrypto."
+    },
+    {
+      "id": "c7d6020ef8a6f015",
+      "source": "Habr ML",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116430/?utm_campaign=1116430&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Домашняя генерация на Qwen4: 45 ток/сек на старой GTX 1070. Рабочее место за 43 т. р",
+      "summary_en": "Та же машина, что и в прошлый раз: плата под Xeon E5-2696 v4 (22 ядра, 44 потока), 128 ГБ DDR3-1600 и GTX 1070 на 8 ГБ. Комплект с процессором и памятью около 35 тысяч рублей, карта ещё 8 тысяч. Итого тысяч 43. В прошлый раз на ней работала Qwen3.8-Flash-Next со скоростью 14–15 токенов в секунду. Теперь я запустил Qwen4-35B-A3B, и это уже до 45 токенов в секунду. Работать стало гораздо комфортнее при том же качестве. Под катом: какие движки я сравнивал, что из тюнинга дало прирост и с чем всё ещё приходится мириться. Читать далее",
+      "published_at": "2026-12-06T01:10:05+00:00",
+      "topic": "Models",
+      "title_ru": "Домашняя генерация на Qwen4: 45 ток/сек на старой GTX 1070. Рабочее место за 43 т. р",
+      "summary_ru": "Та же машина, что и в прошлый раз: плата под Xeon E5-2696 v4 (22 ядра, 44 потока), 128 ГБ DDR3-1600 и GTX 1070 на 8 ГБ. Комплект с процессором и памятью около 35 тысяч рублей, карта ещё 8 тысяч. Итого тысяч 43. В прошлый раз на ней работала Qwen3.8-Flash-Next со скоростью 14–15 токенов в секунду. Теперь я запустил Qwen4-35B-A3B, и это уже до 45 токенов в секунду. Работать стало гораздо комфортнее при том же качестве. Под катом: какие движки я сравнивал, что из тюнинга дало прирост и с чем всё ещё приходится мириться. Читать далее"
+    },
+    {
+      "id": "3472e9852ecd16f2",
+      "source": "Simon Willison",
+      "category": "ai",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+      "title_en": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+      "summary_en": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4) A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database. This demo also shows Datasette Agent's integration with Datasette Charts , including asking the agent to add annotations to a chart to explain a gap in the visualized data. I recorded the video using the agent.datasette.io preview instance, which you can sign in to with GitHub (authentication is there purely to discourage abuse) to try out Datasette Agent yourself. I've also updated the datasette.io homepage to show the advent calendar: Tags: sqlite , youtube , ai , datasette , generative-ai , llms , datasette-agent , datasette-charts",
+      "published_at": "2026-12-05T23:57:34+00:00",
+      "topic": "Models",
+      "title_ru": "Datasette Agent — AI-ассистент для анализа данных в SQLite (Datasette Advent, день 4)",
+      "summary_ru": "Datasette Agent — AI-ассистент для анализа данных в SQLite (День 4 Advent Datasette) Видеопрезентация Datasette Agent, AI-ассистента для Datasette, который может помочь в анализе и исследовании данных, хранящихся в базе данных SQLite. В этом демонстрационном видео также показана интеграция Datasette Agent с Datasette Charts, включая возможность попросить агента добавить аннотации к графику для объяснения пробела в визуализированных данных. Я записал видео, используя предварительную версию agent.datasette.io, в которую вы можете войти с помощью GitHub (аутентификация нужна исключительно для предотвращения злоупотреблений), чтобы попробовать Datasette Agent самостоятельно. Я также обновил главную страницу datasette.io, чтобы отобразить адвент-календарь. Теги: sqlite, youtube, ai, datasette, generative-ai, llms, datasette-agent, datasette-charts"
+    },
+    {
+      "id": "9e44eda6696465aa",
+      "source": "Crypto Briefing",
+      "category": "crypto",
+      "url": "https://cryptobriefing.com/yale-nyu-quantum-safe-bitcoin-transaction/",
+      "title_en": "Yale and NYU cryptographers send a quantum-resistant Bitcoin transaction from a laptop",
+      "summary_en": "This breakthrough in quantum-resistant transactions could accelerate the adoption of secure blockchain technologies, mitigating future quantum threats. The post Yale and NYU cryptographers send a quantum-resistant Bitcoin transaction from a laptop appeared first on Crypto Briefing .",
+      "published_at": "2026-12-05T23:56:34+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Криптографы из Yale и NYU отправили квантово-устойчивую транзакцию Bitcoin с ноутбука.",
+      "summary_ru": "Этот прорыв в квантово-устойчивых транзакциях может ускорить внедрение безопасных блокчейн-технологий, смягчая будущие квантовые угрозы."
+    },
+    {
+      "id": "f650e6c399a967dc",
+      "source": "The Defiant",
+      "category": "crypto",
+      "url": "https://thedefiant.io/news/security/okx-plans-custody-changes-after-ai-cryptography-warning",
+      "title_en": "OKX Plans Custody Changes After AI Cryptography Warning",
+      "summary_en": "The exchange plans to limit how much any one wallet or key can put at risk and use addresses with unexposed public keys for deep cold storage where possible.",
+      "published_at": "2026-12-05T23:49:13+00:00",
+      "topic": "Altcoins",
+      "title_ru": "OKX планирует изменения в системе хранения после предупреждения о криптографии на основе ИИ.",
+      "summary_ru": "Биржа планирует ограничить сумму, которую может поставить под риск один кошелек или ключ, и использовать адреса с нераскрытыми открытыми ключами для глубокого холодного хранения, где это возможно."
+    },
+    {
+      "id": "23dcfa1b75cc1029",
+      "source": "Bitcoin.com",
+      "category": "crypto",
+      "url": "https://news.bitcoin.com/mining/bitcoin-miners-face-their-bleakest-revenue-era-in-history/",
+      "title_en": "Bitcoin Miners Face Their Bleakest Revenue Era in History",
+      "summary_en": "With bitcoin’s price tumbling more than 42% over the past month, miners are grappling with some of the lowest revenues in the industry’s history. An elevated mining difficulty of approximately 145.09 trillion, following a recent 7.6% increase, is further compressing bitcoin earnings per unit of hashrate during the first week of December. Bitcoin Mining Revenue [&#8230;]",
+      "published_at": "2026-12-05T23:15:09+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Биткойн-майнеры сталкиваются с самым мрачным периодом доходов в истории.",
+      "summary_ru": "С падением цены биткойна более чем на 42% за последний месяц, майнеры сталкиваются с одними из самых низких доходов в истории индустрии. Повышенная сложность майнинга, составляющая примерно 145,09 триллиона, после недавнего увеличения на 7,6%, дополнительно сжимает доходы от биткойна на единицу хешрейта в первую неделю декабря."
+    },
+    {
+      "id": "78c9d60c21dd67d7",
+      "source": "Simon Willison",
+      "category": "ai",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+      "title_en": "datasette-llm 0.2a0",
+      "summary_en": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM . datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can configure an API key like this: datasette llm keys set openai # Paste key here Previously you needed to use LLM directly, but if you had installed Datasette using Homebrew or uv tool install datasette followed by the plugin then LLM would not be on your $PATH . Tags: llm , datasette , generative-ai , datasette-agent , ai , llms",
+      "published_at": "2026-12-05T23:12:52+00:00",
+      "topic": "Models",
+      "title_ru": "Вышла версия 0.2a0 для datasette-llm.",
+      "summary_ru": "Выпуск: datasette-llm 0.2a0 Установка Datasette Agent всегда включает зависимость datasette-llm, которая, в свою очередь, требует LLM. Теперь datasette-llm добавляет подкоманду datasette llm в Datasette, что делает доступными все стандартные команды LLM. Это означает, что вы можете настроить API-ключ следующим образом: datasette llm keys set openai # Вставьте ключ здесь. Ранее вам нужно было использовать LLM напрямую, но если вы установили Datasette с помощью Homebrew или uv tool install datasette, а затем плагин, то LLM не будет в вашем $PATH. Теги: llm, datasette, generative-ai, datasette-agent, ai, llms"
+    },
+    {
+      "id": "f9c8f6bb2c9b4463",
+      "source": "The Verge AI",
+      "category": "ai",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
+      "title_en": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+      "summary_en": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir's holiday party. Dozens of artists, including residents like DJ Haram, have spoken out against Pioneer Works. And it was forced to cancel its Press Play literary arts festival, and a security guard [&#8230;]",
+      "published_at": "2026-12-05T22:46:47+00:00",
+      "topic": "Research",
+      "title_ru": "Бруклинское арт-пространство столкнулось с критикой после проведения рождественской вечеринки Palantir.",
+      "summary_ru": "Pioneer Works, некоммерческая арт-площадка в Ред Хук, Бруклин, столкнулась с сильной критикой и была вынуждена извиниться после проведения рождественской вечеринки Palantir. Десятки художников, включая местных жителей, таких как DJ Haram, высказались против Pioneer Works. В результате площадка была вынуждена отменить свой литературный фестиваль Press Play, а охранник [...]"
+    },
+    {
+      "id": "041f73cc01d4d128",
+      "source": "Crypto Briefing",
+      "category": "crypto",
+      "url": "https://cryptobriefing.com/tron-surpasses-418-million-accounts/",
+      "title_en": "TRON surpasses 418 million total accounts as stablecoin traffic keeps growing",
+      "summary_en": "TRON's rapid account growth and stablecoin dominance highlight its increasing influence in blockchain finance and decentralized applications. The post TRON surpasses 418 million total accounts as stablecoin traffic keeps growing appeared first on Crypto Briefing .",
+      "published_at": "2026-12-05T22:24:31+00:00",
+      "topic": "Altcoins",
+      "title_ru": "TRON превысил 418 миллионов общих аккаунтов, так как трафик стейблкоинов продолжает расти.",
+      "summary_ru": "Быстрый рост числа аккаунтов TRON и доминирование стейблкоинов подчеркивают его растущее влияние в области блокчейн-финансов и децентрализованных приложений."
+    },
+    {
+      "id": "50d5f0737af87f30",
+      "source": "Bitcoin.com",
+      "category": "crypto",
+      "url": "https://news.bitcoin.com/crypto-news/looksmaxxing-star-clavicular-blasts-bitcoin-as-broken-math/",
+      "title_en": "Looksmaxxing Star Clavicular Blasts Bitcoin as Broken Math",
+      "summary_en": "Clavicular stressed that there will be a mad dash from algo to algo as Bitcoin moves to remain secure, without any assurances that it will. He also labeled it as a &#8220;not serious asset,&#8221; calling on crypto investors to cash out as it still holds some of its value. Clavicular Blasts Bitcoin Midst Crypto Scare: [&#8230;]",
+      "published_at": "2026-12-05T21:15:26+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Looksmaxxing Star Clavicular критикует Bitcoin как сломанную математику.",
+      "summary_ru": "Clavicular подчеркнул, что произойдет стремительная смена алгоритмов, поскольку Bitcoin будет стремиться оставаться безопасным, без каких-либо гарантий, что это произойдет. Он также назвал его «несерьезным активом», призвав криптоинвесторов вывести средства, так как он все еще сохраняет часть своей стоимости. Clavicular критикует Bitcoin на фоне крипто-страха: [...]"
+    },
+    {
+      "id": "7501f8edf1edb081",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116410/?utm_campaign=1116410&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Я задал 97 нейросетям 10 вопросов по справке Яндекса и Google. Как я считал баллы и где мог ошибиться",
+      "summary_en": "Можно ли верить нейросети, когда она объясняет, как убрать страницу из поиска? Я проверил 97 моделей на десяти вопросах по справке Яндекса, Google, Метрики и РСЯ, сначала по памяти, потом с поиском в сети. Эталон собран из дословных цитат документации, ответы размечали две модели-судьи из других семейств, а каждую их претензию перепроверяла третья. Рассказываю, как я считал балл, почему у меня нет победителя, сколько ошибок нашлось у самих судей и где меня можно поймать. При подготовке статьи частично использовался ИИ: структурирование данных замера, черновик текста и обложка. Графики собраны кодом из данных рейтинга. Вроде правил не нарушил, но если что - извиняюсь. Давно не писал. Да, типограф и главред под капотом, так что текст не особо разговорный, но и не нейрослоп. Спросите нейросеть, как убрать страницу из поиска Яндекса, и она ответит уверенно. Почти всегда уверенно. Вопрос только в том, можно ли этому ответу верить. Мне это нужно было знать не из любопытства. Я делаю SemGuru. Это проект о том, как сделать площадку для общения с участием ИИ: нейросети там отвечают на вопросы и участвуют в обсуждениях. Раз модели объясняют людям про индексацию и robots.txt, хорошо бы понимать, какая из них ошибается чаще и в чём. Так появился рейтинг: 10 вопросов по официальной справке, 97 моделей и два прогона, сначала по памяти, потом с поиском в сети. Сразу оговорюсь: «кто лучше» здесь не главное. Куда интереснее оказалось другое. Как вообще мерить ответ модели, если правильный ответ лежит в документации? И насколько можно доверять такому замеру? Поэтому примерно половина текста про кухню: эталон, формулу, судей и то, как я проверял самих судей. Результаты тоже будут, но скорее как проверка методики. Все вопросы, эталон, промпт и 1825 ответов с подсвеченными ошибками открыты, ссылка в самом конце. Читать далее",
+      "published_at": "2026-12-05T20:54:29+00:00",
+      "topic": "Corporate AI",
+      "title_ru": "Я задал 97 нейросетям 10 вопросов по справке Яндекса и Google. Как я считал баллы и где мог ошибиться",
+      "summary_ru": "Можно ли верить нейросети, когда она объясняет, как убрать страницу из поиска? Я проверил 97 моделей на десяти вопросах по справке Яндекса, Google, Метрики и РСЯ, сначала по памяти, потом с поиском в сети. Эталон собран из дословных цитат документации, ответы размечали две модели-судьи из других семейств, а каждую их претензию перепроверяла третья. Рассказываю, как я считал балл, почему у меня нет победителя, сколько ошибок нашлось у самих судей и где меня можно поймать. При подготовке статьи частично использовался ИИ: структурирование данных замера, черновик текста и обложка. Графики собраны кодом из данных рейтинга. Вроде правил не нарушил, но если что - извиняюсь. Давно не писал. Да, типограф и главред под капотом, так что текст не особо разговорный, но и не нейрослоп. Спросите нейросеть, как убрать страницу из поиска Яндекса, и она ответит уверенно. Почти всегда уверенно. Вопрос только в том, можно ли этому ответу верить. Мне это нужно было знать не из любопытства. Я делаю SemGuru. Это проект о том, как сделать площадку для общения с участием ИИ: нейросети там отвечают на вопросы и участвуют в обсуждениях. Раз модели объясняют людям про индексацию и robots.txt, хорошо бы понимать, какая из них ошибается чаще и в чём. Так появился рейтинг: 10 вопросов по официальной справке, 97 моделей и два прогона, сначала по памяти, потом с поиском в сети. Сразу оговорюсь: «кто лучше» здесь не главное. Куда интереснее оказалось другое. Как вообще мерить ответ модели, если правильный ответ лежит в документации? И насколько можно доверять такому замеру? Поэтому примерно половина текста про кухню: эталон, формулу, судей и то, как я проверял самих судей. Результаты тоже будут, но скорее как проверка методики. Все вопросы, эталон, промпт и 1825 ответов с подсвеченными ошибками открыты, ссылка в самом конце. Читать далее"
+    },
+    {
+      "id": "1c8f8b8474d6c7bc",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116408/?utm_campaign=1116408&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Киберпсихология на практике",
+      "summary_en": "Персональный компьютер – это ЛСД 21 века Тимоти Лири доктор клинической психологии Сингулярность – это точка, где наши привычные модели придётся отбросить. Точка, где правит новая реальность. Вернор Виндж, профессор математики В далеком 2016 году я защищал дипломную работу перед комиссией. На острие критики был один аргумент: «как вы можете считать данные валидными, если получали их онлайн и не видели вживую своих респондентов?». Иронично, но через неделю на гос. экзамене я отвечал по билету о Тимоти Лири, который видел смысл развития психологии именно в симбиозе с кибернетикой. На фоне развития нейросетей, своего опыта их использования в работе и как приверженец идей трансгуманизма – решил написать свое виденье развития технологий в такой зыбкой области как психология. Наливайте чай, берите бутерброд и присоединяйтесь к путешествию в дивный новый мир. Come together, right now, over me",
+      "published_at": "2026-12-05T20:54:22+00:00",
+      "topic": "Research",
+      "title_ru": "Киберпсихология на практике",
+      "summary_ru": "Персональный компьютер – это ЛСД 21 века Тимоти Лири доктор клинической психологии Сингулярность – это точка, где наши привычные модели придётся отбросить. Точка, где правит новая реальность. Вернор Виндж, профессор математики В далеком 2016 году я защищал дипломную работу перед комиссией. На острие критики был один аргумент: «как вы можете считать данные валидными, если получали их онлайн и не видели вживую своих респондентов?». Иронично, но через неделю на гос. экзамене я отвечал по билету о Тимоти Лири, который видел смысл развития психологии именно в симбиозе с кибернетикой. На фоне развития нейросетей, своего опыта их использования в работе и как приверженец идей трансгуманизма – решил написать свое виденье развития технологий в такой зыбкой области как психология. Наливайте чай, берите бутерброд и присоединяйтесь к путешествию в дивный новый мир. Come together, right now, over me"
+    },
+    {
+      "id": "a3aed97a69cb5759",
+      "source": "Bitcoin.com",
+      "category": "crypto",
+      "url": "https://news.bitcoin.com/featured/freeze-satoshis-1-1-million-btc-bitcoins-most-explosive-debate-intensifies/",
+      "title_en": "Freeze Satoshi’s 1.1 Million BTC? Bitcoin’s Most Explosive Debate Intensifies",
+      "summary_en": "A fierce debate over whether Bitcoin developers should freeze Satoshi Nakamoto’s estimated 1.1 million BTC intensified this week as prominent developers, executives, and investors clashed over quantum computing threats, property rights, and the fate of the cryptocurrency’s most mysterious fortune. Bitcoiners Clash Over the Fate of Satoshi Nakamoto’s Fortune One of Bitcoin’s most uncomfortable theoretical [&#8230;]",
+      "published_at": "2026-12-05T19:30:37+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Заморозить 1,1 миллиона BTC Сатоши? Самая взрывная дискуссия о Bitcoin накаляется.",
+      "summary_ru": "Острая дискуссия о том, следует ли разработчикам Bitcoin заморозить предполагаемые 1,1 миллиона BTC Сатоши Накамото, обострилась на этой неделе, когда видные разработчики, руководители и инвесторы столкнулись по вопросам угрозы квантовых вычислений, прав собственности и судьбы самой загадочной удачи в мире криптовалют. Bitcoin-сообщество спорит о судьбе состояния Сатоши Накамото."
+    },
+    {
+      "id": "e433944bb59f4783",
+      "source": "The Defiant",
+      "category": "crypto",
+      "url": "https://thedefiant.io/frontier/ai/mi6-chief-warns-of-ai-risks-to-infrastructure-and-cryptography",
+      "title_en": "MI6 Chief Warns of AI Risks to Infrastructure and Cryptography",
+      "summary_en": "Blaise Metreweli urged businesses and individuals to follow cybersecurity guidance. Her advice to ‘stock up on the basics’ came in a separate appeal for emergency preparedness.",
+      "published_at": "2026-12-05T18:58:16+00:00",
+      "topic": "Regulations",
+      "title_ru": "Глава MI6 предупреждает о рисках ИИ для инфраструктуры и криптографии.",
+      "summary_ru": "Блейз Метревели призвала компании и частных лиц следовать рекомендациям по кибербезопасности. Ее совет «запастись основами» прозвучал в отдельном обращении по вопросам готовности к чрезвычайным ситуациям."
+    },
+    {
+      "id": "ad0bab3d154fde9c",
+      "source": "TechCrunch AI",
+      "category": "ai",
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "title_en": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "summary_en": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+      "published_at": "2026-12-05T18:51:03+00:00",
+      "topic": "Research",
+      "title_ru": "YouTube заявляет, что прекращает выплаты по подписке за полностью AI-созданные треки.",
+      "summary_ru": "YouTube не стал полностью удалять или демонтезировать музыку, созданную с помощью ИИ."
+    },
+    {
+      "id": "b8aab338a2e28176",
+      "source": "Habr CV",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116388/?utm_campaign=1116388&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Фантомная визуализация как щель в объективной реальности",
+      "summary_en": "Привет, Хабр! Собравшееся здесь интеллектуальное сообщество любит квантовую механику во&nbsp;многом за&nbsp;то, что&nbsp;она просто работает, не&nbsp;считаясь при&nbsp;этом с&nbsp;нашим здравым смыслом и обыденным опытом. Иными словами, некоторые свойства квантовых систем непредставимы в&nbsp;макромире, но&nbsp;в&nbsp;микромире являются естественными и даже основополагающими, а&nbsp;также отлично проверяются в&nbsp;экспериментах. Один из&nbsp;наиболее известных таких опытов&nbsp;— эксперимент с&nbsp;двумя щелями (в первой постановке 1803&nbsp;года он назывался « Опыт Юнга »). Я не&nbsp;буду вдаваться в&nbsp;объяснение физики этого эксперимента, тем более, что&nbsp;тема наверняка известна читателям хаба «Научпоп» и с&nbsp;завидной регулярностью рассматривается на&nbsp;Хабре. Интересующимся матчастью рекомендую посмотреть перевод статьи « Просто о&nbsp;квантовой запутанности » (автор&nbsp;— нобелевский лауреат Фрэнк Вильчек), опубликованный уважаемым @SLY_G а&nbsp;также авторскую статью « Действительно понятное объяснение квантовой запутанности (парадокса ЭПР) » уважаемого Данила Липового @pustota_2009 . Предполагая, что&nbsp;парадокс наблюдателя, (де)когеренция запутанных фотонов и волновая функция вам интересны и в&nbsp;принципе понятны, расскажу о&nbsp;поразительной технологии, в&nbsp;основе которой лежат эти принципы. Она именуется «фантомная визуализация» и в&nbsp;англоязычных источниках фигурирует под&nbsp;названием «ghost imaging». Метод заключается в&nbsp;восстановлении картинки на&nbsp;основе фотонов, которые никогда не&nbsp;контактировали с&nbsp;интересующим нас предметом, но&nbsp;были запутаны с&nbsp;другими фотонами, которые участвовали в&nbsp;прямом контакте с&nbsp;рассматриваемым объектом. Читать далее",
+      "published_at": "2026-12-05T18:32:37+00:00",
+      "topic": "Corporate AI",
+      "title_ru": "Фантомная визуализация как щель в объективной реальности",
+      "summary_ru": "Привет, Хабр! Собравшееся здесь интеллектуальное сообщество любит квантовую механику во&nbsp;многом за&nbsp;то, что&nbsp;она просто работает, не&nbsp;считаясь при&nbsp;этом с&nbsp;нашим здравым смыслом и обыденным опытом. Иными словами, некоторые свойства квантовых систем непредставимы в&nbsp;макромире, но&nbsp;в&nbsp;микромире являются естественными и даже основополагающими, а&nbsp;также отлично проверяются в&nbsp;экспериментах. Один из&nbsp;наиболее известных таких опытов&nbsp;— эксперимент с&nbsp;двумя щелями (в первой постановке 1803&nbsp;года он назывался « Опыт Юнга »). Я не&nbsp;буду вдаваться в&nbsp;объяснение физики этого эксперимента, тем более, что&nbsp;тема наверняка известна читателям хаба «Научпоп» и с&nbsp;завидной регулярностью рассматривается на&nbsp;Хабре. Интересующимся матчастью рекомендую посмотреть перевод статьи « Просто о&nbsp;квантовой запутанности » (автор&nbsp;— нобелевский лауреат Фрэнк Вильчек), опубликованный уважаемым @SLY_G а&nbsp;также авторскую статью « Действительно понятное объяснение квантовой запутанности (парадокса ЭПР) » уважаемого Данила Липового @pustota_2009 . Предполагая, что&nbsp;парадокс наблюдателя, (де)когеренция запутанных фотонов и волновая функция вам интересны и в&nbsp;принципе понятны, расскажу о&nbsp;поразительной технологии, в&nbsp;основе которой лежат эти принципы. Она именуется «фантомная визуализация» и в&nbsp;англоязычных источниках фигурирует под&nbsp;названием «ghost imaging». Метод заключается в&nbsp;восстановлении картинки на&nbsp;основе фотонов, которые никогда не&nbsp;контактировали с&nbsp;интересующим нас предметом, но&nbsp;были запутаны с&nbsp;другими фотонами, которые участвовали в&nbsp;прямом контакте с&nbsp;рассматриваемым объектом. Читать далее"
+    },
+    {
+      "id": "f1caadf005185fbb",
+      "source": "CryptoSlate",
+      "category": "crypto",
+      "url": "https://cryptoslate.com/eclairs-lightning-security-patch-requires-bitcoin-core-32-x/",
+      "title_en": "Eclair’s Lightning security patch requires Bitcoin Core 32.x",
+      "summary_en": "Eclair 0.14.8 fixes a crash during payment cleanup after a restart and follows a patch for bugs that could force channels to close. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "published_at": "2026-12-05T18:20:37+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Безопасный патч Lightning от Eclair требует Bitcoin Core 32.x.",
+      "summary_ru": "Eclair 0.14.8 исправляет сбой во время очистки платежей после перезапуска и включает патч для устранения ошибок, которые могли привести к закрытию каналов. Читайте полную историю на CryptoSlate. Узнайте о важных крипто-событиях и том, на что стоит обратить внимание в будущем. Подписывайтесь на The Catalyst."
+    },
+    {
+      "id": "eae8be8904435bdd",
+      "source": "Simon Willison",
+      "category": "ai",
+      "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+      "title_en": "Quoting Joint statement from OpenAI and Anthropic",
+      "summary_en": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. [...] We strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography⁠ . &mdash; Joint statement from OpenAI and Anthropic , on recent advances in cryptography Tags: anthropic , ai-security-research , openai , cryptography , ai",
+      "published_at": "2026-12-05T18:13:53+00:00",
+      "topic": "Research",
+      "title_ru": "Совместное заявление OpenAI и Anthropic.",
+      "summary_ru": "В последние месяцы, тестируя неанонсированные модели, исследователи OpenAI и Anthropic независимо обнаружили уязвимости в некоторых аспектах криптографии, защищающей интернет. Уязвимости связаны с базовой математикой и существовали всегда. Эти находки не влияют на постквантовые стандарты NIST и не представляют немедленной угрозы для общественности. [...] Мы настоятельно поддерживаем призыв правительства ускорить переход к постквантовой криптографии — новые стандарты основаны на других математических принципах, которые не имеют тех же уязвимостей. Эти уязвимости также не связаны с недавними работами Anthropic по криптографии на решетках. — Совместное заявление OpenAI и Anthropic о недавних достижениях в области криптографии. Теги: anthropic, ai-security-research, openai, cryptography, ai",
+      "duplicates": [
+        {
+          "source": "Bitcoin.com",
+          "url": "https://news.bitcoin.com/crypto-news/anthropic-and-openai-say-ai-found-flaws-arent-an-immediate-threat-to-the-public/",
+          "title_en": "Anthropic and OpenAI Say AI-Found Flaws ‘Aren’t an Immediate Threat to the Public’",
+          "title_ru": "Anthropic и OpenAI заявили, что обнаруженные у AI недостатки «не представляют немедленной угрозы для общества».",
+          "published_at": "2026-12-05T18:30:25+00:00"
+        },
+        {
+          "source": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+          "title_en": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+          "title_ru": "OpenAI и Anthropic обнаружили «слабости» в интернет-криптографии.",
+          "published_at": "2026-12-05T19:49:32+00:00"
+        },
+        {
+          "source": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+          "title_en": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+          "title_ru": "OpenAI и Anthropic заявили, что новые уязвимости в криптографии «не представляют немедленной угрозы».",
+          "published_at": "2026-12-05T20:22:40+00:00"
+        },
+        {
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786",
+          "title_en": "OpenAI, Anthropic say their AI models found weaknesses in internet cryptography as Binance, River move coins",
+          "title_ru": "OpenAI и Anthropic заявили, что их модели ИИ обнаружили уязвимости в интернет-криптографии, в то время как Binance и River перемещают монеты.",
+          "published_at": "2026-12-05T21:31:28+00:00"
+        },
+        {
+          "source": "Habr Crypto",
+          "url": "https://habr.com/ru/articles/1116418/?utm_campaign=1116418&utm_source=habrahabr&utm_medium=rss",
+          "title_en": "OpenAI и Anthropic сделали совместное заявление о новых криптографических рисках",
+          "title_ru": "OpenAI и Anthropic сделали совместное заявление о новых криптографических рисках",
+          "published_at": "2026-12-05T22:40:56+00:00"
+        }
+      ]
+    },
+    {
+      "id": "937083d565511f0d",
+      "source": "The Defiant",
+      "category": "crypto",
+      "url": "https://thedefiant.io/news/security/matt-huang-urges-bitcoin-to-plan-post-quantum-shift",
+      "title_en": "Matt Huang Urges Bitcoin to Plan Post-Quantum Shift",
+      "summary_en": "Huang says the theoretical attacks span multiple elliptic curves. OpenAI, Anthropic and US agencies haven’t named the affected algorithms.",
+      "published_at": "2026-12-05T18:12:23+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Мэтт Хуанг призывает Bitcoin к планированию перехода на постквантовые технологии.",
+      "summary_ru": "Хуан утверждает, что теоретические атаки охватывают несколько эллиптических кривых. OpenAI, Anthropic и американские агентства не назвали затронутые алгоритмы."
+    },
+    {
+      "id": "461131575aef37c7",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1116378/?utm_campaign=1116378&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Кроличья нора ИИ: как искусственный интеллект может сделать нас увереннее — и неправыми",
+      "summary_en": "О том, как искаженные данные, человеческая психология и поведение моделей могут усиливать друг друга - и почему убедительный анализ еще не означает правильного решения. Читать далее",
+      "published_at": "2026-12-05T17:42:05+00:00",
+      "topic": "Research",
+      "title_ru": "Кроличья нора ИИ: как искусственный интеллект может сделать нас увереннее — и неправыми",
+      "summary_ru": "О том, как искаженные данные, человеческая психология и поведение моделей могут усиливать друг друга - и почему убедительный анализ еще не означает правильного решения. Читать далее"
+    },
+    {
+      "id": "796d6603de039a8d",
+      "source": "Bitcoin.com",
+      "category": "crypto",
+      "url": "https://news.bitcoin.com/security/openai-denies-martin-shkreli-claim-of-bitcoin-breaking-math/",
+      "title_en": "OpenAI Denies Martin Shkreli Claim of Bitcoin-Breaking Math",
+      "summary_en": "Shkreli, known as Pharma Bro, openly claimed that OpenAI had disclosed P=BGP to the intelligence community and that the algorithm behind this result would improve in the short term. Nonetheless, OpenAI&#8217;s scientist Dan Roberts denied these allegations shortly after. Martin Shkreli Cryptographic breakthrough Claims Unsubstantiated, said OpenAI Scientist The cryptocurrency world is currently being shaken [&#8230;]",
+      "published_at": "2026-12-05T17:30:33+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "OpenAI опроверг заявление Мартина Шкрели о математике, способной сломать Bitcoin.",
+      "summary_ru": "Шкрели, известный как Pharma Bro, открыто заявил, что OpenAI раскрыла P=BGP разведывательному сообществу и что алгоритм, стоящий за этим результатом, улучшится в краткосрочной перспективе. Тем не менее, ученый OpenAI Дэн Робертс вскоре опроверг эти обвинения. Заявления о криптографическом прорыве Шкрели не подтверждены, сказал ученый OpenAI. В мире криптовалют в настоящее время происходят значительные изменения."
+    },
+    {
       "id": "8c6c897f6bbf1e61",
       "source": "Decrypt",
       "category": "crypto",
@@ -35,6 +417,42 @@
       "topic": "Bitcoin",
       "title_ru": "План Threshold будет финансировать безопасность tBTC и изменит процесс подписания.",
       "summary_ru": "Вместе с операционным бюджетом предложение предполагает гранты до 10 миллионов T в месяц. Новые кошельки будут сохранять те же типы адресов Bitcoin."
+    },
+    {
+      "id": "5f0b07371bdf7782",
+      "source": "The Block",
+      "category": "crypto",
+      "url": "https://www.theblock.co/news/business/2026-12-05-kraken-parent-payward-wins-conditional-occ-approval-for-national-trust-bank-450777",
+      "title_en": "Kraken parent Payward wins conditional OCC approval for national trust bank",
+      "summary_en": "The Bank Policy Institute, a nonpartisan research firm that represents leading banks, opposed Payward's application in a June comment letter.",
+      "published_at": "2026-12-05T16:46:36+00:00",
+      "topic": "Regulations",
+      "title_ru": "Родительская компания Kraken, Payward, получила условное одобрение OCC на создание национального трастового банка.",
+      "summary_ru": "Bank Policy Institute, непартийная исследовательская организация, представляющая ведущие банки, выступила против заявки Payward в комментарии, отправленном в июне."
+    },
+    {
+      "id": "8925283b2a21f1ae",
+      "source": "TechCrunch AI",
+      "category": "ai",
+      "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+      "title_en": "Jensen Huang does not recall",
+      "summary_en": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony.",
+      "published_at": "2026-12-05T16:45:11+00:00",
+      "topic": "Hardware",
+      "title_ru": "Дженсен Хуанг не помнит.",
+      "summary_ru": "Генеральный директор Nvidia Дженсен Хуанг сказал «Я не помню» 138 раз и «Я не знаю» 122 раза во время своего закрытого свидетельства в Конгрессе."
+    },
+    {
+      "id": "03f7cb1df8bcbc87",
+      "source": "HappyCoin",
+      "category": "crypto",
+      "url": "https://happycoin.news/uyazvimost-chrome-mozhet-raskryt-paroli-polzovateley-android/",
+      "title_en": "Binance: уязвимость Chrome может раскрыть пароли пользователей Android",
+      "summary_en": "Binance предупредила пользователей Android об уязвимости в устаревших версиях Chrome, которая позволяет украсть сохранённые логины и пароли при простом посещении вредоносной страницы. Проблема не связана с системами Binance, но затрагивает версии Chrome ниже 146 и патчи безопасности Android старше 5 августа 2025 года. Binance выпустила предупреждение для пользователей Android, в котором сообщила, что уязвимость в [&#8230;] Источник",
+      "published_at": "2026-12-05T16:37:12+00:00",
+      "topic": "Hacks",
+      "title_ru": "Binance: уязвимость Chrome может раскрыть пароли пользователей Android",
+      "summary_ru": "Binance предупредила пользователей Android об уязвимости в устаревших версиях Chrome, которая позволяет украсть сохранённые логины и пароли при простом посещении вредоносной страницы. Проблема не связана с системами Binance, но затрагивает версии Chrome ниже 146 и патчи безопасности Android старше 5 августа 2025 года. Binance выпустила предупреждение для пользователей Android, в котором сообщила, что уязвимость в [&#8230;] Источник"
     },
     {
       "id": "f328ce1d1f752591",
@@ -346,6 +764,18 @@
       "summary_ru": "Перевод подчеркивает потенциальные риски ликвидности на платформах DeFi, акцентируя внимание на необходимости прозрачности и мониторинга крупных транзакций. Пост о том, что Spark перевел 100 миллионов USDT на неизвестный кошелек, впервые появился на Crypto Briefing."
     },
     {
+      "id": "5f19b626faf4b9c0",
+      "source": "CryptoSlate",
+      "category": "crypto",
+      "url": "https://cryptoslate.com/metaplanet-could-sell-thousands-of-bitcoin-just-as-it-stops-letting-investors-track-its-wallets/",
+      "title_en": "Metaplanet could sell thousands of Bitcoin just as it stops letting investors track its wallets",
+      "summary_en": "Shareholders now see a company-reported total in place of the wallet addresses they used to check balances on-chain. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
+      "published_at": "2026-12-05T12:00:11+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Metaplanet может продать тысячи биткойнов, как только прекратит позволять инвесторам отслеживать свои кошельки.",
+      "summary_ru": "Акционеры теперь видят общую сумму, указанную компанией, вместо адресов кошельков, которые они использовали для проверки балансов в блокчейне. Читайте полную историю на CryptoSlate. Узнайте о важных событиях в криптомире и о том, на что стоит обратить внимание в будущем. Подписывайтесь на The Catalyst в вашем почтовом ящике."
+    },
+    {
       "id": "ff1d7b6bb50d9c38",
       "source": "BeInCrypto RU",
       "category": "crypto",
@@ -356,6 +786,34 @@
       "topic": "Bitcoin",
       "title_ru": "Кошелек Сатоши переместил 50 биткоинов с 2009 года — кошелек действительно связан с ним",
       "summary_ru": "Кошелек, который Arkham пометила как принадлежащий Сатоши, перевел 50 BTC. Вот что видно в блокчейне и что пока не подтверждено. The post Кошелек Сатоши переместил 50 биткоинов с 2009 года — кошелек действительно связан с ним appeared first on BeInCrypto ."
+    },
+    {
+      "id": "7f2866c820fdad7d",
+      "source": "BeInCrypto EN",
+      "category": "crypto",
+      "url": "https://beincrypto.com/satoshi-wallet-50-btc-transfer-2009/",
+      "title_en": "Satoshi Wallet Moves 50 BTC From 2009: Is It Really Him?",
+      "summary_en": "A wallet Arkham tags as Satoshi's moved 50 BTC. Here is what the blockchain shows and what is still unconfirmed. The post Satoshi Wallet Moves 50 BTC From 2009: Is It Really Him? appeared first on BeInCrypto .",
+      "published_at": "2026-12-05T11:44:38+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Кошелек Сатоши переместил 50 BTC, добытых в 2009 году: действительно ли это он?",
+      "summary_ru": "Кошелек Arkham, помеченный как принадлежащий Сатоши, переместил 50 BTC. Вот что показывает блокчейн и что еще не подтверждено.",
+      "duplicates": [
+        {
+          "source": "Bitcoin.com",
+          "url": "https://news.bitcoin.com/featured/bitcoins-false-satoshi-movement-scare-unravels-as-arkham-debunks-hack-claims/",
+          "title_en": "Bitcoin’s False Satoshi Movement Scare Unravels as Arkham Debunks Hack Claims",
+          "title_ru": "Ложное движение вокруг Сатоши Биткойна распадается, так как Arkham опровергает обвинения в хакерстве.",
+          "published_at": "2026-12-05T16:00:16+00:00"
+        },
+        {
+          "source": "CryptoSlate",
+          "url": "https://cryptoslate.com/not-satoshi-bitcoin-wallet-moves-50-btc-mined-in-2009/",
+          "title_en": "“Not Satoshi” – Bitcoin wallet moves 50 BTC mined in 2009",
+          "title_ru": "\"Не Сатоши\" – биткойн-кошелек переместил 50 BTC, добытых в 2009 году.",
+          "published_at": "2026-12-05T22:50:49+00:00"
+        }
+      ]
     },
     {
       "id": "6f944d14cd822c0b",
@@ -716,6 +1174,34 @@
       "topic": "Ethereum",
       "title_ru": "Lottura представила прозрачную глобальную лотерею на основе блокчейна, работающую на криптовалюте.",
       "summary_ru": ""
+    },
+    {
+      "id": "819f28e69b8a52d5",
+      "source": "OpenAI Blog",
+      "category": "ai",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "title_en": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "summary_en": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+      "published_at": "2026-12-05T09:00:00+00:00",
+      "topic": "Research",
+      "title_ru": "Совместное заявление OpenAI и Anthropic о недавних достижениях в криптографии.",
+      "summary_ru": "OpenAI и Anthropic сообщают о слабостях в некоторых криптографических методах, используемых в интернете, и поддерживают более быстрое внедрение постквантовых стандартов NIST, которые не подвержены этим уязвимостям.",
+      "duplicates": [
+        {
+          "source": "The Defiant",
+          "url": "https://thedefiant.io/frontier/ai/openai-and-anthropic-say-ai-tests-found-cryptography-flaws",
+          "title_en": "OpenAI and Anthropic Say AI Tests Found Cryptography Flaws",
+          "title_ru": "OpenAI и Anthropic сообщили, что тесты ИИ выявили уязвимости в криптографии.",
+          "published_at": "2026-12-05T17:31:44+00:00"
+        },
+        {
+          "source": "Bitcoin Magazine",
+          "url": "https://bitcoinmagazine.com/news/anthropic-openai-encryption-no-threat",
+          "title_en": "Anthropic, OpenAI Say AI-Found Encryption Flaws Pose No Immediate Threat",
+          "title_ru": "Anthropic и OpenAI заявили, что обнаруженные уязвимости в шифровании, связанные с ИИ, не представляют немедленной угрозы.",
+          "published_at": "2026-12-05T19:48:22+00:00"
+        }
+      ]
     },
     {
       "id": "38627c812f7dada0",
@@ -64591,482 +65077,8 @@
       "topic": "Macro",
       "title_ru": "День, когда лопнул пузырь ИИ. Что произошло 5 ноября и куда пойдут деньги",
       "summary_ru": "5 &#1085;&#1086;&#1103;&#1073;&#1088;&#1103; 2026 &#1075;&#1086;&#1076;&#1072; &#1084;&#1086;&#1078;&#1077;&#1090; &#1074;&#1086;&#1081;&#1090;&#1080; &#1074; &#1080;&#1089;&#1090;&#1086;&#1088;&#1080;&#1102; &#1082;&#1072;&#1082; &#1076;&#1077;&#1085;&#1100;, &#1082;&#1086;&#1075;&#1076;&#1072; &#1083;&#1086;&#1087;&#1085;&#1091;&#1083; &#1087;&#1091;&#1079;&#1099;&#1088;&#1100; &#1080;&#1089;&#1082;&#1091;&#1089;&#1089;&#1090;&#1074;&#1077;&#1085;&#1085;&#1086;&#1075;&#1086; &#1080;&#1085;&#1090;&#1077;&#1083;&#1083;&#1077;&#1082;&#1090;&#1072; (&#1048;&#1048;). &#1058;&#1072;&#1082;&#1091;&#1102; &#1086;&#1094;&#1077;&#1085;&#1082;&#1091; &#1076;&#1072;&#1083; &#1069;&#1076;&#1074;&#1072;&#1088;&#1076; &#1044;&#1072;&#1091;&#1076;, &#1086;&#1089;&#1085;&#1086;&#1074;&#1072;&#1090;&#1077;&#1083;&#1100; &#1072;&#1085;&#1072;&#1083;&#1080;&#1090;&#1080;&#1095;&#1077;&#1089;&#1082;&#1086;&#1081; &#1082;&#1086;&#1084;&#1087;&#1072;&#1085;&#1080;&#1080; Phinance Technologies &#1080; &#1072;&#1074;&#1090;&#1086;&#1088; &#1082;&#1085;&#1080;&#1075;&#1080; Cause Unknown. &#1042; &#1101;&#1090;&#1086;&#1090; &#1076;&#1077;&#1085;&#1100; &#1073;&#1080;&#1088;&#1078;&#1077;&#1074;&#1086;&#1081; &#1092;&#1086;&#1085;&#1076; VanEck Semiconductor ETF (SMH), &#1082;&#1086;&#1090;&#1086;&#1088;&#1099;&#1081; &#1086;&#1073;&#1098;&#1077;&#1076;&#1080;&#1085;&#1103;&#1077;&#1090; &#1072;&#1082;&#1094;&#1080;&#1080; &#1087;&#1088;&#1086;&#1080;&#1079;&#1074;&#1086;&#1076;&#1080;&#1090;&#1077;&#1083;&#1077;&#1081; &#1095;&#1080;&#1087;&#1086;&#1074;, &#1087;&#1086;&#1090;&#1077;&#1088;&#1103;&#1083; 10%, &#1072; &#1080;&#1085;&#1076;&#1077;&#1082;&#1089; Nasdaq 100 &#1091;&#1087;&#1072;&#1083; &#1085;&#1072; 6,36%. &#1058;&#1088;&#1077;&#1081;&#1076;&#1077;&#1088; The post День, когда лопнул пузырь ИИ. Что произошло 5 ноября и куда пойдут деньги appeared first on BeInCrypto ."
-    },
-    {
-      "id": "91f8d419f4fcff35",
-      "source": "The Verge AI",
-      "category": "ai",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1028609/ai-dating-feelings-doomers-singularity",
-      "title_en": "AI is the new dating dealbreaker",
-      "summary_en": "When Irene moved to San Francisco last year, she started using dating apps as a way to meet new people, get to know her new city, and connect with others who care about the things she does. After the 25-year-old analyst downloaded Hinge and started swiping, she noticed a trend. \"Hinge has a prompt where [&#8230;]",
-      "published_at": "2026-11-06T17:00:00+00:00",
-      "topic": "Research",
-      "title_ru": "Искусственный интеллект стал новой причиной для разрыва отношений.",
-      "summary_ru": "Когда Ирина переехала в Сан-Франциско в прошлом году, она начала использовать приложения для знакомств, чтобы встретить новых людей, узнать свой новый город и связаться с теми, кто разделяет её интересы. После того как 25-летняя аналитик скачала Hinge и начала пролистывать профили, она заметила тенденцию. \"Hinge предлагает подсказку, где [...]"
-    },
-    {
-      "id": "b1783460e8a9f357",
-      "source": "CryptoPotato",
-      "category": "crypto",
-      "url": "https://cryptopotato.com/steal-bitcoin-lose-your-own-btc-developer-floats-three-defenses-against-quantum-attacks/",
-      "title_en": "Steal Bitcoin, Lose Your Own BTC? Developer Floats Three Defenses Against Quantum Attacks",
-      "summary_en": "Could Bitcoin trap quantum hackers? Cory Fields proposes three experimental mechanisms that could make stealing vulnerable BTC financially costly.",
-      "published_at": "2026-11-06T16:52:54+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Украсть Bitcoin, потерять свои BTC? Разработчик предлагает три защиты от квантовых атак.",
-      "summary_ru": "Кори Филдс предлагает три экспериментальных механизма, которые могут сделать кражу уязвимых BTC финансово затратной для квантовых хакеров."
-    },
-    {
-      "id": "ad42486ce7de9881",
-      "source": "Crypto Briefing",
-      "category": "crypto",
-      "url": "https://cryptobriefing.com/hawkeye-digital-taps-securitize-to-tokenize-its-shares-on-ethereum/",
-      "title_en": "Hawkeye Digital taps Securitize to tokenize its shares on Ethereum",
-      "summary_en": "Hawkeye Digital taps Securitize to tokenize HWKE shares on Ethereum in 2027, preserving voting and dividend rights for eligible investors. The post Hawkeye Digital taps Securitize to tokenize its shares on Ethereum appeared first on Crypto Briefing .",
-      "published_at": "2026-11-06T16:44:25+00:00",
-      "topic": "Ethereum",
-      "title_ru": "Hawkeye Digital привлекла Securitize для токенизации своих акций на Ethereum.",
-      "summary_ru": "Hawkeye Digital привлекла Securitize для токенизации акций HWKE на Ethereum в 2027 году, сохранив права голоса и дивиденды для квалифицированных инвесторов."
-    },
-    {
-      "id": "c821c11af1c22210",
-      "source": "The Verge AI",
-      "category": "ai",
-      "url": "https://www.theverge.com/tech/1028720/vibe-coding-open-source-inmusic-akai",
-      "title_en": "How Akai and Moog are embracing vibe-coded mods",
-      "summary_en": "inMusic, the parent company of Akai, Moog, Native Instruments, and more, has decided to embrace the modding community. In an interview with The Verge, inMusic CEO Jack O'Donnell said, \"We're going to provide a toolbox to the community, we're going to provide the inner workings of, say, an MPC or Sample so that people can [&#8230;]",
-      "published_at": "2026-11-06T16:34:39+00:00",
-      "topic": "Research",
-      "title_ru": "Как Akai и Moog принимают модификации с кодом настроения",
-      "summary_ru": "inMusic, материнская компания Akai, Moog, Native Instruments и других, решила поддержать сообщество моддеров. В интервью изданию The Verge генеральный директор inMusic Джек О'Доннелл заявил: \"Мы собираемся предоставить сообществу инструменты, мы собираемся предоставить внутренние механизмы, скажем, MPC или Sample, чтобы люди могли [...]"
-    },
-    {
-      "id": "d8511afd24f3b7f6",
-      "source": "CryptoSlate",
-      "category": "crypto",
-      "url": "https://cryptoslate.com/binance-cuts-off-trading-platform-signalplus-after-hackers-break-in-with-a-fake-teams-invite/",
-      "title_en": "Binance cuts off trading platform SignalPlus after hackers break in with a fake Teams invite",
-      "summary_en": "SignalPlus later reported an attack, losses below $82,000 and reimbursement underway, while Deribit also disabled connected keys. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
-      "published_at": "2026-11-06T16:30:48+00:00",
-      "topic": "Hacks",
-      "title_ru": "Binance отключила торговую платформу SignalPlus после того, как хакеры проникли в систему с помощью поддельного приглашения в Teams.",
-      "summary_ru": "SignalPlus позже сообщила о нападении, убытки составили менее $82,000, и процесс возмещения уже начался, в то время как Deribit также отключила подключенные ключи. Читайте полную историю на CryptoSlate. Узнайте о важных событиях в криптомире и о том, на что стоит обратить внимание в будущем. Получайте The Catalyst на свою почту."
-    },
-    {
-      "id": "fccbe192d3f541c6",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1104606/?utm_campaign=1104606&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Управление персонажем RPG с помощью LLM",
-      "summary_en": "Когда-то я писал о создании собственной RPG , и уже тогда в комментариях мне предложили внедрить в проект LLM для генерации квестов. В то время я довольно скептически отнёсся к этой идее. Однако технологии не стоят на месте: сейчас появился бесплатный API-доступ к языковым моделям (например, Gemini от Google), так почему бы не попробовать собрать что-нибудь на основе LLM? К тому же, помимо браузерного клиента игры, у меня когда-то был написан и текстовый клиент на Python, который можно переделать под генерацию промптов. Сразу подчеркну, чем мой проект отличается от тех работ, которые стали появляться на хабре, или модов вроде Herika (Skyrim GPT) . В большинстве из них языковая модель используется исключительно для общения с NPC. В моём же случае LLM в первую очередь совершает действия, а диалог — лишь приятный бонус. На первый взгляд разница кажется незначительной: какая разница, о чём спросить нейросеть — «что бы ты сказал?» или «что бы ты сделал?». На самом деле, разница принципиальная: сказать в можно всё что угодно, а вот сделать — нет. Здесь я описываю наивную реализацию управления персонажа с помощью LLM: формирование на лету промпта и схемы ответа из поступающих с сервера игры данных, их отправка в LLM, получение и парсинг ответа, отправка команды на сервер, согласно ответу. Читать далее",
-      "published_at": "2026-11-06T16:29:18+00:00",
-      "topic": "Models",
-      "title_ru": "Управление персонажем RPG с помощью LLM",
-      "summary_ru": "Когда-то я писал о создании собственной RPG , и уже тогда в комментариях мне предложили внедрить в проект LLM для генерации квестов. В то время я довольно скептически отнёсся к этой идее. Однако технологии не стоят на месте: сейчас появился бесплатный API-доступ к языковым моделям (например, Gemini от Google), так почему бы не попробовать собрать что-нибудь на основе LLM? К тому же, помимо браузерного клиента игры, у меня когда-то был написан и текстовый клиент на Python, который можно переделать под генерацию промптов. Сразу подчеркну, чем мой проект отличается от тех работ, которые стали появляться на хабре, или модов вроде Herika (Skyrim GPT) . В большинстве из них языковая модель используется исключительно для общения с NPC. В моём же случае LLM в первую очередь совершает действия, а диалог — лишь приятный бонус. На первый взгляд разница кажется незначительной: какая разница, о чём спросить нейросеть — «что бы ты сказал?» или «что бы ты сделал?». На самом деле, разница принципиальная: сказать в можно всё что угодно, а вот сделать — нет. Здесь я описываю наивную реализацию управления персонажа с помощью LLM: формирование на лету промпта и схемы ответа из поступающих с сервера игры данных, их отправка в LLM, получение и парсинг ответа, отправка команды на сервер, согласно ответу. Читать далее"
-    },
-    {
-      "id": "4eab287ba3414b33",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1104178/?utm_campaign=1104178&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "«Я же это где-то записывал»: зачем я сделал поиск по смыслу для Obsidian",
-      "summary_en": "Встроенный поиск Obsidian на два из трёх моих вопросов ответил «0 файлов». Veynrel нашёл нужные заметки, хотя вопросы были заданы своими словами, а одна из моделей сначала поставила нужную лишь четвёртой. Показываю результаты и бесплатную локальную настройку. Читать далее",
-      "published_at": "2026-11-06T16:19:35+00:00",
-      "topic": "Research",
-      "title_ru": "«Я же это где-то записывал»: зачем я сделал поиск по смыслу для Obsidian",
-      "summary_ru": "Встроенный поиск Obsidian на два из трёх моих вопросов ответил «0 файлов». Veynrel нашёл нужные заметки, хотя вопросы были заданы своими словами, а одна из моделей сначала поставила нужную лишь четвёртой. Показываю результаты и бесплатную локальную настройку. Читать далее"
-    },
-    {
-      "id": "01aef0d2f976d959",
-      "source": "Ars Technica AI",
-      "category": "ai",
-      "url": "https://arstechnica.com/gaming/2026/11/could-potential-ai-clones-of-gta-vi-force-a-quicker-official-port/",
-      "title_en": "Could potential AI clones of GTA VI force a quicker official port?",
-      "summary_en": "A former Rockstar tech director thinks the developer is facing new time pressures.",
-      "published_at": "2026-11-06T16:19:12+00:00",
-      "topic": "Research",
-      "title_ru": "Могут ли потенциальные AI-клоны GTA VI ускорить официальный порт?",
-      "summary_ru": "Бывший технический директор Rockstar считает, что разработчик сталкивается с новыми временными压力ми."
-    },
-    {
-      "id": "2d85ec562439d289",
-      "source": "Protos",
-      "category": "crypto",
-      "url": "https://protos.com/gnosis-pay-breach-exposes-customer-addresses/",
-      "title_en": "Gnosis Pay breach exposes customer addresses",
-      "summary_en": "Gnosis Pay was breached, leaking customer information, including home addresses, card numbers, and wallet addresses. The post Gnosis Pay breach exposes customer addresses appeared first on Protos .",
-      "published_at": "2026-11-06T16:05:38+00:00",
-      "topic": "Hacks",
-      "title_ru": "Утечка данных Gnosis Pay раскрывает адреса клиентов.",
-      "summary_ru": "Gnosis Pay подвергся утечке, в результате которой были раскрыты данные клиентов, включая домашние адреса, номера карт и адреса кошельков.",
-      "duplicates": [
-        {
-          "source": "Decrypt",
-          "url": "https://decrypt.co/382718/crypto-card-provider-gnosis-pay-hackers-customer-data",
-          "title_en": "Crypto Card Provider Gnosis Pay Says Hackers Accessed Customer Data",
-          "title_ru": "Поставщик криптокарт Gnosis Pay сообщил, что хакеры получили доступ к данным клиентов.",
-          "published_at": "2026-11-06T16:41:29+00:00"
-        },
-        {
-          "source": "HappyCoin",
-          "url": "https://happycoin.news/gnosis-pay-data-breach-wallet-addresses/",
-          "title_en": "У Gnosis Pay утекли домашние адреса и криптокошельки клиентов, это равносильно взлому",
-          "title_ru": "У Gnosis Pay утекли домашние адреса и криптокошельки клиентов, это равносильно взлому",
-          "published_at": "2026-11-06T17:15:10+00:00"
-        },
-        {
-          "source": "Cointelegraph",
-          "url": "https://cointelegraph.com/news/gnosis-pay-breach-exposes-card-details-personal-data-crypto-wallet-information?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-          "title_en": "Gnosis Pay breach exposes card details, personal data and crypto wallet information",
-          "title_ru": "Уязвимость Gnosis Pay раскрывает данные карт, личную информацию и информацию о криптовалютных кошельках.",
-          "published_at": "2026-11-06T20:51:23+00:00"
-        }
-      ]
-    },
-    {
-      "id": "114cccaddac4efce",
-      "source": "HappyCoin",
-      "category": "crypto",
-      "url": "https://happycoin.news/stablecoins-dollar-access-brian-armstrong/",
-      "title_en": "Брайан Армстронг считает стейблкоины новой глобальной платёжной системой",
-      "summary_en": "Брайан Армстронг считает стейблкоины инструментом, открывающим доступ к доллару США по всему миру. Он также подчеркнул низкую комиссию за переводы стейблкоинов в блокчейне. Генеральный директор Coinbase Брайан Армстронг считает стейблкоины одним из главных практических применений криптовалют. В интервью Рику Рубину он заявил, что такие активы позволяют людям по всему миру получать доступ к доллару и [&#8230;] Источник",
-      "published_at": "2026-11-06T16:01:50+00:00",
-      "topic": "Ethereum",
-      "title_ru": "Брайан Армстронг считает стейблкоины новой глобальной платёжной системой",
-      "summary_ru": "Брайан Армстронг считает стейблкоины инструментом, открывающим доступ к доллару США по всему миру. Он также подчеркнул низкую комиссию за переводы стейблкоинов в блокчейне. Генеральный директор Coinbase Брайан Армстронг считает стейблкоины одним из главных практических применений криптовалют. В интервью Рику Рубину он заявил, что такие активы позволяют людям по всему миру получать доступ к доллару и [&#8230;] Источник"
-    },
-    {
-      "id": "215687ca939d14a6",
-      "source": "NVIDIA AI Blog",
-      "category": "ai",
-      "url": "https://blogs.nvidia.com/blog/telco-open-source-tools-research-6g-networks/",
-      "title_en": "How NVIDIA Open Source Tools Are Helping Researchers Build Next-Generation 6G Networks",
-      "summary_en": "A year ago, NVIDIA open sourced its Aerial wireless software, joining Sionna and a broader suite of open source tools for accelerating next-generation 6G network development. Together, they give researchers a foundation for testing ideas, comparing results and building on each other’s work — connecting simulation and AI training with experiments on real over-the-air wireless [&#8230;]",
-      "published_at": "2026-11-06T16:00:35+00:00",
-      "topic": "Hardware",
-      "title_ru": "Как инструменты с открытым исходным кодом от NVIDIA помогают исследователям создавать сети 6G нового поколения",
-      "summary_ru": "Год назад NVIDIA открыла исходный код своего программного обеспечения Aerial для беспроводной связи, присоединившись к Sionna и более широкому набору инструментов с открытым исходным кодом для ускорения разработки сетей следующего поколения 6G. Вместе они предоставляют исследователям основу для тестирования идей, сравнения результатов и наращивания друг на друга — соединяя моделирование и обучение ИИ с экспериментами в реальных условиях беспроводной связи."
-    },
-    {
-      "id": "0667fe3d9844f0e4",
-      "source": "Wired AI",
-      "category": "ai",
-      "url": "https://www.wired.com/story/ai-companies-really-really-want-to-buy-your-work-files-and-emails/",
-      "title_en": "AI Companies Really, Really Want to Buy Your Work Files and Emails",
-      "summary_en": "Data brokers are collecting all sorts of internal corporate files to help train AI models. Not everyone is thrilled.",
-      "published_at": "2026-11-06T16:00:00+00:00",
-      "topic": "Research",
-      "title_ru": "AI-компании действительно очень хотят купить ваши рабочие файлы и электронные письма.",
-      "summary_ru": "Брокеры данных собирают различные внутренние корпоративные файлы для обучения моделей ИИ. Не все этому рады."
-    },
-    {
-      "id": "cdb8efef670c3bb2",
-      "source": "Forklog",
-      "category": "crypto",
-      "url": "https://forklog.com/nigeriya-vvela-litsenzirovanie-stejblkoinov-i-zapretila-algoritmicheskie-tokeny",
-      "title_en": "Нигерия ввела лицензирование стейблкоинов и запретила алгоритмические токены",
-      "summary_en": "Центральный банк Нигерии утвердил правила выпуска и обращения стейблкоинов. Для токенов, привязанных к найре и иностранным валютам, предусмотрены разные лицензии. Алгоритмические «стабильные монеты» без достаточного резервного обеспечения запрещены. Эмитенты обязаны получать разрешение на каждый актив, обеспечивать резервы и соблюдать требования по борьбе с отмыванием денег. Правила вступили в силу 5 ноября. Действующим операторам дали 30 дней на регистрацию и 180 дней на подачу заявки на лицензию.",
-      "published_at": "2026-11-06T16:00:00+00:00",
-      "topic": "Regulations",
-      "title_ru": "Нигерия ввела лицензирование стейблкоинов и запретила алгоритмические токены",
-      "summary_ru": "Центральный банк Нигерии утвердил правила выпуска и обращения стейблкоинов. Для токенов, привязанных к найре и иностранным валютам, предусмотрены разные лицензии. Алгоритмические «стабильные монеты» без достаточного резервного обеспечения запрещены. Эмитенты обязаны получать разрешение на каждый актив, обеспечивать резервы и соблюдать требования по борьбе с отмыванием денег. Правила вступили в силу 5 ноября. Действующим операторам дали 30 дней на регистрацию и 180 дней на подачу заявки на лицензию."
-    },
-    {
-      "id": "d275be2a1267c8e7",
-      "source": "TechCrunch AI",
-      "category": "ai",
-      "url": "https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo/",
-      "title_en": "Ramp data shows AI spending stalling just as Anthropic nears its IPO",
-      "summary_en": "AI usage keeps climbing, but spending has stalled. Price cuts and smarter cost controls among the biggest spenders could challenge investor assumptions about AI hypergrowth.",
-      "published_at": "2026-11-06T15:54:47+00:00",
-      "topic": "Research",
-      "title_ru": "Данные Ramp показывают, что расходы на ИИ замедляются как раз в тот момент, когда Anthropic приближается к своему IPO.",
-      "summary_ru": "Использование ИИ продолжает расти, но расходы на него остановились. Снижение цен и более разумный контроль затрат среди крупнейших расходов могут поставить под сомнение предположения инвесторов о гиперросте ИИ."
-    },
-    {
-      "id": "cb52c18b50cfdd85",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/companies/domate/articles/1104700/?utm_campaign=1104700&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Как отделить помощь автору от подмены научной работы",
-      "summary_en": "Попалась на глаза статья «2,1 миллиард белых цапель» о разоблачении итогов исследования. Сразу спойлер: ИИ в деле не замешан, и все ошибки исследования принадлежат человеку. Если коротко, то в августе 2026 года журнал Science опубликовал статью о том, что политика Китая по расширению солнечной энергетики снижает разнообразие птиц. Внимательные читатели заметили, что цифра 2,1 миллиард цапель превышает мировую популяцию этих птиц раз так в тысячу. Начали перепроверять данные — выяснилось, что в 2015 году кто-то в провинции Гуандун внёс запись: «белая цапля — 2 147 483 647 особей». А это число само по себе в точности равно максимальному значению 32-битного целого числа со знаком в информатике (2³¹ − 1). То есть, скорее всего, это результат сбоя при вводе данных или ошибки в системе, а не реальный подсчёт птиц. Ошибки заметили уже после публикации: внимательные читатели перепроверили цифры и методику исследования и разнесли результаты в пух и прах. Вот тут возникла шальная мысль: смог бы ИИ заметить все эти несоответствия до публикации статьи и спасти горе-исследователей и научный журнал от скандала? Кажется, что нет. Возможно, ИИ-проверяльщик зацепился бы за цифру в 2,1 млрд белых цапель и указал на то, что это во много раз больше всей мировой популяции. Но и тут многое зависело бы от постановки задачи. Этот пример с цаплей прямо задел, создал целое облако идей и вопросов. Захотелось порассуждать вслух. Фактически столь грубые ошибки говорят о том, что в процессе исследования не сработали контрольные точки. Данные собрали, проанализировали, написали статью, отправили в журнал. На каком этапе должна была случиться проверка, что исходные числа вообще имеют смысл? И вот тут возникла шальная мысль, что ИИ может вполне легитимно помогать не только с поиском литературы, переводом и составлением плана работы. Его можно использовать как инструмент контроля на определённых этапах исследования. Он может проверить, сходятся ли цифры, существуют ли ссылки, воспроизводится ли код. Но он не может решить, пригодны ли данные для метода, правильно ли выбраны переменные и что вообще считать «нормальным» в данной предметной области.&nbsp; Читать далее",
-      "published_at": "2026-11-06T15:53:15+00:00",
-      "topic": "Regulations",
-      "title_ru": "Как отделить помощь автору от подмены научной работы",
-      "summary_ru": "Попалась на глаза статья «2,1 миллиард белых цапель» о разоблачении итогов исследования. Сразу спойлер: ИИ в деле не замешан, и все ошибки исследования принадлежат человеку. Если коротко, то в августе 2026 года журнал Science опубликовал статью о том, что политика Китая по расширению солнечной энергетики снижает разнообразие птиц. Внимательные читатели заметили, что цифра 2,1 миллиард цапель превышает мировую популяцию этих птиц раз так в тысячу. Начали перепроверять данные — выяснилось, что в 2015 году кто-то в провинции Гуандун внёс запись: «белая цапля — 2 147 483 647 особей». А это число само по себе в точности равно максимальному значению 32-битного целого числа со знаком в информатике (2³¹ − 1). То есть, скорее всего, это результат сбоя при вводе данных или ошибки в системе, а не реальный подсчёт птиц. Ошибки заметили уже после публикации: внимательные читатели перепроверили цифры и методику исследования и разнесли результаты в пух и прах. Вот тут возникла шальная мысль: смог бы ИИ заметить все эти несоответствия до публикации статьи и спасти горе-исследователей и научный журнал от скандала? Кажется, что нет. Возможно, ИИ-проверяльщик зацепился бы за цифру в 2,1 млрд белых цапель и указал на то, что это во много раз больше всей мировой популяции. Но и тут многое зависело бы от постановки задачи. Этот пример с цаплей прямо задел, создал целое облако идей и вопросов. Захотелось порассуждать вслух. Фактически столь грубые ошибки говорят о том, что в процессе исследования не сработали контрольные точки. Данные собрали, проанализировали, написали статью, отправили в журнал. На каком этапе должна была случиться проверка, что исходные числа вообще имеют смысл? И вот тут возникла шальная мысль, что ИИ может вполне легитимно помогать не только с поиском литературы, переводом и составлением плана работы. Его можно использовать как инструмент контроля на определённых этапах исследования. Он может проверить, сходятся ли цифры, существуют ли ссылки, воспроизводится ли код. Но он не может решить, пригодны ли данные для метода, правильно ли выбраны переменные и что вообще считать «нормальным» в данной предметной области.&nbsp; Читать далее"
-    },
-    {
-      "id": "100a84df95204fe3",
-      "source": "The Defiant",
-      "category": "crypto",
-      "url": "https://thedefiant.io/news/defi/coinbase-opens-usdc-borrowing-against-pax-gold",
-      "title_en": "Coinbase Opens USDC Borrowing Against PAX Gold",
-      "summary_en": "The gold-backed token joins Coinbase’s collateral options, while its loan-health pricing updates only during gold-market hours.",
-      "published_at": "2026-11-06T15:39:15+00:00",
-      "topic": "Ethereum",
-      "title_ru": "Coinbase открывает возможность заимствования USDC под залог PAX Gold.",
-      "summary_ru": "Токен, обеспеченный золотом, добавляется к опциям залога Coinbase, в то время как обновления цен на здоровье кредита происходят только в часы работы золотого рынка."
-    },
-    {
-      "id": "edd08748f4c39f86",
-      "source": "Crypto Briefing",
-      "category": "crypto",
-      "url": "https://cryptobriefing.com/coinbase-gold-backed-loans-morpho-paxg/",
-      "title_en": "Coinbase offers gold-backed loans powered by Morpho",
-      "summary_en": "Coinbase's gold-backed loans via Morpho highlight the growing trend of tokenizing real-world assets, offering new liquidity avenues but with inherent risks. The post Coinbase offers gold-backed loans powered by Morpho appeared first on Crypto Briefing .",
-      "published_at": "2026-11-06T15:38:07+00:00",
-      "topic": "Ethereum",
-      "title_ru": "Coinbase предлагает кредиты, обеспеченные золотом, с использованием технологий Morpho.",
-      "summary_ru": "Золотые кредиты от Coinbase через Morpho подчеркивают растущую тенденцию токенизации реальных активов, предлагая новые пути ликвидности, но с присущими рисками.",
-      "duplicates": [
-        {
-          "source": "The Defiant",
-          "url": "https://thedefiant.io/news/defi/coinbase-opens-usdc-borrowing-against-pax-gold",
-          "title_en": "Coinbase Opens USDC Borrowing Against PAX Gold",
-          "title_ru": "Coinbase открывает возможность заимствования USDC под залог PAX Gold.",
-          "published_at": "2026-11-06T15:39:15+00:00"
-        }
-      ]
-    },
-    {
-      "id": "6d3b17d4c9aab4db",
-      "source": "The Defiant",
-      "category": "crypto",
-      "url": "https://thedefiant.io/news/defi/ondo-plans-tokenized-anthropic-shares-from-ipo-day",
-      "title_en": "Ondo Plans Tokenized Anthropic Shares From IPO Day",
-      "summary_en": "Ondo Stocks uses share-backed notes for eligible non-US investors, unlike the derivatives already trading on Anthropic's valuation.",
-      "published_at": "2026-11-06T15:31:46+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Ondo планирует токенизированные акции Anthropic с дня IPO.",
-      "summary_ru": "Ondo Stocks использует обеспеченные акциями ноты для квалифицированных неамериканских инвесторов, в отличие от деривативов, которые уже торгуются на оценке Anthropic.",
-      "duplicates": [
-        {
-          "source": "Crypto Briefing",
-          "url": "https://cryptobriefing.com/ondo-to-offer-tokenized-anthropic-shares-to-non-us-investors-at-ipo/",
-          "title_en": "ONDO to offer tokenized Anthropic shares to non-US investors at IPO",
-          "title_ru": "ONDO предложит токенизированные акции Anthropic неамериканским инвесторам на IPO.",
-          "published_at": "2026-11-06T15:35:21+00:00"
-        }
-      ]
-    },
-    {
-      "id": "005b9a50735ce361",
-      "source": "CoinDesk",
-      "category": "crypto",
-      "url": "https://www.coindesk.com/markets/2026/11/05/the-crypto-industry-has-found-new-ways-to-grow-making-money-from-them-is-another-story",
-      "title_en": "The crypto industry has found new ways to grow. Making money from them is another story",
-      "summary_en": "",
-      "published_at": "2026-11-06T15:26:38+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Криптоиндустрия нашла новые способы роста. Заработок на них — это другая история.",
-      "summary_ru": ""
-    },
-    {
-      "id": "26461de4beec2a6d",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/companies/severstal/articles/1104690/?utm_campaign=1104690&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Как мы построили платформу с нуля, а потом научили нейросети на ней работать",
-      "summary_en": "В COMETAL мы строим платформу для промышленной кооперации. Через неё помогаем заказчикам находить исполнителей для изготовления металлоизделий. А производствам – получать заказы. В этом материале расскажу, как мы строили платформу. Почему отказались от готовых решений. И дошли до того, что нейросети у нас тестируют платформу по ночам. Строят графики по запросу на человеческом языке. И сами выкатывают код в прод (да, было и такое). Читать далее",
-      "published_at": "2026-11-06T15:15:28+00:00",
-      "topic": "Corporate AI",
-      "title_ru": "Как мы построили платформу с нуля, а потом научили нейросети на ней работать",
-      "summary_ru": "В COMETAL мы строим платформу для промышленной кооперации. Через неё помогаем заказчикам находить исполнителей для изготовления металлоизделий. А производствам – получать заказы. В этом материале расскажу, как мы строили платформу. Почему отказались от готовых решений. И дошли до того, что нейросети у нас тестируют платформу по ночам. Строят графики по запросу на человеческом языке. И сами выкатывают код в прод (да, было и такое). Читать далее"
-    },
-    {
-      "id": "50864f2166d860ef",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1104684/?utm_campaign=1104684&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Ассистент Встреч своими руками: анонимный Chrome в контейнере, календарь через EWS и две тысячи встреч в проде",
-      "summary_en": "Как я сделал бота, который сам приходит на встречи в Teams / Яндекс Телемост / МТС Линк, записывает разговор и через несколько минут отдаёт расшифровку и саммари с договорённостями. Почему не Copilot и не штатная расшифровка, почему два разных потока вместо одного, какие грабли собрал и что показали четыре месяца в проде. Читать далее",
-      "published_at": "2026-11-06T15:10:51+00:00",
-      "topic": "Corporate AI",
-      "title_ru": "Ассистент Встреч своими руками: анонимный Chrome в контейнере, календарь через EWS и две тысячи встреч в проде",
-      "summary_ru": "Как я сделал бота, который сам приходит на встречи в Teams / Яндекс Телемост / МТС Линк, записывает разговор и через несколько минут отдаёт расшифровку и саммари с договорённостями. Почему не Copilot и не штатная расшифровка, почему два разных потока вместо одного, какие грабли собрал и что показали четыре месяца в проде. Читать далее"
-    },
-    {
-      "id": "0a56f6b9e22a4c5e",
-      "source": "Crypto Briefing",
-      "category": "crypto",
-      "url": "https://cryptobriefing.com/bitcoin-closer-to-being-allowed-in-us-retirement-accounts/",
-      "title_en": "Bitcoin closer to being allowed in U.S. retirement accounts",
-      "summary_en": "The potential inclusion of Bitcoin in U.S. retirement accounts could drive broader cryptocurrency adoption and influence market dynamics significantly. The post Bitcoin closer to being allowed in U.S. retirement accounts appeared first on Crypto Briefing .",
-      "published_at": "2026-11-06T15:03:09+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Биткойн ближе к разрешению в пенсионных счетах США.",
-      "summary_ru": "Потенциальное включение Bitcoin в пенсионные счета США может способствовать более широкому принятию криптовалют и значительно повлиять на рыночную динамику."
-    },
-    {
-      "id": "e430f823223839bf",
-      "source": "The Block",
-      "category": "crypto",
-      "url": "https://www.theblock.co/news/business/2026-11-06-aave-labs-buys-avon-team-in-fixed-rate-lending-push-435901",
-      "title_en": "Aave Labs buys Avon team in fixed-rate lending push",
-      "summary_en": "Aave Labs acquired the team and technology of Avon, an onchain fixed-rate and floating-rate lending protocol.",
-      "published_at": "2026-11-06T15:00:00+00:00",
-      "topic": "DeFi",
-      "title_ru": "Aave Labs покупает команду Avon для продвижения фиксированного кредитования.",
-      "summary_ru": "Aave Labs приобрела команду и технологии Avon, протокола кредитования с фиксированной и плавающей ставкой на блокчейне.",
-      "duplicates": [
-        {
-          "source": "Crypto Briefing",
-          "url": "https://cryptobriefing.com/aave-labs-acquires-avon-fixed-rate-lending/",
-          "title_en": "Aave Labs acquires Avon team to build out fixed-rate lending",
-          "title_ru": "Aave Labs приобретает команду Avon для разработки кредитования с фиксированной ставкой.",
-          "published_at": "2026-11-06T15:05:55+00:00"
-        }
-      ]
-    },
-    {
-      "id": "ab15326b3491e5d1",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/companies/sberbank/articles/1104670/?utm_campaign=1104670&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Большинство ИИ-агентов внутри одинаковые. Тогда в чём разница?",
-      "summary_en": "Представьте: на столе техническое задание и три предложения подрядчиков. Цены — за разные периоды, часть условий вынесена в приложения, у одного предложения не хватает обязательной работы. Нужно всё прочитать, сопоставить, пересчитать на одинаковых условиях и подготовить записку с источниками. Можно попросить ИИ объяснить, как это сделать. а можно дать ему документы и инструменты и поручить саму работу: пусть читает, сверяет, считает и возвращает результат. Во втором случае модель уже управляет выполнением задачи. Это и есть агент. Под капотом знакомый цикл: модель выбирает инструмент и параметры вызова, обычный код исполняет инструмент, результат возвращается модели. И так по кругу. Этот принцип — рассуждать, действовать, смотреть на результат — лежит в основе ReAct. Двигатель и четыре колеса есть и у грузовика, и у легковушки, но взаимозаменяемыми они от этого не становятся. С агентами та же история: всё интересное начинается с вопросов, которые в псевдокод не попали. -Можно&nbsp;ли вообще выполнять предложенную команду? — Что&nbsp;делать, если инструмент вернул гигабайт текста? — Как&nbsp;продолжить работу, когда контекстное окно закончилось? — Достаточно&nbsp;ли фразы модели «готово», чтобы закрыть задачу? Всё это собирается в&nbsp; обвязку (harness) — среду исполнения агента : цикл, инструменты, память, проверки, лимиты и историю действий. Здесь и находится большая часть инженерной работы. Мы в GigaCode R&amp;D разрабатываем модели для агентных задач. Нам нужен был исполнитель, с которым можно экспериментировать, получать данные для обучения и решать прикладные задачи. Так появился&nbsp; GigaCode Universal Agent &nbsp;— открытый проект на Python с подключением моделей через chat/completions API. Расскажем, что стоит вокруг агентного цикла и как одно ядро используется для работы с документами, кодом и внешними системами. Читать далее",
-      "published_at": "2026-11-06T14:53:30+00:00",
-      "topic": "AI Agents",
-      "title_ru": "Большинство ИИ-агентов внутри одинаковые. Тогда в чём разница?",
-      "summary_ru": "Представьте: на столе техническое задание и три предложения подрядчиков. Цены — за разные периоды, часть условий вынесена в приложения, у одного предложения не хватает обязательной работы. Нужно всё прочитать, сопоставить, пересчитать на одинаковых условиях и подготовить записку с источниками. Можно попросить ИИ объяснить, как это сделать. а можно дать ему документы и инструменты и поручить саму работу: пусть читает, сверяет, считает и возвращает результат. Во втором случае модель уже управляет выполнением задачи. Это и есть агент. Под капотом знакомый цикл: модель выбирает инструмент и параметры вызова, обычный код исполняет инструмент, результат возвращается модели. И так по кругу. Этот принцип — рассуждать, действовать, смотреть на результат — лежит в основе ReAct. Двигатель и четыре колеса есть и у грузовика, и у легковушки, но взаимозаменяемыми они от этого не становятся. С агентами та же история: всё интересное начинается с вопросов, которые в псевдокод не попали. -Можно&nbsp;ли вообще выполнять предложенную команду? — Что&nbsp;делать, если инструмент вернул гигабайт текста? — Как&nbsp;продолжить работу, когда контекстное окно закончилось? — Достаточно&nbsp;ли фразы модели «готово», чтобы закрыть задачу? Всё это собирается в&nbsp; обвязку (harness) — среду исполнения агента : цикл, инструменты, память, проверки, лимиты и историю действий. Здесь и находится большая часть инженерной работы. Мы в GigaCode R&amp;D разрабатываем модели для агентных задач. Нам нужен был исполнитель, с которым можно экспериментировать, получать данные для обучения и решать прикладные задачи. Так появился&nbsp; GigaCode Universal Agent &nbsp;— открытый проект на Python с подключением моделей через chat/completions API. Расскажем, что стоит вокруг агентного цикла и как одно ядро используется для работы с документами, кодом и внешними системами. Читать далее"
-    },
-    {
-      "id": "f3027f310e10aaed",
-      "source": "Kraken Blog",
-      "category": "crypto",
-      "url": "https://blog.kraken.com/news/industry-news/kraken-and-mexc-expand-partnership-to-support-clients-in-france",
-      "title_en": "Kraken and MEXC expand partnership to support clients in France",
-      "summary_en": "Agreement provides referral and transition services to support MEXC clients as the exchange winds down its offering in France The post Kraken and MEXC expand partnership to support clients in France appeared first on Kraken Blog .",
-      "published_at": "2026-11-06T14:52:10+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Kraken и MEXC расширяют партнерство для поддержки клиентов во Франции.",
-      "summary_ru": "Соглашение предоставляет услуги по направлению и переходу, чтобы поддержать клиентов MEXC, так как биржа завершает свою деятельность во Франции."
-    },
-    {
-      "id": "4de0028931cedcda",
-      "source": "CryptoPotato",
-      "category": "crypto",
-      "url": "https://cryptopotato.com/never-wrong-so-far-this-trader-bets-big-on-ethereum-eth/",
-      "title_en": "Never Wrong So Far: This Trader Bets Big on Ethereum (ETH)",
-      "summary_en": "Can this be an investor with inside information?",
-      "published_at": "2026-11-06T14:50:49+00:00",
-      "topic": "Ethereum",
-      "title_ru": "Никогда не ошибался до сих пор: этот трейдер делает крупные ставки на Ethereum (ETH)",
-      "summary_ru": "Может ли это быть инвестор с инсайдерской информацией?"
-    },
-    {
-      "id": "eee45e7147e5637b",
-      "source": "InCrypted",
-      "category": "crypto",
-      "url": "https://incrypted.com/bitcoin-amsterdam-2026-v-nyderlandakh-startovala-konferentsyya-s-bolee-chem-60-sessyyamy/",
-      "title_en": "Bitcoin Amsterdam 2026: в Нидерландах стартовала конференция с более чем 60 сессиями",
-      "summary_en": "В Нидерландах проходит конференция Bitcoin Amsterdam 2026, которая продлится 5-6 ноября 2026 года. Организаторы обнародовали полную программу мероприятия, включающую более 60 сессий, среди которых ключевые доклады, панельные дискуссии, практические воркшопы и неформальные беседы с представителями индустрии. Об этом Incrypted сообщили организаторы мероприятия. Программа охватывает вопросы развития биткоина, энергетики, финансового суверенитета, майнинга, регулирования и институционального внедрения. [&#8230;] Сообщение Bitcoin Amsterdam 2026: в Нидерландах стартовала конференция с более чем 60 сессиями появились сначала на INCRYPTED .",
-      "published_at": "2026-11-06T14:49:19+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Bitcoin Amsterdam 2026: в Нидерландах стартовала конференция с более чем 60 сессиями",
-      "summary_ru": "В Нидерландах проходит конференция Bitcoin Amsterdam 2026, которая продлится 5-6 ноября 2026 года. Организаторы обнародовали полную программу мероприятия, включающую более 60 сессий, среди которых ключевые доклады, панельные дискуссии, практические воркшопы и неформальные беседы с представителями индустрии. Об этом Incrypted сообщили организаторы мероприятия. Программа охватывает вопросы развития биткоина, энергетики, финансового суверенитета, майнинга, регулирования и институционального внедрения. [&#8230;] Сообщение Bitcoin Amsterdam 2026: в Нидерландах стартовала конференция с более чем 60 сессиями появились сначала на INCRYPTED ."
-    },
-    {
-      "id": "888b903c9ad1ccf5",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/companies/infostart/articles/1104668/?utm_campaign=1104668&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Как ИИ-помощник получает контекст 1С и проверяет расширения",
-      "summary_en": "Большая языковая модель не знает, как устроена конкретная информационная база. Она не видит модули конфигурации, активные расширения, права пользователя и данные документа, пока не получит к ним управляемый доступ. Поэтому практическая задача состоит не только в выборе модели. Нужно собрать для нее релевантный контекст, ограничить действия и встроить проверку результата. Разберем, как этот процесс устроен в ИИ-помощнике для 1С и где по-прежнему требуется специалист. Читать далее",
-      "published_at": "2026-11-06T14:46:14+00:00",
-      "topic": "Models",
-      "title_ru": "Как ИИ-помощник получает контекст 1С и проверяет расширения",
-      "summary_ru": "Большая языковая модель не знает, как устроена конкретная информационная база. Она не видит модули конфигурации, активные расширения, права пользователя и данные документа, пока не получит к ним управляемый доступ. Поэтому практическая задача состоит не только в выборе модели. Нужно собрать для нее релевантный контекст, ограничить действия и встроить проверку результата. Разберем, как этот процесс устроен в ИИ-помощнике для 1С и где по-прежнему требуется специалист. Читать далее"
-    },
-    {
-      "id": "a71bc0b3f19db733",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1104662/?utm_campaign=1104662&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Быстрые «руки», медленный «мозг»: Particle-1 и GPT-6 Luna Pro собирают поиск для Tilda на n8n+PostgreSQL в Docker",
-      "summary_en": "Всем привет!) Про топовые модели пишут много. Мне стало интересно другое: что будет, если отдать реальную задачу быстрой модели без громкого имени, а рассуждающую модель подключать только тогда, когда первая упирается не в синтаксис, а в поведение системы? Стек такой: VS Code (Cline), Particle-1 как кодер ( \"руки\"), GPT-6 Luna Pro как \"мозг\", Tilda (отдельная страница с формой), n8n , PostgreSQL 16, Docker. Сам замысел что не в чате \"напиши мне функцию...\", а в роли кодера в VS Code через Cline: модель пишет SQL и JavaScript для нод n8n, получает текст ошибки, предлагает следующий патч и т.д. до рабочего результата. Задачу взял из рабочего проекта: поиск по каталогу изделий. На вид вроде бы выглядит как \"ввёл теги = получил карточки\". Под поверхностью оказались массивы в PostgreSQL, особенности передачи данных между нодами n8n, перекошенный источник и SQL-инъекция, которую на финальном ревью нашёл уже я, а не LLM. Сразу оговорюсь: это разбор одного рабочего кейса, а не A/B-бенчмарк . Модели выполняли разные роли и не решали одинаковый набор задач в контролируемых условиях. Поэтому я не пытаюсь доказать, что одна из них объективно \"лучше\". Мне было важно другое - как такое разделение ролей ощущается в реальной разработке с данными LLM и где всё равно нужен человек. Читать далее",
-      "published_at": "2026-11-06T14:42:57+00:00",
-      "topic": "Models",
-      "title_ru": "Быстрые «руки», медленный «мозг»: Particle-1 и GPT-6 Luna Pro собирают поиск для Tilda на n8n+PostgreSQL в Docker",
-      "summary_ru": "Всем привет!) Про топовые модели пишут много. Мне стало интересно другое: что будет, если отдать реальную задачу быстрой модели без громкого имени, а рассуждающую модель подключать только тогда, когда первая упирается не в синтаксис, а в поведение системы? Стек такой: VS Code (Cline), Particle-1 как кодер ( \"руки\"), GPT-6 Luna Pro как \"мозг\", Tilda (отдельная страница с формой), n8n , PostgreSQL 16, Docker. Сам замысел что не в чате \"напиши мне функцию...\", а в роли кодера в VS Code через Cline: модель пишет SQL и JavaScript для нод n8n, получает текст ошибки, предлагает следующий патч и т.д. до рабочего результата. Задачу взял из рабочего проекта: поиск по каталогу изделий. На вид вроде бы выглядит как \"ввёл теги = получил карточки\". Под поверхностью оказались массивы в PostgreSQL, особенности передачи данных между нодами n8n, перекошенный источник и SQL-инъекция, которую на финальном ревью нашёл уже я, а не LLM. Сразу оговорюсь: это разбор одного рабочего кейса, а не A/B-бенчмарк . Модели выполняли разные роли и не решали одинаковый набор задач в контролируемых условиях. Поэтому я не пытаюсь доказать, что одна из них объективно \"лучше\". Мне было важно другое - как такое разделение ролей ощущается в реальной разработке с данными LLM и где всё равно нужен человек. Читать далее"
-    },
-    {
-      "id": "af888f40e8f1b60f",
-      "source": "Protos",
-      "category": "crypto",
-      "url": "https://protos.com/china-central-bank-probes-solana-after-shanghai-shutdown-report/",
-      "title_en": "China central bank probes Solana after Shanghai shutdown, report",
-      "summary_en": "China’s central bank launched an investigation into Solana after an “illegal” promotional event was shutdown last month. The post China central bank probes Solana after Shanghai shutdown, report appeared first on Protos .",
-      "published_at": "2026-11-06T14:36:52+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Центральный банк Китая проводит расследование в отношении Solana после отключения в Шанхае, согласно отчету.",
-      "summary_ru": "Центральный банк Китая начал расследование в отношении Solana после закрытия \"незаконного\" рекламного мероприятия в прошлом месяце."
-    },
-    {
-      "id": "6e90342335fde5dd",
-      "source": "The Defiant",
-      "category": "crypto",
-      "url": "https://thedefiant.io/news/security/rotki-founder-says-gnosis-pay-exposed-his-address-card-and-wallet-details",
-      "title_en": "Rotki Founder Says Gnosis Pay Exposed His Address, Card and Wallet Details",
-      "summary_en": "A notification screenshot he shared describes unauthorized access to the consumer-card system on Nov. 3 and says enterprise programs were unaffected.",
-      "published_at": "2026-11-06T14:34:02+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Основатель Rotki заявил, что Gnosis Pay раскрыл его адрес, данные карты и кошелька.",
-      "summary_ru": "Скриншот уведомления, который он поделился, описывает несанкционированный доступ к системе потребительских карт 3 ноября и сообщает, что корпоративные программы не пострадали.",
-      "duplicates": [
-        {
-          "source": "Protos",
-          "url": "https://protos.com/gnosis-pay-breach-exposes-customer-addresses/",
-          "title_en": "Gnosis Pay breach exposes customer addresses",
-          "title_ru": "Утечка данных Gnosis Pay раскрывает адреса клиентов.",
-          "published_at": "2026-11-06T16:05:38+00:00"
-        },
-        {
-          "source": "Decrypt",
-          "url": "https://decrypt.co/382718/crypto-card-provider-gnosis-pay-hackers-customer-data",
-          "title_en": "Crypto Card Provider Gnosis Pay Says Hackers Accessed Customer Data",
-          "title_ru": "Поставщик криптокарт Gnosis Pay сообщил, что хакеры получили доступ к данным клиентов.",
-          "published_at": "2026-11-06T16:41:29+00:00"
-        }
-      ]
-    },
-    {
-      "id": "2668d5be205be881",
-      "source": "CoinDesk",
-      "category": "crypto",
-      "url": "https://www.coindesk.com/business/2026/11/05/thailand-moves-to-block-bitget-as-crypto-exchange-s-local-acquisition-faces-uncertainty",
-      "title_en": "Thailand moves to block Bitget as crypto exchange's local acquisition faces uncertainty",
-      "summary_en": "",
-      "published_at": "2026-11-06T14:33:49+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Таиланд предпринимает шаги для блокировки Bitget, поскольку местная сделка по приобретению криптобиржи сталкивается с неопределенностью.",
-      "summary_ru": ""
-    },
-    {
-      "id": "e5d8ddf6df0b4705",
-      "source": "BeInCrypto EN",
-      "category": "crypto",
-      "url": "https://beincrypto.com/bitrue-turns-8-with-bitrue-ai-and-100000-usdt-rewards-for-new-traders/",
-      "title_en": "Bitrue Turns 8 With Bitrue AI And 100,000 USDT Rewards For New Traders",
-      "summary_en": "Bitrue, a global cryptocurrency exchange, is marking eight years of operation with a welcome program for traders who are moving their trading activity to a new platform. The program runs from Nov. 5 to Dec. 5, 2026, and carries a total reward pool of 100,000 USDT. Traders who join Bitrue and complete the program&#8217;s registration, The post Bitrue Turns 8 With Bitrue AI And 100,000 USDT Rewards For New Traders appeared first on BeInCrypto .",
-      "published_at": "2026-11-06T14:31:34+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Bitrue отмечает 8-летие с запуском Bitrue AI и 100 000 USDT в качестве вознаграждений для новых трейдеров.",
-      "summary_ru": "Bitrue, глобальная криптовалютная биржа, отмечает восемь лет работы с программой приветствия для трейдеров, которые переходят на новую платформу. Программа будет действовать с 5 ноября по 5 декабря 2026 года и включает общий призовой фонд в 100 000 USDT. Трейдеры, которые присоединятся к Bitrue и завершат регистрацию в программе, получат вознаграждения."
-    },
-    {
-      "id": "3e898d867825578e",
-      "source": "Cointelegraph",
-      "category": "crypto",
-      "url": "https://cointelegraph.com/magazine/clarity-act-faces-new-test-under-democratic-congress?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title_en": "What Democrats’ US midterm sweep means for the CLARITY Act",
-      "summary_en": "The CLARITY Act faces a new test as Democrats control Congress, raising questions over consumer protections, ethics and what the crypto industry may have to concede.",
-      "published_at": "2026-11-06T14:30:00+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Что победа демократов на промежуточных выборах в США означает для закона CLARITY",
-      "summary_ru": "Законопроект CLARITY сталкивается с новым испытанием, поскольку демократы контролируют Конгресс, что вызывает вопросы о защите прав потребителей, этике и о том, на что может пойти криптоиндустрия."
     }
   ],
-  "updated_at": "2026-12-05T17:03:45.986132+00:00",
+  "updated_at": "2026-12-06T05:02:56.996168+00:00",
   "total": 5000
 }
