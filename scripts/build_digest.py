@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "latest.json"
 LOCK_PATH = ROOT / "data" / ".last-digest-date.txt"
+DISABLED_PATH = ROOT / "data" / ".email-digest-disabled"
 
 load_dotenv(ROOT / ".env")
 
@@ -112,6 +113,10 @@ def send(html: str, subject: str) -> None:
 
 
 def main() -> None:
+    # Also protect direct/manual invocations; --force does not override a pause.
+    if DISABLED_PATH.exists() and "--dry-run" not in sys.argv:
+        print("[build_digest] email-рассылка отключена оператором")
+        return
     force = "--force" in sys.argv
     if not force and _already_sent_today():
         print(f"[build_digest] сегодня ({_today_msk()}) уже отправляли — пропускаю")

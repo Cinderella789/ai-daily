@@ -42,3 +42,6 @@ data/.health/
 *.bak
 *.bak[0-9]
 data/.last-tg-date.txt
+
+# Explicit operator pause for email only (Telegram remains enabled)
+data/.email-digest-disabled

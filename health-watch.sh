@@ -9,7 +9,7 @@ cd ~/ai-daily
 
 # NOTIFY переопределяется для прогонов вручную: NOTIFY=echo ./health-watch.sh
 NOTIFY=${NOTIFY:-~/ai-daily/notify.sh}
-STATE_DIR=~/ai-daily/data/.health
+STATE_DIR=${STATE_DIR:-~/ai-daily/data/.health}
 mkdir -p "$STATE_DIR"
 
 NOW=$(date +%s)
@@ -129,6 +129,8 @@ elif [ -n "$LOCAL_GEN" ]; then
 fi
 
 # === 3) Проверка дайджеста ===
+# An explicitly disabled email job must not be reported as a broken job.
+if [ ! -f ~/ai-daily/data/.email-digest-disabled ]; then
 LAST_DIGEST_DATE=$(cat ~/ai-daily/data/.last-digest-date.txt 2>/dev/null || echo "")
 if [ -n "$LAST_DIGEST_DATE" ]; then
   LAST_DIGEST_TS=$(date -d "$LAST_DIGEST_DATE" +%s 2>/dev/null || echo 0)
@@ -139,8 +141,9 @@ if [ -n "$LAST_DIGEST_DATE" ]; then
     LAST_DA_TS=$(cat "$DIGEST_ALERT" 2>/dev/null || echo 0)
     SINCE_DA=$((NOW - LAST_DA_TS))
     if [ $SINCE_DA -gt 43200 ]; then  # не чаще раза в 12 часов
-      $NOTIFY warn "Дайджест не отправлялся $DIGEST_AGE_H ч (последний $LAST_DIGEST_DATE)."
+      $NOTIFY warn "Email-дайджест не отправлялся $DIGEST_AGE_H ч (последний $LAST_DIGEST_DATE)."
       echo $NOW > "$DIGEST_ALERT"
     fi
   fi
 fi
+fi  # email digest enabled

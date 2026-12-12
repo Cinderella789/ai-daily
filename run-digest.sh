@@ -5,6 +5,12 @@
 set -uo pipefail
 cd ~/ai-daily
 
+# This is an intentional email-only pause, not a delivery failure.
+if [ -f data/.email-digest-disabled ]; then
+  echo "[build_digest] email-рассылка отключена оператором; Telegram работает отдельно"
+  exit 0
+fi
+
 set -a
 source .env
 set +a
