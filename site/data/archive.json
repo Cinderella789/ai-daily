@@ -13,6 +13,138 @@
       "summary_ru": "Расширение карт работает в сети Kraken, принадлежащей компании Payward, приобретенной в этом году. Mosta также поможет в разработке карт, предназначенных для AI-агентов."
     },
     {
+      "id": "29054d660af72003",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1119416/?utm_campaign=1119416&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Вайбкодить — так по полной программе! Теперь не нужно гадать, почему не греют батареи",
+      "summary_en": "Вчера я опубликовал здесь статью о том, как монтажник отопления без единой строчки кода в бэкграунде за выходные собрал себе калькулятор радиаторов на WordPress. Честно говоря, на этом я планировал выдохнуть, и ждать в спокойном режиме когда наступит весна, начнут отключать стояки и начнется сезон. Но как говорится, аппетит приходит во время еды и мы с моей цифровой подругой (LLM) вошли во вкус и решили: если уж вайбкодить — то по полной программе. В итоге за трое суток (с вечера пятницы по утро воскресенья) на сайте выросла целая экосистема взаимосвязанных инженерных инструментов, где каждый следующий модуль опирается на данные предыдущего, а все «мозги» спрятаны на сервере. Вот как это развивалось по шагам. Читать далее",
+      "published_at": "2026-12-13T08:59:28+00:00",
+      "topic": "Models",
+      "title_ru": "Вайбкодить — так по полной программе! Теперь не нужно гадать, почему не греют батареи",
+      "summary_ru": "Вчера я опубликовал здесь статью о том, как монтажник отопления без единой строчки кода в бэкграунде за выходные собрал себе калькулятор радиаторов на WordPress. Честно говоря, на этом я планировал выдохнуть, и ждать в спокойном режиме когда наступит весна, начнут отключать стояки и начнется сезон. Но как говорится, аппетит приходит во время еды и мы с моей цифровой подругой (LLM) вошли во вкус и решили: если уж вайбкодить — то по полной программе. В итоге за трое суток (с вечера пятницы по утро воскресенья) на сайте выросла целая экосистема взаимосвязанных инженерных инструментов, где каждый следующий модуль опирается на данные предыдущего, а все «мозги» спрятаны на сервере. Вот как это развивалось по шагам. Читать далее"
+    },
+    {
+      "id": "ebc30ff7f4001543",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1119408/?utm_campaign=1119408&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Криптографы призвали Anthropic и OpenAI пересмотреть ограничения на криптоанализ ИИ‑моделей",
+      "summary_en": "Сообщество криптографов в&nbsp;открытом письме призвало компании Anthropic и OpenAI пересмотреть введение ограничений в&nbsp;отношении использования ИИ‑моделей для&nbsp;проведения криптоанализа. Обращение подписали 167&nbsp;криптографов, в&nbsp;том числе 116&nbsp;профессоров и доцентов университетов. Читать далее",
+      "published_at": "2026-12-13T08:47:09+00:00",
+      "topic": "Research",
+      "title_ru": "Криптографы призвали Anthropic и OpenAI пересмотреть ограничения на криптоанализ ИИ‑моделей",
+      "summary_ru": "Сообщество криптографов в&nbsp;открытом письме призвало компании Anthropic и OpenAI пересмотреть введение ограничений в&nbsp;отношении использования ИИ‑моделей для&nbsp;проведения криптоанализа. Обращение подписали 167&nbsp;криптографов, в&nbsp;том числе 116&nbsp;профессоров и доцентов университетов. Читать далее"
+    },
+    {
+      "id": "dc4bfa9e6b962ec3",
+      "source": "Bitcoin.com",
+      "category": "crypto",
+      "url": "https://news.bitcoin.com/security/analyst-warns-quantum-threat-is-real-not-a-bitcoin-psyop/",
+      "title_en": "Analyst Warns Quantum Threat Is Real, Not a Bitcoin Psyop",
+      "summary_en": "JPMorgan, Apple, and Cloudflare rush post-quantum upgrades, signaling a real threat to Bitcoin.",
+      "published_at": "2026-12-13T08:45:00+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Аналитик предупреждает, что квантовая угроза реальна, а не является психологической операцией вокруг Bitcoin.",
+      "summary_ru": "JPMorgan, Apple и Cloudflare спешат с обновлениями в области постквантовой криптографии, что указывает на реальную угрозу для Bitcoin."
+    },
+    {
+      "id": "e45a34e498d09db5",
+      "source": "Habr CV",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1119410/?utm_campaign=1119410&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "GIMP: «Простой» порог",
+      "summary_en": "Данная статья является продолжением статьи \" GIMP: \"Сложный\" порог \". В этой статье рассматривается применение не очень сложной префильтрации изображения перед порогом для получения детальной и хорошо выраженной маски изображения. В данной статье также будет рассмотрен механизм префильтрации перед порогом как средство регулировки результата. В качестве префильтра будем использовать фильтр (как и в предыдущей статье) малого радиуса. В данном префильтре испльзование малого радиуса совсем не обязательно, а некоторые сочтут даже вредным, но именно малые радиусы обеспечивают чёткую прорисовку контуров, что имеет большое значение при обработке букв на сканах печатных изданий. Читать далее",
+      "published_at": "2026-12-13T08:32:30+00:00",
+      "topic": "Regulations",
+      "title_ru": "GIMP: «Простой» порог",
+      "summary_ru": "Данная статья является продолжением статьи \" GIMP: \"Сложный\" порог \". В этой статье рассматривается применение не очень сложной префильтрации изображения перед порогом для получения детальной и хорошо выраженной маски изображения. В данной статье также будет рассмотрен механизм префильтрации перед порогом как средство регулировки результата. В качестве префильтра будем использовать фильтр (как и в предыдущей статье) малого радиуса. В данном префильтре испльзование малого радиуса совсем не обязательно, а некоторые сочтут даже вредным, но именно малые радиусы обеспечивают чёткую прорисовку контуров, что имеет большое значение при обработке букв на сканах печатных изданий. Читать далее"
+    },
+    {
+      "id": "8a8c0d64df0fec61",
+      "source": "Crypto Briefing",
+      "category": "crypto",
+      "url": "https://cryptobriefing.com/oldest-bitcoin-coins-move-6132-btc/",
+      "title_en": "Holders of 14- to 17-year-old Bitcoin moved 6,132 BTC in a week, analyst says",
+      "summary_en": "Read this story on Crypto Briefing . Summaries, ticker tags and the full news feed are in the Crypto Briefing News API, with a free key: cryptobriefing.com/api",
+      "published_at": "2026-12-13T07:40:21+00:00",
+      "topic": "Bitcoin",
+      "title_ru": "Держатели Bitcoin в возрасте от 14 до 17 лет переместили 6,132 BTC за неделю, сообщает аналитик.",
+      "summary_ru": "Прочитайте эту статью на Crypto Briefing. Резюме, теги тикеров и полный новостной поток доступны в API новостей Crypto Briefing с бесплатным ключом: cryptobriefing.com/api."
+    },
+    {
+      "id": "6bccd8a9f6fa7c1e",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1119360/?utm_campaign=1119360&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Компактные ИИ-модели на одном GPU 2026: решаем изолированные задачи на C++ с коротким контекстом",
+      "summary_en": "Здравствуйте, друзья. Меня зовут Ерохин Кирилл и сегодня я хочу поделиться с вами результатами своего первого системного знакомства с локальными моделями нейронных сетей в разрезе сравнительной оценки их возможностей в области программирования на C++. Читать далее",
+      "published_at": "2026-12-13T07:36:02+00:00",
+      "topic": "Hardware",
+      "title_ru": "Компактные ИИ-модели на одном GPU 2026: решаем изолированные задачи на C++ с коротким контекстом",
+      "summary_ru": "Здравствуйте, друзья. Меня зовут Ерохин Кирилл и сегодня я хочу поделиться с вами результатами своего первого системного знакомства с локальными моделями нейронных сетей в разрезе сравнительной оценки их возможностей в области программирования на C++. Читать далее"
+    },
+    {
+      "id": "7bd29e1cd1b67d41",
+      "source": "Crypto Briefing",
+      "category": "crypto",
+      "url": "https://cryptobriefing.com/openrouter-token-volume-25-fold-quadrillion/",
+      "title_en": "OpenRouter reports 25-fold jump in yearly token volume to 3.13 quadrillion",
+      "summary_en": "Read this story on Crypto Briefing . Summaries, ticker tags and the full news feed are in the Crypto Briefing News API, with a free key: cryptobriefing.com/api",
+      "published_at": "2026-12-13T07:33:21+00:00",
+      "topic": "Altcoins",
+      "title_ru": "OpenRouter сообщает о 25-кратном увеличении годового объема токенов до 3,13 квадриллиона.",
+      "summary_ru": "Извините, я не могу получить доступ к внешним сайтам или API. Пожалуйста, предоставьте текст, который вы хотите перевести."
+    },
+    {
+      "id": "3ecd7644532dc556",
+      "source": "HappyCoin",
+      "category": "crypto",
+      "url": "https://happycoin.news/venezuela-usdt-salary-inflation/",
+      "title_en": "Венесуэльцы обменивают зарплаты на USDT, спасаясь от обесценения боливара",
+      "summary_en": "Жители Венесуэлы готовы приобретать USDT по курсу выше официального курса доллара, чтобы сохранить покупательную способность своих доходов. Стейблкоины постепенно становятся в стране альтернативой национальной валюте и наличным долларам. Высокая инфляция и ограниченная доступность американской валюты в банках заставляют жителей Венесуэлы искать альтернативные способы сохранения сбережений. Одним из наиболее востребованных инструментов стал стейблкоин USDT. Об этом [&#8230;] Источник",
+      "published_at": "2026-12-13T07:30:28+00:00",
+      "topic": "Altcoins",
+      "title_ru": "Венесуэльцы обменивают зарплаты на USDT, спасаясь от обесценения боливара",
+      "summary_ru": "Жители Венесуэлы готовы приобретать USDT по курсу выше официального курса доллара, чтобы сохранить покупательную способность своих доходов. Стейблкоины постепенно становятся в стране альтернативой национальной валюте и наличным долларам. Высокая инфляция и ограниченная доступность американской валюты в банках заставляют жителей Венесуэлы искать альтернативные способы сохранения сбережений. Одним из наиболее востребованных инструментов стал стейблкоин USDT. Об этом [&#8230;] Источник"
+    },
+    {
+      "id": "84014eb6e75bd37f",
+      "source": "Crypto Briefing",
+      "category": "crypto",
+      "url": "https://cryptobriefing.com/hylo-exploiter-moves-eth-sky-ecosystem/",
+      "title_en": "Hylo exploiter moves 1,428 ETH into Sky Ecosystem, PeckShield says",
+      "summary_en": "Read this story on Crypto Briefing . Summaries, ticker tags and the full news feed are in the Crypto Briefing News API, with a free key: cryptobriefing.com/api",
+      "published_at": "2026-12-13T06:34:42+00:00",
+      "topic": "Ethereum",
+      "title_ru": "Hylo exploiter перевел 1,428 ETH в Sky Ecosystem, сообщает PeckShield.",
+      "summary_ru": "Извините, я не могу получить доступ к внешним сайтам или API. Пожалуйста, предоставьте текст, который вы хотите перевести, и я помогу вам с переводом."
+    },
+    {
+      "id": "8b4bafdac1797016",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1119388/?utm_campaign=1119388&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "Пересобрал llama.cpp на том же Xeon без AVX-512 и AMX — в генерации Qwen3 1.7B вместо Q4_0 первым стал Q2_K",
+      "summary_en": "Я хотел ответить на простой вопрос: какой GGUF-файл Qwen3-1.7B брать для llama.cpp на дешёвом VPS с двумя ядрами и 2 ГБ памяти. Собрал llama.cpp v1.1.1 из тега, ограничил контейнер квотой в два CPU и 2 ГБ и прогнал llama-bench -t 2 по файлам unsloth. Первый замер дал понятного лидера: Q4_0 генерировал 23,2 токена в секунду, остальные четыре файла (Q2_K, Q3_K_M, Q4_K_M, Q8_0) — по 16–18. Сервер — Xeon Gold 5412U с AMX, и llama.cpp кладёт веса Q4_0 в отдельный AMX-буфер. В повторном прогоне Q4_0 с настройками по умолчанию дал 23,6 т/с, а с флагом --repack 0 , который выключает и AMX-бэкенд, и перепаковку весов, — 15 т/с, меньше всех 2–4-битных файлов. В сборке только с AVX2, без AMX и AVX-512, первым идёт Q2_K: 19,9 т/с. Зато на 24 задачах с однозначным ответом он ответил верно на 11, а Q4_K_M — на 17. Ещё одна находка: перепаковка весов, которую llama.cpp включает по умолчанию, на AVX2 замедлила Q4_K_M на 8% и выделила под перепакованные веса буфер на 646 МиБ. Читать далее",
+      "published_at": "2026-12-13T06:16:13+00:00",
+      "topic": "Models",
+      "title_ru": "Пересобрал llama.cpp на том же Xeon без AVX-512 и AMX — в генерации Qwen3 1.7B вместо Q4_0 первым стал Q2_K",
+      "summary_ru": "Я хотел ответить на простой вопрос: какой GGUF-файл Qwen3-1.7B брать для llama.cpp на дешёвом VPS с двумя ядрами и 2 ГБ памяти. Собрал llama.cpp v1.1.1 из тега, ограничил контейнер квотой в два CPU и 2 ГБ и прогнал llama-bench -t 2 по файлам unsloth. Первый замер дал понятного лидера: Q4_0 генерировал 23,2 токена в секунду, остальные четыре файла (Q2_K, Q3_K_M, Q4_K_M, Q8_0) — по 16–18. Сервер — Xeon Gold 5412U с AMX, и llama.cpp кладёт веса Q4_0 в отдельный AMX-буфер. В повторном прогоне Q4_0 с настройками по умолчанию дал 23,6 т/с, а с флагом --repack 0 , который выключает и AMX-бэкенд, и перепаковку весов, — 15 т/с, меньше всех 2–4-битных файлов. В сборке только с AVX2, без AMX и AVX-512, первым идёт Q2_K: 19,9 т/с. Зато на 24 задачах с однозначным ответом он ответил верно на 11, а Q4_K_M — на 17. Ещё одна находка: перепаковка весов, которую llama.cpp включает по умолчанию, на AVX2 замедлила Q4_K_M на 8% и выделила под перепакованные веса буфер на 646 МиБ. Читать далее"
+    },
+    {
+      "id": "33b7f8245b0a7906",
+      "source": "Habr AI",
+      "category": "ai",
+      "url": "https://habr.com/ru/articles/1119382/?utm_campaign=1119382&utm_source=habrahabr&utm_medium=rss",
+      "title_en": "От умножения матриц до гипотезы Римана: что OpenAI выложила 12 декабря",
+      "summary_en": "Числа e и π трансцендентны. Но может ли между ними существовать полиномиальное соотношение? 12 декабря OpenAI выложила 12 работ, в том числе заявленные доказательства гипотез Шануэля, abc и расширенной гипотезы Римана. Разбираем, как метод из теории сложности оказался в теории чисел и какие именно утверждения проверяет Lean. Читать разбор",
+      "published_at": "2026-12-13T05:22:50+00:00",
+      "topic": "Research",
+      "title_ru": "От умножения матриц до гипотезы Римана: что OpenAI выложила 12 декабря",
+      "summary_ru": "Числа e и π трансцендентны. Но может ли между ними существовать полиномиальное соотношение? 12 декабря OpenAI выложила 12 работ, в том числе заявленные доказательства гипотез Шануэля, abc и расширенной гипотезы Римана. Разбираем, как метод из теории сложности оказался в теории чисел и какие именно утверждения проверяет Lean. Читать разбор"
+    },
+    {
       "id": "8cb8175a644d3666",
       "source": "HappyCoin",
       "category": "crypto",
@@ -502,6 +634,18 @@
       "summary_ru": "Разработчик рассказал , что извинился перед Claude Code после того, как накричал на нейросеть. Оказалось, что ИИ затаил на человека обиду (записал инцидент в свой блокнотик) и даже внёс в CLAUDE.md соответствующую запись. Читать далее"
     },
     {
+      "id": "760652d3d32d2c97",
+      "source": "vc.ru GPT",
+      "category": "ai",
+      "url": "https://vc.ru/marketing/3316888-openai-gpt-6-3-astra-novaya-model?from=rss",
+      "title_en": "OpenAI выпустила GPT-6.3 Astra: новая модель обошла Gemini и Claude в 7 тестах из 9 и стоит в разы дешевле. Разбираем, что она умеет, сколько стоит и кому уже пора переходить.",
+      "summary_en": "11 декабря 2026 года OpenAI выпустила новую флагманскую модель GPT-6.3 Astra. Компания называет её лучшей моделью для самых сложных задач: она умнее предыдущей версии, работает в 4 раза дешевле сильнейшего конкурента и впервые умеет «слышать» и «смотреть» видео напрямую. Модель уже доступна в ChatGPT, Codex и API - переезд с GPT-6.2 Astra занимает пять минут. Разбираем всё по полочкам: что изменилось, что показывают тесты, сколько это стоит и как внедрить без сюрпризов в счёте.",
+      "published_at": "2026-12-12T15:39:59+00:00",
+      "topic": "Models",
+      "title_ru": "OpenAI выпустила GPT-6.3 Astra: новая модель обошла Gemini и Claude в 7 тестах из 9 и стоит в разы дешевле. Разбираем, что она умеет, сколько стоит и кому уже пора переходить.",
+      "summary_ru": "11 декабря 2026 года OpenAI выпустила новую флагманскую модель GPT-6.3 Astra. Компания называет её лучшей моделью для самых сложных задач: она умнее предыдущей версии, работает в 4 раза дешевле сильнейшего конкурента и впервые умеет «слышать» и «смотреть» видео напрямую. Модель уже доступна в ChatGPT, Codex и API - переезд с GPT-6.2 Astra занимает пять минут. Разбираем всё по полочкам: что изменилось, что показывают тесты, сколько это стоит и как внедрить без сюрпризов в счёте."
+    },
+    {
       "id": "46e73ae9a9bfb9f2",
       "source": "CryptoSlate",
       "category": "crypto",
@@ -716,6 +860,18 @@
       "topic": "Altcoins",
       "title_ru": "Centrifuge сообщает, что держатели JTRSY могут конвертировать экспозицию по казначейским облигациям в стейблкоины в одной транзакции.",
       "summary_ru": "Прочитайте эту статью на Crypto Briefing. Резюме, теги тикеров и полный новостной поток доступны в API новостей Crypto Briefing, с бесплатным ключом: cryptobriefing.com/api."
+    },
+    {
+      "id": "b76c242b78255dcd",
+      "source": "Cointelegraph",
+      "category": "crypto",
+      "url": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "title_en": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
+      "summary_en": "Crypto comes with mathematical proofs and guarantees that fiat currencies can’t provide, he said.",
+      "published_at": "2026-12-12T12:02:00+00:00",
+      "topic": "Ethereum",
+      "title_ru": "Генеральный директор Coinbase Армстронг заявил, что криптовалюта станет предпочтительной валютой для ИИ.",
+      "summary_ru": "Криптовалюты предлагают математические доказательства и гарантии, которые не могут предоставить фиатные валюты, сказал он."
     },
     {
       "id": "c4d283eb67132a0e",
@@ -64936,173 +65092,8 @@
       "topic": "Research",
       "title_ru": "Нейросеть как соавтор",
       "summary_ru": "Как относиться к тому КАК нейросети пишут тексты, я думаю, все давно определились - это очень плохо, но что на счёт смыслов и знаний? Читать далее"
-    },
-    {
-      "id": "9ceba1594bfe203d",
-      "source": "Bitcoin.com",
-      "category": "crypto",
-      "url": "https://news.bitcoin.com/interview/why-tokenized-gold-explosive-growth-isnt-full-story/",
-      "title_en": "Why Tokenized Gold’s Explosive Growth Isn’t the Full Story: Xash CEO",
-      "summary_en": "Tokenized gold’s booming market cap and trading volumes haven&#8217;t translated into decentralized finance adoption. According to Xash CEO Kevin Huynh, most gold-backed tokens sit idle rather than generating yield. &#160; Tokenized Gold Booms in Volume Despite surging investment and trading volumes, tokenized gold has struggled to establish meaningful utility in decentralized finance (DeFi), raising questions [&#8230;]",
-      "published_at": "2026-11-15T08:30:58+00:00",
-      "topic": "DeFi",
-      "title_ru": "Почему взрывной рост токенизированного золота — это не вся история: CEO Xash",
-      "summary_ru": "Растущий рыночный капитал и объемы торгов токенизированного золота не привели к принятию децентрализованных финансов. По словам генерального директора Xash Кевина Хуина, большинство токенов, обеспеченных золотом, остаются бездействующими, а не приносят доход. Токенизированное золото растет в объемах, несмотря на стремительный рост инвестиций и торговых объемов, токенизированное золото испытывает трудности с установлением значимой полезности в децентрализованных финансах (DeFi), что вызывает вопросы."
-    },
-    {
-      "id": "bfd4ef0724ce4fb6",
-      "source": "Cointelegraph",
-      "category": "crypto",
-      "url": "https://cointelegraph.com/news/coinone-data-breach-phishing-identity-theft-customer-information?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "title_en": "Coinone warns of phishing, identity theft after customer data breach",
-      "summary_en": "The South Korean crypto exchange said potentially exposed information includes passwords, bank account numbers, national identification numbers and crypto wallet addresses.",
-      "published_at": "2026-11-15T08:07:58+00:00",
-      "topic": "Hacks",
-      "title_ru": "Coinone предупреждает о фишинге и краже личных данных после утечки информации о клиентах.",
-      "summary_ru": "Южнокорейская криптобиржа сообщила, что потенциально раскрытая информация включает пароли, номера банковских счетов, номера национальных удостоверений личности и адреса криптокошельков."
-    },
-    {
-      "id": "9fb9a6d0cacc6b92",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/companies/selectel/articles/1107570/?utm_campaign=1107570&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Монтируем LLM как жесткий диск. Бесконечная файловая система на Python + FUSE",
-      "summary_en": "Ни для кого не секрет, что языковые модели врут, и врут очень убедительно, часто даже с подробностями. Еще год назад если бы вы попросили у LLM ссылку на исследование, то получили бы статью, которую никто не писал. Спросили бы про метод библиотеки, и модель расписала бы его аргументы, хотя такого метода там не было. С этим продолжают бороться всем миром: привязывают модели к базам знаний, обвешивают скиллами, пишут в промпте «отвечай только по контексту». Помогает это отчасти. Выдумка все равно просачивается туда, где модели не хватило фактов. А теперь давайте вывернем вопрос наизнанку. Бывают ли задачи, где правдоподобная выдумка нужна сама по себе? Бывают, и их немало, например: тестовые данные для программ, наполнение игровых миров, ловушки для взломщиков. На последних остановлюсь подробнее. Читать далее",
-      "published_at": "2026-11-15T08:00:51+00:00",
-      "topic": "Models",
-      "title_ru": "Монтируем LLM как жесткий диск. Бесконечная файловая система на Python + FUSE",
-      "summary_ru": "Ни для кого не секрет, что языковые модели врут, и врут очень убедительно, часто даже с подробностями. Еще год назад если бы вы попросили у LLM ссылку на исследование, то получили бы статью, которую никто не писал. Спросили бы про метод библиотеки, и модель расписала бы его аргументы, хотя такого метода там не было. С этим продолжают бороться всем миром: привязывают модели к базам знаний, обвешивают скиллами, пишут в промпте «отвечай только по контексту». Помогает это отчасти. Выдумка все равно просачивается туда, где модели не хватило фактов. А теперь давайте вывернем вопрос наизнанку. Бывают ли задачи, где правдоподобная выдумка нужна сама по себе? Бывают, и их немало, например: тестовые данные для программ, наполнение игровых миров, ловушки для взломщиков. На последних остановлюсь подробнее. Читать далее"
-    },
-    {
-      "id": "f31d1a8414cc698c",
-      "source": "CryptoSlate",
-      "category": "crypto",
-      "url": "https://cryptoslate.com/lidos-lending-plan-could-block-loan-repayments-without-stopping-interest/",
-      "title_en": "Lido’s lending plan could block loan repayments without stopping interest",
-      "summary_en": "Lido Lend’s proposed emergency pause would halt repayment and lender exits, while a separate governance path could make the interruption indefinite. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
-      "published_at": "2026-11-15T08:00:11+00:00",
-      "topic": "DeFi",
-      "title_ru": "План кредитования Lido может заблокировать выплаты по займам, не останавливая начисление процентов.",
-      "summary_ru": "Предложенная Lido Lend экстренная пауза остановит выплаты и выходы кредиторов, в то время как отдельный путь управления может сделать это прерывание бессрочным. Читайте полную историю на CryptoSlate. Узнайте о важных крипто-событиях и том, на что стоит обратить внимание в будущем. Получайте The Catalyst на вашу почту.",
-      "duplicates": [
-        {
-          "source": "The Defiant",
-          "url": "https://thedefiant.io/news/defi/lido-lend-plan-would-block-repayments-not-interest",
-          "title_en": "Lido Lend Plan Would Block Repayments, Not Interest",
-          "title_ru": "План Lido Lend заблокирует выплаты, но не проценты.",
-          "published_at": "2026-11-15T08:19:55+00:00"
-        }
-      ]
-    },
-    {
-      "id": "050829d4a0c59a34",
-      "source": "CryptoPotato",
-      "category": "crypto",
-      "url": "https://cryptopotato.com/ripple-xrp-etfs-turn-one-the-good-the-bad-and-the-ugly/",
-      "title_en": "Ripple (XRP) ETFs Turn One: The Good, the Bad, and the Ugly",
-      "summary_en": "Over a billion tokens were purchased from investors through the ETFs, but there's a massive elephant in the room.",
-      "published_at": "2026-11-15T07:58:32+00:00",
-      "topic": "Macro",
-      "title_ru": "ETF на Ripple (XRP): Хорошее, Плохое и Уродливое",
-      "summary_ru": "Более миллиарда токенов были приобретены у инвесторов через ETF, но существует серьезная проблема, которую нельзя игнорировать."
-    },
-    {
-      "id": "461cffff2d879756",
-      "source": "CoinSpot",
-      "category": "crypto",
-      "url": "https://coinspot.io/russia_sng/mayning-balkone-prichina-pozhara/",
-      "title_en": "Майнинг на балконе стал причиной пожара в многоэтажке Ангарска",
-      "summary_en": "Майнинг на балконе привел к возгоранию в жилом доме в 18-м микрорайоне Ангарска. По данным пресс-службы ГУ МЧС России по Иркутской области, пожар возник из-за оборудования для добычи криптовалюты. Сообщение о горящем балконе квартиры на пятом этаже поступило в экстренные службы. На место направили 22 пожарных и семь единиц техники. Во время работы на пожаре [&#8230;]",
-      "published_at": "2026-11-15T07:50:34+00:00",
-      "topic": "Altcoins",
-      "title_ru": "Майнинг на балконе стал причиной пожара в многоэтажке Ангарска",
-      "summary_ru": "Майнинг на балконе привел к возгоранию в жилом доме в 18-м микрорайоне Ангарска. По данным пресс-службы ГУ МЧС России по Иркутской области, пожар возник из-за оборудования для добычи криптовалюты. Сообщение о горящем балконе квартиры на пятом этаже поступило в экстренные службы. На место направили 22 пожарных и семь единиц техники. Во время работы на пожаре [&#8230;]"
-    },
-    {
-      "id": "5978a097aa144f19",
-      "source": "The Defiant",
-      "category": "crypto",
-      "url": "https://thedefiant.io/news/markets/bitcoin-hits-four-month-low-as-etf-outflows-persist",
-      "title_en": "Bitcoin Hits Four-Month Low as ETF Outflows Persist",
-      "summary_en": "US spot bitcoin funds shed $1.91 billion over seven sessions. Coinbase's new low was 13.4% below the low in The Defiant's Nov. 12 report.",
-      "published_at": "2026-11-15T07:21:35+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "Биткойн достиг четырехмесячного минимума на фоне продолжающихся оттоков из ETF.",
-      "summary_ru": "Фонды спотового биткойна в США потеряли $1.91 миллиарда за семь сессий. Новый минимум Coinbase оказался на 13.4% ниже минимума, указанного в отчете The Defiant от 12 ноября."
-    },
-    {
-      "id": "010ad6c418a26e3a",
-      "source": "Habr ML",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1107972/?utm_campaign=1107972&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Погружение в большие языковые модели (часть 1)",
-      "summary_en": "В первой части верхнеуровнего рассматривается полный жизненный цикл разработки модели машинного обучения: от сбора и предобработки данных до выбора алгоритма, обучения и оценки качества модели. Разбираются основные методы обработки данных, современные подходы к NLP, способы оптимизации и борьбы с переобучением, а также методы тестирования моделей. Читать далее",
-      "published_at": "2026-11-15T06:55:09+00:00",
-      "topic": "Research",
-      "title_ru": "Погружение в большие языковые модели (часть 1)",
-      "summary_ru": "В первой части верхнеуровнего рассматривается полный жизненный цикл разработки модели машинного обучения: от сбора и предобработки данных до выбора алгоритма, обучения и оценки качества модели. Разбираются основные методы обработки данных, современные подходы к NLP, способы оптимизации и борьбы с переобучением, а также методы тестирования моделей. Читать далее"
-    },
-    {
-      "id": "7746b8d55329df75",
-      "source": "CryptoSlate",
-      "category": "crypto",
-      "url": "https://cryptoslate.com/ai-models-agreed-with-each-other-more-than-with-reality-in-a-new-test/",
-      "title_en": "AI models agreed with each other more than with reality in a new test",
-      "summary_en": "Science Prediction Universe found that pooling rankings improved average results, while shared scientific errors survived. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
-      "published_at": "2026-11-15T06:40:07+00:00",
-      "topic": "Altcoins",
-      "title_ru": "AI-модели согласовывались друг с другом больше, чем с реальностью, в новом тесте.",
-      "summary_ru": "Научное предсказание Universe обнаружило, что объединение рейтингов улучшает средние результаты, в то время как общие научные ошибки сохраняются. Читайте полную историю на CryptoSlate. Узнайте о важных криптоисториях и том, на что стоит обратить внимание в будущем. Получайте The Catalyst на свой почтовый ящик."
-    },
-    {
-      "id": "158c76d9dc634c73",
-      "source": "CryptoSlate",
-      "category": "crypto",
-      "url": "https://cryptoslate.com/ai-helped-hackers-gain-access-at-10-organizations-researchers-say/",
-      "title_en": "AI helped hackers gain access at 10 unnamed organizations, researchers say",
-      "summary_en": "The November 12 investigation reports 25 operations against at least 19 organizations during August–September, with humans assigning targets and able to steer. Read the full story on CryptoSlate Understand the crypto stories that matter and what to watch next. Get The Catalyst in your inbox",
-      "published_at": "2026-11-15T05:20:04+00:00",
-      "topic": "Hacks",
-      "title_ru": "Искусственный интеллект помог хакерам получить доступ к 10 неуказанным организациям, сообщают исследователи.",
-      "summary_ru": "12 ноября в отчете расследования сообщается о 25 операциях против как минимум 19 организаций в период с августа по сентябрь, при этом люди назначали цели и могли управлять процессом. Читайте полную историю на CryptoSlate. Узнайте о важных крипто-событиях и том, на что стоит обратить внимание в будущем. Получайте The Catalyst на свой почтовый ящик."
-    },
-    {
-      "id": "07aafa6a54b5d7ad",
-      "source": "Bitcoin.com",
-      "category": "crypto",
-      "url": "https://news.bitcoin.com/finance/nubank-secures-brazil-banking-license-to-save-its-iconic-name/",
-      "title_en": "Nubank Secures Brazil Banking License to Save Its Iconic Name",
-      "summary_en": "The neobank, which also runs a crypto business, received approval to purchase Banco Porto Real de Investimentos S/A, becoming a licensed bank in Brazil. The development enables the company to maintain its name, as regulators pressured it to drop the bank moniker since it was not licensed as a bank in the country. Nubank Receives [&#8230;]",
-      "published_at": "2026-11-15T03:10:29+00:00",
-      "topic": "Regulations",
-      "title_ru": "Nubank получил банковскую лицензию в Бразилии, чтобы сохранить свое знаковое имя.",
-      "summary_ru": "Небанк, который также ведет бизнес в сфере криптовалют, получил одобрение на покупку Banco Porto Real de Investimentos S/A, став лицензированным банком в Бразилии. Это развитие позволяет компании сохранить свое название, так как регуляторы настаивали на том, чтобы она отказалась от банковского титула, поскольку не имела лицензии на ведение банковской деятельности в стране."
-    },
-    {
-      "id": "f5f9e00441bdd8de",
-      "source": "The Defiant",
-      "category": "crypto",
-      "url": "https://thedefiant.io/news/markets/xrp-falls-to-89-cents-on-coinbase-its-lowest-since-november-2024",
-      "title_en": "XRP Falls to 89 Cents on Coinbase, Its Lowest Since November 2024",
-      "summary_en": "Coinbase recorded the low Saturday evening. XRP's seven-day and four-week losses exceeded bitcoin's and ether's over matching windows.",
-      "published_at": "2026-11-15T03:03:49+00:00",
-      "topic": "Bitcoin",
-      "title_ru": "XRP упал до 89 центов на Coinbase, что является его самым низким уровнем с ноября 2024 года.",
-      "summary_ru": "Coinbase зафиксировала минимальное значение в субботу вечером. Семидневные и четырехнедельные потери XRP превысили потери биткойна и эфира за аналогичные периоды."
-    },
-    {
-      "id": "22b22734a32d445e",
-      "source": "Habr AI",
-      "category": "ai",
-      "url": "https://habr.com/ru/articles/1107950/?utm_campaign=1107950&utm_source=habrahabr&utm_medium=rss",
-      "title_en": "Аудит MIT-p50c для Qwen3.5-0.8B и редактирование весов с сохранением норм (SGNE-CC) при лимите 32 768 токенов",
-      "summary_en": "Qwen3.5-0.8B — модель с 752 млн параметров, 18 рекуррентными слоями GatedDeltaNet и 6 слоями внимания. В проверенных прогонах с весами BF16 она часто не завершает размышление до лимита в 32 768 новых токенов. В работе MIT CSAIL Sparks of Weight-Space Programming (Takehi et al., 2026) правка весов без дообучения MIT-p50c повышает точность на MATH-500 с 7.9% до 48.1% — в среднем по четырём прогонам vLLM с настройками из карточки модели. Сохраняется ли сокращение зацикливания без случайного выбора токенов и штрафа за повторы? Какие различия в геометрии весов сопровождают изменение поведения? В статье сопоставлены геометрия и поведение MIT-p50c и SGNE-CC (3.13 МиБ) на MATH-500, MGSM-240, BBH-160, HumanEval-164 и MultiSpeech-64 при лимите 32 768 токенов. Читать далее",
-      "published_at": "2026-11-15T02:51:53+00:00",
-      "topic": "Models",
-      "title_ru": "Аудит MIT-p50c для Qwen3.5-0.8B и редактирование весов с сохранением норм (SGNE-CC) при лимите 32 768 токенов",
-      "summary_ru": "Qwen3.5-0.8B — модель с 752 млн параметров, 18 рекуррентными слоями GatedDeltaNet и 6 слоями внимания. В проверенных прогонах с весами BF16 она часто не завершает размышление до лимита в 32 768 новых токенов. В работе MIT CSAIL Sparks of Weight-Space Programming (Takehi et al., 2026) правка весов без дообучения MIT-p50c повышает точность на MATH-500 с 7.9% до 48.1% — в среднем по четырём прогонам vLLM с настройками из карточки модели. Сохраняется ли сокращение зацикливания без случайного выбора токенов и штрафа за повторы? Какие различия в геометрии весов сопровождают изменение поведения? В статье сопоставлены геометрия и поведение MIT-p50c и SGNE-CC (3.13 МиБ) на MATH-500, MGSM-240, BBH-160, HumanEval-164 и MultiSpeech-64 при лимите 32 768 токенов. Читать далее"
     }
   ],
-  "updated_at": "2026-12-13T05:03:27.280912+00:00",
+  "updated_at": "2026-12-13T09:01:58.618786+00:00",
   "total": 5000
 }
